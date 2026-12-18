@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f5ec">
+<link rel="icon" href="assets/img/favicon.png">
+<script src="js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/beranda.css">
+<title>OSIS SMK Negeri 1 Sintang | Kabinet Cakrawala Akselerasi</title>
+<meta name="description" content="Website OSIS SMK Negeri 1 Sintang: pengurus, kegiatan, dan aspirasi siswa. Kabinet Cakrawala Akselerasi.">
+</head>
+<body>
+<div id="nav"></div>
+<main class="snap">
+  <div class="hero-wrap">
+    <section class="hero">
+      <div class="pixels" aria-hidden="true"></div>
+      <div class="hero-text">
+        <p class="eyebrow rise" id="masaBakti" style="--i:0"></p>
+        <h1><span class="w" style="--i:0">Bersama OSIS,</span><span class="w gold" style="--i:1">Berkarya, Berani,</span><span class="w" style="--i:2">dan Berprestasi</span></h1>
+        <p class="lead rise" style="--i:5">Wadah siswa SMK Negeri 1 Sintang untuk berkreasi, berorganisasi, dan menyuarakan aspirasi.</p>
+        <div class="cta rise" style="--i:6">
+          <a class="btn btn-dark" href="pengurus.html">Kenali Pengurus <span class="arr">&rarr;</span></a>
+          <a class="btn btn-yellow is-soon" href="#" data-soon>Kirim Aspirasi</a>
+        </div>
+      </div>
+      <div class="logo-stage" data-parallax><div class="glow"></div><div class="ring"></div><img src="assets/img/logo-osis.png" alt="Logo OSIS SMK Negeri 1 Sintang"></div>
+    </section>
+    <section class="countdown" aria-label="Event terdekat">
+      <div class="cd-info"><p class="cd-label">EVENT TERDEKAT</p><h2 id="cdNama">...</h2><p class="cd-meta" id="cdMeta"></p></div>
+      <div class="cd-boxes">
+        <div class="cd-box"><b data-unit="hari">00</b><span>HARI</span></div><div class="cd-box"><b data-unit="jam">00</b><span>JAM</span></div>
+        <div class="cd-box"><b data-unit="menit">00</b><span>MENIT</span></div><div class="cd-box"><b data-unit="detik">00</b><span>DETIK</span></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="sec kabinet snap-sec" id="kabinet">
+    <div class="k-text" data-reveal>
+      <p class="tag">Kenali Kabinet</p>
+      <h2>Cakrawala <span class="gold">Akselerasi</span></h2>
+      <p id="kMakna"></p><p class="quote" id="kKomitmen"></p>
+      <div class="chips" id="kTagar"></div>
+      <div class="stats">
+        <div class="stat"><b id="stBidang" data-count="0">0</b><span>BIDANG</span></div>
+        <div class="stat"><b id="stOrang" data-count="0">0</b><span>PENGURUS</span></div>
+        <div class="stat"><b>2026/27</b><span>MASA BAKTI</span></div>
+      </div>
+    </div>
+    <button type="button" class="k-photo fit" id="kFoto" data-lb="kabinet" data-i="0" data-tilt data-reveal style="--d:2" aria-label="Perbesar foto seluruh pengurus"><img alt="Foto seluruh pengurus OSIS SMK Negeri 1 Sintang"><span class="zoom">Perbesar foto</span></button>
+  </section>
+
+  <section class="sec snap-sec" id="bidang">
+    <div class="sec-head" data-reveal><p class="tag">Struktur Organisasi</p><h2>Enam bidang, <span class="gold">satu tujuan</span></h2><p>Setiap bidang punya peran masing-masing. Klik foto untuk memperbesar dan membaca penjelasannya.</p></div>
+    <div class="bgrid" id="bidangGrid"></div>
+  </section>
+
+  <section class="sec snap-sec" id="kegiatan">
+    <div class="sec-head" data-reveal><p class="tag">Kegiatan</p><h2>Agenda dan <span class="gold">jejak kegiatan</span></h2></div>
+    <div class="kg">
+      <div><h3 class="sub">Agenda mendatang</h3><ul class="ev-list" id="agendaList"></ul></div>
+      <div><h3 class="sub">Riwayat terbaru</h3><div class="rw" id="riwayatGrid"></div><a class="more soon" href="#" data-soon>Lihat semua riwayat &rarr;</a></div>
+    </div>
+  </section>
+
+  <section class="sec snap-sec" id="terhubung">
+    <div class="hub" data-reveal>
+      <div style="position:relative"><p class="tag">Terhubung</p><h2>Ikuti langkah <span class="gold">kami</span></h2>
+        <p>Dokumentasi, pengumuman, dan informasi terbaru OSIS SMK Negeri 1 Sintang ada di media sosial kami.</p>
+        <a class="btn btn-yellow is-soon" href="#" data-soon>Kirim Aspirasi</a></div>
+      <div class="socgrid" id="socGrid"></div>
+    </div>
+  </section>
+  <div id="footer"></div>
+</main>
+<script src="js/data.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/lightbox.js"></script>
+<script src="js/beranda.js"></script>
+</body>
+</html>
