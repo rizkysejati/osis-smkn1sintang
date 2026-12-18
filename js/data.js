@@ -30,14 +30,14 @@ window.OSIS = {
   menu: [
     { label: 'Beranda', href: 'index.html', ready: true },
     { label: 'Profil', children: [
-      { label: 'Tentang & Kabinet', href: 'profil.html', ready: false },
+      { label: 'Tentang & Kabinet', href: 'profil.html', ready: true },
       { label: 'Pengurus', href: 'pengurus.html', ready: true }
     ] },
     { label: 'Kegiatan', children: [
-      { label: 'Program Kerja', href: 'proker.html', ready: false },
-      { label: 'Agenda', href: 'agenda.html', ready: false },
-      { label: 'Riwayat', href: 'riwayat.html', ready: false },
-      { label: 'Galeri', href: 'galeri.html', ready: false }
+      { label: 'Program Kerja', href: 'proker.html', ready: true },
+      { label: 'Agenda', href: 'agenda.html', ready: true },
+      { label: 'Riwayat', href: 'riwayat.html', ready: true },
+      { label: 'Galeri', href: 'galeri.html', ready: true }
     ] },
     { label: 'Berita', href: 'berita.html', ready: false },
     { label: 'Layanan', children: [
@@ -45,7 +45,7 @@ window.OSIS = {
       { label: 'Pendaftaran Lomba', href: 'daftar.html', ready: false },
       { label: 'Kotak Aspirasi', href: 'aspirasi.html', ready: false }
     ] },
-    { label: 'Kontak', href: 'kontak.html', ready: false }
+    { label: 'Kontak', href: 'kontak.html', ready: true }
   ],
 
   // Countdown memakai event pertama yang tanggalnya belum lewat (WIB).
@@ -61,6 +61,19 @@ window.OSIS = {
     { nama: 'Open Recruitment Pengurus', tanggal: '2026', kategori: 'Internal', foto: null },
     { nama: 'Hari Anak Nasional', tanggal: '23 Juli 2026', kategori: 'Sosial', foto: null }
   ],
+
+  // Program kerja (CONTOH, ganti dengan proker resmi). bidang = id bidang.
+  proker: [
+    { bidang: 'bph', nama: 'Rapat Koordinasi Bulanan', waktu: 'Setiap bulan', desc: 'Evaluasi dan sinkronisasi program seluruh bidang.' },
+    { bidang: 'psdm', nama: 'Pelatihan Kepemimpinan', waktu: 'Semester 1', desc: 'Pembinaan kedisiplinan dan kepemimpinan anggota.' },
+    { bidang: 'kominfo', nama: 'Publikasi dan Dokumentasi', waktu: 'Sepanjang tahun', desc: 'Konten media sosial dan dokumentasi tiap kegiatan.' },
+    { bidang: 'kesekretariatan', nama: 'Pengarsipan Surat dan Notulen', waktu: 'Sepanjang tahun', desc: 'Administrasi dan arsip OSIS yang tertib.' },
+    { bidang: 'kwu', nama: 'Bazar Siswa', waktu: 'Semester 2', desc: 'Wadah usaha siswa sekaligus pendanaan kegiatan.' },
+    { bidang: 'sosma', nama: 'Bakti Sosial', waktu: 'Semester 1', desc: 'Kegiatan peduli sesama bersama masyarakat sekitar.' }
+  ],
+
+  // Alamat peta (tautan pencarian Google Maps).
+  peta: 'https://www.google.com/maps/search/?api=1&query=SMK+Negeri+1+Sintang',
 
   // jumlah = total orang di bidang (orang pertama = jabatan[0]).
   // deskripsi: PSDM dari caption Instagram OSIS; yang lain (CONTOH) sesuaikan dengan caption resmi.

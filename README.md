@@ -26,7 +26,7 @@ Mode gelap/terang (tombol di header), lightbox untuk semua foto (panah, swipe, E
 ## Roadmap
 Deploy: lihat `docs/VERCEL.md`.
 
-Tahap 2: Profil, Program Kerja, Agenda, Riwayat, Berita, Galeri, Ekskul, Kontak. Tahap 3: Supabase (database, login, Kotak Aspirasi). Tahap 4: halaman admin dan dokumen `docs/` (Supabase, Vercel, panduan admin).
+Tahap 2 (sudah): Profil, Program Kerja, Agenda, Riwayat, Galeri, Kontak. Berikutnya: Berita, Ekskul, Pendaftaran Lomba, lalu Supabase (Kotak Aspirasi) dan admin.
 
 ## Catatan
 Nama dan foto anggota masih placeholder. Minta persetujuan pembina sebelum dipublikasikan.
