@@ -60,3 +60,16 @@
   });
   addEventListener('pageshow', function () { document.body.classList.remove('page-out'); });
 })();
+
+/* Perbaiki --img:url(...) relatif: url() di custom property dihitung dari folder css/, jadi dijadikan alamat absolut. */
+(function () {
+  function fix(el) {
+    var v = el.style.getPropertyValue('--img'); if (!v) return;
+    var m = /url\(\s*["']?([^"')]+)["']?\s*\)/.exec(v);
+    if (!m || /^(https?:|file:|data:|blob:|\/)/.test(m[1])) return;
+    el.style.setProperty('--img', 'url("' + new URL(m[1], document.baseURI).href + '")');
+  }
+  function all(root) { if (root.nodeType !== 1) return; if (root.style) fix(root); root.querySelectorAll('[style*="--img"]').forEach(fix); }
+  new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forEach(all); }); }).observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener('DOMContentLoaded', function () { all(document.body); });
+})();

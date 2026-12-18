@@ -9,20 +9,20 @@
 
   function semua() {
     var k = D.kabinet;
-    return '<button type="button" class="pano fit" data-lb="kabinet" data-i="0" style="--img:url(' + esc(k.foto) + ')" aria-label="Perbesar foto seluruh pengurus"><img src="' + esc(k.foto) + '" alt="Foto seluruh pengurus ' + esc(D.masaBakti) + '"><span class="zoom">Perbesar foto</span></button>' +
+    return '<button type="button" class="pano fit" data-lb="kabinet" data-i="0" style="--img:url(' + esc(OSISU.abs(k.foto)) + ')" aria-label="Perbesar foto seluruh pengurus"><img src="' + esc(k.foto) + '" alt="Foto seluruh pengurus ' + esc(D.masaBakti) + '"><span class="zoom">Perbesar foto</span></button>' +
       '<aside class="semua-info rise"><p class="tag">Kabinet ' + esc(D.masaBakti) + '</p><h2>Cakrawala <span>Akselerasi</span></h2><p>' + esc(k.makna) + '</p>' +
       '<div class="mini"><div><b>' + B.length + '</b><span>Bidang</span></div><div><b>' + total + '</b><span>Pengurus</span></div></div>' +
       '<div class="chips">' + B.map(function (b) { return '<button type="button" class="chip" data-go="' + b.id + '">' + esc(b.tab) + '</button>'; }).join('') + '</div></aside>';
   }
   function poster(b) {
     if (!b.foto) return '<div class="poster fit" style="--img:none"><span class="count">' + b.anggota.length + ' orang</span></div>';
-    return '<button type="button" class="poster fit" data-lb="kabinet" data-i="' + b.fi + '" style="--img:url(' + esc(b.foto) + ')" aria-label="Perbesar foto dan baca penjelasan ' + esc(b.nama) + '"><img src="' + esc(b.foto) + '" alt="Foto tim ' + esc(b.nama) + '"><span class="count">' + b.anggota.length + ' orang</span><span class="zoom">Foto &amp; penjelasan bidang</span></button>';
+    return '<button type="button" class="poster fit" data-lb="kabinet" data-i="' + b.fi + '" style="--img:url(' + esc(OSISU.abs(b.foto)) + ')" aria-label="Perbesar foto dan baca penjelasan ' + esc(b.nama) + '"><img src="' + esc(b.foto) + '" alt="Foto tim ' + esc(b.nama) + '"><span class="count">' + b.anggota.length + ' orang</span><span class="zoom">Foto &amp; penjelasan bidang</span></button>';
   }
   function card(b, list) {
     return function (p, i) {
       var lead = /^(ketua|koordinator)$/i.test(p.jabatan), photo, attrs = '';
       if (p.foto) { var k = list.length; list.push({ src: p.foto, label: p.jabatan + ' \u00B7 ' + b.tab, title: p.nama, desc: p.kelas + ' \u00B7 ' + b.nama }); attrs = ' data-lb="anggota-' + b.id + '" data-i="' + k + '" role="button" tabindex="0"'; }
-      photo = p.foto ? '<div class="pphoto fit" style="--img:url(' + esc(p.foto) + ')"><img src="' + esc(p.foto) + '" alt="' + esc(p.nama) + '">' : '<div class="pphoto">' + SIL;
+      photo = p.foto ? '<div class="pphoto fit" style="--img:url(' + esc(OSISU.abs(p.foto)) + ')"><img src="' + esc(p.foto) + '" alt="' + esc(p.nama) + '">' : '<div class="pphoto">' + SIL;
       return '<article class="pcard' + (lead ? ' lead' : '') + '" style="--i:' + i + '" data-tilt' + attrs + '>' + photo + '<span class="badge">' + esc(p.jabatan) + '</span></div>' +
         '<div class="pinfo"><h3>' + esc(p.nama) + '</h3><p>' + esc(p.kelas) + '</p></div></article>';
     };
@@ -42,7 +42,7 @@
   function select(i, first) {
     cur = i;
     tabs.querySelectorAll('.tab').forEach(function (t, k) { t.classList.toggle('on', k === i); t.setAttribute('aria-selected', k === i); });
-    movePill(); history.replaceState(null, '', '#' + TABS[i].id);
+    movePill(); history.replaceState(null, '', location.pathname + location.search + '#' + TABS[i].id);
     if (first) return render(i);
     stage.classList.add('out'); setTimeout(function () { render(i); stage.classList.remove('out'); }, 200);
   }
@@ -62,7 +62,7 @@
 
   // section penjelasan peran bidang
   $('peranGrid').innerHTML = B.map(function (b, i) {
-    var th = b.foto ? '<button type="button" class="thumb fit" data-lb="kabinet" data-i="' + b.fi + '" style="--img:url(' + esc(b.foto) + ')" aria-label="Perbesar foto ' + esc(b.nama) + '"><img src="' + esc(b.foto) + '" alt="" loading="lazy"></button>' : '';
+    var th = b.foto ? '<button type="button" class="thumb fit" data-lb="kabinet" data-i="' + b.fi + '" style="--img:url(' + esc(OSISU.abs(b.foto)) + ')" aria-label="Perbesar foto ' + esc(b.nama) + '"><img src="' + esc(b.foto) + '" alt="" loading="lazy"></button>' : '';
     return '<article class="pcard2" data-reveal style="--d:' + (i % 3) + '"><div class="top">' + th + '<div><h3>' + esc(b.nama) + '</h3><span class="n">' + b.anggota.length + ' orang</span></div></div><p>' + esc(b.deskripsi) + '</p><a href="#' + b.id + '" data-go="' + b.id + '">Lihat tim &rarr;</a></article>';
   }).join('');
   var s = D.sosial.instagram; if (s && s.url) $('ctaIg').href = s.url; else $('ctaIg').remove();

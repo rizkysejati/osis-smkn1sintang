@@ -13,10 +13,10 @@
       var k = D.kabinet;
       $('pjudul').innerHTML = 'Cakrawala <span class="gold">Akselerasi</span>'; $('pmakna').textContent = k.makna; $('pkomit').textContent = k.komitmen;
       $('ptagar').innerHTML = k.tagar.map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join('');
-      $('pfoto').querySelector('img').src = k.foto; $('pfoto').style.setProperty('--img', 'url(' + k.foto + ')');
+      $('pfoto').querySelector('img').src = k.foto; $('pfoto').style.setProperty('--img', 'url(' + OSISU.abs(k.foto) + ')');
       $('palamat').textContent = D.alamat;
       $('pbidang').innerHTML = D.bidang.map(function (b, i) {
-        return '<article class="bcard" data-reveal style="--d:' + (i % 3) + '"><button type="button" class="thumb fit" data-lb="kabinet" data-i="' + b.fi + '" style="--img:url(' + esc(b.foto) + ')"><img src="' + esc(b.foto) + '" alt="" loading="lazy"></button><div class="bt"><h3>' + esc(b.nama) + '</h3><p>' + esc(b.deskripsi) + '</p><div class="bm"><span>' + b.anggota.length + ' orang</span><a href="pengurus.html#' + b.id + '">Lihat tim &rarr;</a></div></div></article>';
+        return '<article class="bcard" data-reveal style="--d:' + (i % 3) + '"><button type="button" class="thumb fit" data-lb="kabinet" data-i="' + b.fi + '" style="--img:url(' + esc(OSISU.abs(b.foto)) + ')"><img src="' + esc(b.foto) + '" alt="" loading="lazy"></button><div class="bt"><h3>' + esc(b.nama) + '</h3><p>' + esc(b.deskripsi) + '</p><div class="bm"><span>' + b.anggota.length + ' orang</span><a href="pages/pengurus.html#' + b.id + '">Lihat tim &rarr;</a></div></div></article>';
       }).join('');
     },
     proker: function () {
@@ -48,6 +48,26 @@
       D.koleksi.galeri = list;
       $('ggal').innerHTML = list.map(function (p, i) { return '<button type="button" data-lb="galeri" data-i="' + i + '" data-reveal style="--d:' + (i % 4) + '" aria-label="' + esc(p.title) + '"><img src="' + esc(p.src) + '" alt="' + esc(p.title) + '" loading="lazy"></button>'; }).join('');
       soc('gsoc');
+    },
+    ekskul: function () {
+      var cats = ['semua'].concat(D.ekskul.map(function (x) { return x.kategori; }).filter(function (v, i, a) { return a.indexOf(v) === i; })), cur = 'semua', f = $('efilter'), g = $('egrid');
+      f.innerHTML = cats.map(function (c, i) { return '<button data-f="' + esc(c) + '"' + (i ? '' : ' class="on"') + '>' + (i ? esc(c) : 'Semua') + '</button>'; }).join('');
+      function draw() {
+        g.innerHTML = D.ekskul.filter(function (x) { return cur === 'semua' || x.kategori === cur; }).map(function (x, i) { return '<article class="card" data-reveal style="--d:' + (i % 3) + '"><span class="meta">' + esc(x.kategori) + ' \u00B7 ' + esc(x.jadwal) + '</span><h3>' + esc(x.nama) + '</h3><p>' + esc(x.desc) + '</p></article>'; }).join('');
+        OSISFX.scan();
+      }
+      f.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; cur = b.dataset.f; f.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); draw(); });
+      draw();
+    },
+    berita: function () {
+      $('bgrid').innerHTML = D.berita.map(function (b, i) {
+        return '<article class="card" data-reveal style="--d:' + (i % 3) + '"><span class="meta">' + esc(b.kategori) + ' \u00B7 ' + esc(b.tanggal) + '</span><h3>' + esc(b.judul) + '</h3><p>' + esc(b.ringkas) + '</p><p class="isi" hidden style="margin-top:10px">' + esc(b.isi) + '</p><button type="button" class="btn btn-dark" data-more style="margin-top:14px;padding:9px 18px;font-size:13px">Baca selengkapnya</button></article>';
+      }).join('');
+      $('bgrid').addEventListener('click', function (e) {
+        var t = e.target.closest('[data-more]'); if (!t) return;
+        var p = t.parentNode.querySelector('.isi'); p.hidden = !p.hidden; t.textContent = p.hidden ? 'Baca selengkapnya' : 'Tutup';
+      });
+      soc('bsoc');
     },
     kontak: function () {
       $('kalamat').textContent = D.alamat; $('kpeta').href = D.peta; soc('ksoc');

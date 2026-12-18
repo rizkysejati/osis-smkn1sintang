@@ -15,16 +15,17 @@
     return ['instagram', 'tiktok', 'youtube', 'email'].filter(function (k) { return D.sosial[k] && D.sosial[k].url; })
       .map(function (k) { return { key: k, label: NAMES[k], url: D.sosial[k].url, handle: D.sosial[k].handle, icon: ICON[k] }; });
   }
-  window.OSISU = { esc: esc, sosialList: sosialList };
+  function abs(p) { return /^(https?:|file:|data:|blob:|\/)/.test(p) ? p : new URL(p, document.baseURI).href; }
+  window.OSISU = { esc: esc, abs: abs, sosialList: sosialList };
 
   function leaf(m, cls) {
     if (!m.ready) return '<a href="#" class="soon" data-soon>' + esc(m.label) + '</a>';
-    var on = m.href.replace('.html', '') === file;
+    var on = m.href.split('/').pop().replace('.html', '') === file;
     return '<a href="' + m.href + '"' + (on ? ' class="active" aria-current="page"' : '') + '>' + esc(m.label) + '</a>';
   }
   function item(m) {
     if (!m.children) return leaf(m);
-    var on = m.children.some(function (c) { return c.ready && c.href.replace('.html', '') === file; });
+    var on = m.children.some(function (c) { return c.ready && c.href.split('/').pop().replace('.html', '') === file; });
     return '<div class="grp' + (on ? ' active' : '') + '"><button class="grp-btn" aria-expanded="false">' + esc(m.label) +
       '<svg viewBox="0 0 10 6" width="10" height="6" fill="none" stroke="currentColor" stroke-width="2"><path d="m1 1 4 4 4-4"/></svg></button>' +
       '<div class="drop">' + m.children.map(leaf).join('') + '</div></div>';

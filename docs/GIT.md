@@ -1,0 +1,70 @@
+# Panduan Git untuk Website OSIS
+
+Satu repository, banyak versi. Setiap versi = satu **commit** + satu **tag** (v1, v2, v3, ...). Dengan begitu semua langkah tersimpan dan bisa dibuka lagi kapan saja.
+
+## Daftar versi
+| Tag | Isi |
+|---|---|
+| v1 | Tahap 1: Beranda + Pengurus (desain awal) |
+| v2 | Header/footer baru, lightbox, mode gelap/terang, kabinet, foto seluruh pengurus |
+| v3 | Halaman Profil, Program Kerja, Agenda, Riwayat, Galeri, Kontak + `docs/VERCEL.md` |
+| v4 | Halaman dipindah ke folder `pages/`, deskripsi bidang dari caption IG, halaman Ekskul dan Berita |
+| v5 | Perbaikan tautan antar halaman, deskripsi bidang diringkas, contoh foto anggota (Ketua) |
+
+## A. Persiapan sekali saja
+1. Pasang Git (git-scm.com) dan buat akun GitHub.
+2. Atur identitas:
+   ```
+   git config --global user.name "Nama Kamu"
+   git config --global user.email "emailkamu@gmail.com"
+   ```
+3. Buat repository kosong di GitHub: **New repository**, nama `osis-smkn1sintang`, tanpa README.
+4. Ekstrak zip versi pertama ke satu folder kerja, mis. `osis-smkn1sintang`.
+
+## B. Menyimpan versi pertama (v1)
+Di folder kerja yang berisi file v1:
+```
+git init
+git add .
+git commit -m "v1: Beranda dan Pengurus"
+git tag v1
+git branch -M main
+git remote add origin https://github.com/<username>/osis-smkn1sintang.git
+git push -u origin main --tags
+```
+
+## C. Menyimpan versi berikutnya (v2, v3, v4, dst)
+Ulangi untuk setiap zip baru, berurutan:
+1. **Hapus isi folder kerja kecuali folder `.git`** (folder tersembunyi, jangan dihapus). Ini penting agar file yang sudah dihapus atau dipindah di versi baru ikut hilang.
+2. Ekstrak zip versi baru ke folder kerja (file boleh menimpa).
+3. Simpan:
+   ```
+   git add -A
+   git status
+   git commit -m "v2: header footer baru, lightbox, mode gelap"
+   git tag v2
+   git push origin main --tags
+   ```
+4. Ganti `v2` dan pesan commit sesuai versinya. Contoh pesan:
+   - `v3: halaman profil, proker, agenda, riwayat, galeri, kontak`
+   - `v4: pindahkan halaman ke folder pages`
+
+Isi folder zip biasanya satu folder `osis-smkn1sintang/`. Pastikan yang disalin adalah isinya (index.html, css, js, dll), bukan folder pembungkusnya.
+
+## D. Kalau kamu sudah terlanjur punya folder v3
+Tidak perlu mundur. Lakukan seperti B untuk folder sekarang dan beri `git commit -m "v3: ..."` lalu `git tag v3`. Riwayat v1 dan v2 hanya ada kalau zip lamanya masih kamu simpan; kalau tidak, mulai saja dari v3.
+
+## E. Perintah yang berguna
+- Lihat riwayat: `git log --oneline`
+- Lihat tag: `git tag`
+- Buka versi lama (hanya lihat): `git checkout v2`, kembali: `git checkout main`
+- Batalkan perubahan yang belum di-commit: `git restore .`
+- Cek apa yang berubah: `git status` dan `git diff`
+
+## F. Hubungan dengan Vercel
+Jika proyek Vercel terhubung ke repository ini, setiap `git push origin main` otomatis men-deploy versi terbaru. Tag hanya penanda dan tidak memicu deploy tambahan. Panduan Vercel lengkap ada di `docs/VERCEL.md`.
+
+## G. Kebiasaan baik
+- Satu versi = satu commit dengan pesan jelas.
+- Jangan commit kunci rahasia (mis. `service_role` Supabase). `.gitignore` sudah menyiapkan `.env`.
+- Sebelum push, buka `index.html` lokal sebentar untuk memastikan tidak ada yang rusak.

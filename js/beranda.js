@@ -40,13 +40,13 @@
   $('kTagar').innerHTML = D.kabinet.tagar.map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join('');
   var total = D.bidang.reduce(function (n, b) { return n + b.anggota.length; }, 0);
   $('stBidang').dataset.count = D.bidang.length; $('stOrang').dataset.count = total;
-  $('kFoto').style.setProperty('--img', 'url(' + D.kabinet.foto + ')'); $('kFoto').querySelector('img').src = D.kabinet.foto;
+  $('kFoto').style.setProperty('--img', 'url(' + OSISU.abs(D.kabinet.foto) + ')'); $('kFoto').querySelector('img').src = D.kabinet.foto;
 
   // bidang
   $('bidangGrid').innerHTML = D.bidang.map(function (b, i) {
-    var th = b.foto ? '<button type="button" class="thumb fit" data-lb="kabinet" data-i="' + b.fi + '" style="--img:url(' + esc(b.foto) + ')" aria-label="Perbesar foto ' + esc(b.nama) + '"><img src="' + esc(b.foto) + '" alt="" loading="lazy"></button>' : '<div class="thumb ph"></div>';
+    var th = b.foto ? '<button type="button" class="thumb fit" data-lb="kabinet" data-i="' + b.fi + '" style="--img:url(' + esc(OSISU.abs(b.foto)) + ')" aria-label="Perbesar foto ' + esc(b.nama) + '"><img src="' + esc(b.foto) + '" alt="" loading="lazy"></button>' : '<div class="thumb ph"></div>';
     return '<article class="bcard" data-reveal style="--d:' + (i % 3) + '">' + th + '<div class="bt"><h3>' + esc(b.nama) + '</h3><p>' + esc(b.deskripsi) +
-      '</p><div class="bm"><span>' + b.anggota.length + ' orang</span><a href="pengurus.html#' + b.id + '">Lihat tim &rarr;</a></div></div></article>';
+      '</p><div class="bm"><span>' + b.anggota.length + ' orang</span><a href="pages/pengurus.html#' + b.id + '">Lihat tim &rarr;</a></div></div></article>';
   }).join('');
 
   // agenda + riwayat
