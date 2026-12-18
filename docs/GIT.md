@@ -10,6 +10,7 @@ Satu repository, banyak versi. Setiap versi = satu **commit** + satu **tag** (v1
 | v3 | Halaman Profil, Program Kerja, Agenda, Riwayat, Galeri, Kontak + `docs/VERCEL.md` |
 | v4 | Halaman dipindah ke folder `pages/`, deskripsi bidang dari caption IG, halaman Ekskul dan Berita |
 | v5 | Perbaikan tautan antar halaman, deskripsi bidang diringkas, contoh foto anggota (Ketua) |
+| v6 | Agenda bisa diklik (detail + tambah ke kalender), Pendaftaran Lomba, Kotak Aspirasi (via email), poster Ketua dibersihkan |
 
 ## A. Persiapan sekali saja
 1. Pasang Git (git-scm.com) dan buat akun GitHub.

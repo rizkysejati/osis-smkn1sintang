@@ -7,6 +7,22 @@
       return '<a class="soc" data-reveal style="--d:' + i + '" href="' + esc(s.url) + '" target="_blank" rel="noopener"><span class="si">' + s.icon + '</span><span><b>' + s.label + '</b><small>' + esc(s.handle) + '</small></span></a>';
     }).join('');
   }
+  function modal(html) {
+    var m = document.createElement('div'); m.className = 'modal';
+    m.innerHTML = '<div class="m-box" role="dialog" aria-modal="true"><button type="button" class="m-x" aria-label="Tutup">&times;</button>' + html + '</div>';
+    function close() { m.remove(); document.body.style.overflow = ''; document.removeEventListener('keydown', key); }
+    function key(e) { if (e.key === 'Escape') close(); }
+    m.addEventListener('click', function (e) { if (e.target === m || e.target.closest('.m-x')) close(); });
+    document.addEventListener('keydown', key); document.body.style.overflow = 'hidden'; document.body.appendChild(m); return m;
+  }
+  function tgl(t, o) { o.timeZone = 'Asia/Jakarta'; return t.toLocaleDateString('id-ID', o); }
+  function jam(t) { return t.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jakarta' }).replace('.', ':') + ' WIB'; }
+  function mailto(subject, body) { location.href = 'mailto:' + D.sosial.email.url.replace('mailto:', '') + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body); }
+  function ics(e) {
+    var t = new Date(e.tanggal), f = function (d) { return d.toISOString().replace(/[-:]|\.\d{3}/g, ''); }, end = new Date(t.getTime() + 2 * 3600000);
+    var txt = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'BEGIN:VEVENT', 'UID:' + e.id + '@osis-smkn1sintang', 'DTSTAMP:' + f(new Date()), 'DTSTART:' + f(t), 'DTEND:' + f(end), 'SUMMARY:' + e.nama, 'LOCATION:' + (e.lokasi || ''), 'DESCRIPTION:' + (e.deskripsi || ''), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/calendar' })); a.download = e.id + '.ics'; a.click();
+  }
   function bidangName(id) { var b = D.bidang.filter(function (x) { return x.id === id; })[0]; return b ? b.tab : id; }
   var R = {
     profil: function () {
@@ -31,11 +47,39 @@
       draw();
     },
     agenda: function () {
-      var up = D.events.map(function (e) { return { e: e, t: new Date(e.tanggal) }; }).filter(function (x) { return x.t > Date.now(); }).sort(function (a, b) { return a.t - b.t; });
-      function d(t, o) { o.timeZone = 'Asia/Jakarta'; return t.toLocaleDateString('id-ID', o); }
+      var all = D.events.map(function (e) { return { e: e, t: new Date(e.tanggal) }; }).sort(function (a, b) { return a.t - b.t; });
+      var up = all.filter(function (x) { return x.t > Date.now(); });
       $('alist').innerHTML = up.length ? up.map(function (x, i) {
-        return '<li class="ev" data-reveal style="--d:' + i + '"><div class="date"><b>' + d(x.t, { day: 'numeric' }) + '</b><span>' + d(x.t, { month: 'short' }).toUpperCase() + '</span></div><div><h4>' + esc(x.e.nama) + '</h4><p>' + d(x.t, { weekday: 'long', year: 'numeric' }) + ' \u00B7 ' + esc(x.e.lokasi || '') + '</p></div></li>';
+        return '<li data-reveal style="--d:' + i + '"><button type="button" class="ev" data-id="' + esc(x.e.id) + '"><div class="date"><b>' + tgl(x.t, { day: 'numeric' }) + '</b><span>' + tgl(x.t, { month: 'short' }).toUpperCase() + '</span></div><div><h4>' + esc(x.e.nama) + '</h4><p>' + tgl(x.t, { weekday: 'long', year: 'numeric' }) + ' \u00B7 ' + esc(x.e.lokasi || '') + '</p></div><span class="go">Detail &rarr;</span></button></li>';
       }).join('') : '<li class="empty">Belum ada agenda mendatang.</li>';
+      function open(id) {
+        var x = all.filter(function (a) { return a.e.id === id; })[0]; if (!x) return; var e = x.e;
+        var m = modal('<p class="tag">' + esc(e.kategori || 'Agenda') + '</p><h3>' + esc(e.nama) + '</h3><div class="info"><div><b>Tanggal</b>' + tgl(x.t, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + '</div><div><b>Waktu</b>' + jam(x.t) + '</div><div><b>Tempat</b>' + esc(e.lokasi || '-') + '</div><div><b>Penanggung jawab</b>' + esc(e.pj || '-') + '</div></div><p class="m-desc">' + esc(e.deskripsi || 'Detail menyusul.') + '</p><button type="button" class="btn btn-yellow" data-ics>Tambah ke kalender</button>');
+        m.querySelector('[data-ics]').addEventListener('click', function () { ics(e); });
+        history.replaceState(null, '', location.pathname + '#' + id);
+      }
+      $('alist').addEventListener('click', function (ev) { var b = ev.target.closest('[data-id]'); if (b) open(b.dataset.id); });
+      var h = location.hash.slice(1); if (h) open(h);
+    },
+    daftar: function () {
+      function status(l) { return new Date(l.tutup) > Date.now(); }
+      $('dgrid').innerHTML = D.lomba.map(function (l, i) {
+        var on = status(l);
+        return '<article class="card" data-reveal style="--d:' + (i % 3) + '"><span class="meta">' + (on ? 'Dibuka' : 'Ditutup') + ' \u00B7 ' + esc(l.tingkat) + '</span><h3>' + esc(l.nama) + '</h3><p>' + esc(l.desc) + '</p><p style="margin-top:10px;font-size:13px"><b>Tutup:</b> ' + tgl(new Date(l.tutup), { day: 'numeric', month: 'long', year: 'numeric' }) + '</p><button type="button" class="btn ' + (on ? 'btn-yellow' : 'btn-dark') + '" data-l="' + esc(l.id) + '" style="margin-top:14px;padding:10px 20px;font-size:14px"' + (on ? '' : ' disabled') + '>' + (on ? 'Daftar' : 'Pendaftaran ditutup') + '</button></article>';
+      }).join('');
+      $('dgrid').addEventListener('click', function (ev) {
+        var b = ev.target.closest('[data-l]'); if (!b || b.disabled) return;
+        var l = D.lomba.filter(function (x) { return x.id === b.dataset.l; })[0];
+        var m = modal('<p class="tag">Pendaftaran</p><h3>' + esc(l.nama) + '</h3><p class="m-desc">Hadiah: ' + esc(l.hadiah) + '</p><ul class="syarat">' + l.syarat.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul><form class="mform"><input name="nama" placeholder="Nama lengkap / nama tim" required><input name="kelas" placeholder="Kelas" required><input name="kontak" placeholder="No. WhatsApp" required><button class="btn btn-yellow" type="submit">Kirim pendaftaran lewat Email</button></form><p class="note">Membuka aplikasi email. Pendaftaran online otomatis menyusul.</p>');
+        m.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); var f = e.target; mailto('Pendaftaran ' + l.nama, 'Lomba: ' + l.nama + '\nNama: ' + f.nama.value + '\nKelas: ' + f.kelas.value + '\nKontak: ' + f.kontak.value); });
+      });
+    },
+    aspirasi: function () {
+      $('abidang').innerHTML = '<option value="Umum">Umum / OSIS</option>' + D.bidang.map(function (b) { return '<option>' + esc(b.nama) + '</option>'; }).join('');
+      $('aform').addEventListener('submit', function (e) {
+        e.preventDefault(); var f = e.target, anon = f.anon.checked;
+        mailto('[Aspirasi] ' + f.kategori.value + ' - ' + f.bidang.value, 'Kategori: ' + f.kategori.value + '\nUntuk: ' + f.bidang.value + '\nPengirim: ' + (anon ? 'Anonim' : (f.nama.value || '-') + ' (' + (f.kelas.value || '-') + ')') + '\n\n' + f.pesan.value);
+      });
     },
     riwayat: function () {
       $('rtl').innerHTML = D.riwayat.map(function (r, i) {

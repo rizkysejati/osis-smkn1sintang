@@ -27,7 +27,7 @@ Mode gelap/terang (tombol di header), lightbox untuk semua foto (panah, swipe, E
 ## Roadmap
 Deploy: lihat `docs/VERCEL.md`. Git per versi: lihat `docs/GIT.md`.
 
-Sudah: Beranda, Profil, Pengurus, Program Kerja, Agenda, Riwayat, Galeri, Ekskul, Berita, Kontak. Berikutnya: Pendaftaran Lomba, Supabase (Kotak Aspirasi) dan admin.
+Sudah: semua halaman menu kecuali Admin. Kotak Aspirasi dan Pendaftaran Lomba sementara mengirim lewat email; Supabase (simpan online) dan halaman Admin menyusul.
 
 ## Catatan
 Nama dan foto anggota masih placeholder. Minta persetujuan pembina sebelum dipublikasikan.

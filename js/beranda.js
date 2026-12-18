@@ -52,8 +52,8 @@
   // agenda + riwayat
   var up = D.events.map(function (e) { return { e: e, t: new Date(e.tanggal) }; }).filter(function (x) { return x.t > Date.now(); }).sort(function (a, b) { return a.t - b.t; });
   $('agendaList').innerHTML = up.length ? up.map(function (x, i) {
-    return '<li class="ev" data-reveal style="--d:' + i + '"><div class="date"><b>' + tz(x.t, { day: 'numeric' }) + '</b><span>' + tz(x.t, { month: 'short' }).toUpperCase() + '</span></div><div><h4>' + esc(x.e.nama) + '</h4><p>' +
-      esc(x.e.lokasi || '') + '</p></div></li>';
+    return '<li data-reveal style="--d:' + i + '"><a class="ev" href="pages/agenda.html#' + esc(x.e.id || '') + '"><div class="date"><b>' + tz(x.t, { day: 'numeric' }) + '</b><span>' + tz(x.t, { month: 'short' }).toUpperCase() + '</span></div><div><h4>' + esc(x.e.nama) + '</h4><p>' +
+      esc(x.e.lokasi || '') + '</p></div></a></li>';
   }).join('') : '<li class="ev"><div><h4>Belum ada agenda</h4></div></li>';
   $('riwayatGrid').innerHTML = D.riwayat.map(function (r, i) {
     return '<article class="rcard" data-reveal style="--d:' + i + '"><div class="rph"><em>' + esc(r.kategori) + '</em>Foto menyusul</div><h4>' + esc(r.nama) + '</h4><p>' + esc(r.tanggal) + '</p></article>';
