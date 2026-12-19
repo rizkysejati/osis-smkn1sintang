@@ -129,3 +129,9 @@ button.card-btn{text-align:left;font:inherit;color:inherit;cursor:pointer;displa
 .f-peta{padding:10px clamp(20px,5.5vw,80px) 34px}
 @media(max-width:900px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.nlayout,.peta{grid-template-columns:minmax(0,1fr)}.agenda-wrap{grid-template-columns:minmax(0,1fr)}.peta-map iframe{min-height:260px}.head-flex .filters{justify-content:flex-start}}
 @media(max-width:600px){.rgrid{grid-template-columns:minmax(0,1fr)}.nitem{grid-template-columns:96px minmax(0,1fr)}.vbox iframe,.vid iframe{height:560px}.bisi p{font-size:16px}.peta-info{padding:20px}.cal-sel select{font-size:13px;padding:8px 6px}.kal{padding:16px}}
+
+.bgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin:8px 0 12px}
+.bgal button{padding:0;border:0;border-radius:12px;overflow:hidden;aspect-ratio:4/5;background:#111;cursor:zoom-in}
+.bgal img{width:100%;height:100%;object-fit:contain;display:block}
+.bfig{cursor:zoom-in}
+a.card{color:inherit;text-decoration:none;display:block}a.card *{text-decoration:none}

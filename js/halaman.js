@@ -117,9 +117,9 @@
       f.innerHTML = cats.map(function (c, i) { return '<button type="button" data-f="' + esc(c) + '"' + (i ? '' : ' class="on"') + '>' + esc(c) + '</button>'; }).join('');
       function draw() {
         var l = D.riwayat.filter(function (r) { return cur === 'Semua' || r.kategori === cur; });
-        D.koleksi.riwayat = l.map(function (r) { return { src: r.foto, label: r.kategori, title: r.nama, desc: r.tanggal + ' \u2014 ' + (r.desc || '') }; });
+        D.riwayat.forEach(function (r) { D.koleksi['riwayat-' + r.id] = (r.fotos || [r.foto]).map(function (f, k, a) { return { src: f, label: r.kategori + (a.length > 1 ? ' \u00B7 ' + (k + 1) + '/' + a.length : ''), title: r.nama, desc: r.tanggal + ' \u2014 ' + (r.desc || '') }; }); });
         g.innerHTML = l.map(function (r, i) {
-          return '<article class="rk" data-reveal style="--d:' + (i % 3) + '"><button type="button" class="rk-ph fit" data-lb="riwayat" data-i="' + i + '" style="--img:url(' + OSISU.abs(r.foto) + ')" aria-label="Perbesar foto ' + esc(r.nama) + '"><img src="' + esc(r.foto) + '" alt="' + esc(r.nama) + '" loading="lazy"><em>' + esc(r.kategori) + '</em></button><div class="rk-b"><span class="rk-d">' + esc(r.tanggal) + '</span><h3>' + esc(r.nama) + '</h3><p>' + esc(r.desc) + '</p><button type="button" class="rk-l" data-lb="riwayat" data-i="' + i + '">Lihat dokumentasi &rarr;</button></div></article>';
+          return '<article class="rk" data-reveal style="--d:' + (i % 3) + '"><button type="button" class="rk-ph fit" data-lb="riwayat-' + r.id + '" data-i="0" style="--img:url(' + OSISU.abs(r.foto) + ')" aria-label="Perbesar foto ' + esc(r.nama) + '"><img src="' + esc(r.foto) + '" alt="' + esc(r.nama) + '" loading="lazy"><em>' + esc(r.kategori) + '</em></button><div class="rk-b"><span class="rk-d">' + esc(r.tanggal) + '</span><h3>' + esc(r.nama) + '</h3><p>' + esc(r.desc) + '</p><button type="button" class="rk-l" data-lb="riwayat-' + r.id + '" data-i="0">Lihat dokumentasi (' + (r.fotos || [r.foto]).length + ' foto) &rarr;</button></div></article>';
         }).join('') || '<p class="empty">Belum ada kegiatan.</p>';
         OSISFX.scan();
       }
@@ -166,10 +166,11 @@
     'berita-detail': function () {
       var id = new URLSearchParams(location.search).get('id'), b = D.berita.filter(function (x) { return x.id === id; })[0] || D.berita[0];
       document.title = b.judul + ' | OSIS SMK Negeri 1 Sintang';
+      D.koleksi['berita-' + b.id] = (b.galeri || [b.foto]).map(function (f) { return { src: f, label: b.kategori, title: b.judul, desc: b.tanggal }; });
       var url = location.href, wa = 'https://wa.me/?text=' + encodeURIComponent(b.judul + ' ' + url);
       $('bdetail').innerHTML = '<p class="crumb"><a href="pages/berita.html">Berita</a> &rsaquo; ' + esc(b.kategori) + '</p><h1>' + esc(b.judul) + '</h1><div class="bmeta"><span>' + esc(b.tanggal) + '</span><span>' + esc(b.kategori) + '</span><span>Oleh ' + esc(b.penulis) + '</span></div>' +
-        '<figure class="bfig fit" style="--img:url(' + OSISU.abs(b.foto) + ')"><img src="' + esc(b.foto) + '" alt="' + esc(b.judul) + '"></figure>' +
-        '<div class="bisi">' + b.isi.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>' +
+        '<figure class="bfig fit" data-lb="berita-' + b.id + '" data-i="0" style="--img:url(' + OSISU.abs(b.foto) + ')"><img src="' + esc(b.foto) + '" alt="' + esc(b.judul) + '"></figure>' +
+        '<div class="bisi">' + b.isi.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>' + (b.galeri && b.galeri.length > 1 ? '<div class="bgal">' + b.galeri.map(function (f, k) { return '<button type="button" data-lb="berita-' + b.id + '" data-i="' + k + '" aria-label="Foto ' + (k + 1) + '"><img src="' + esc(f) + '" alt="" loading="lazy"></button>'; }).join('') + '</div>' : '') +
         '<div class="bshare"><b>Bagikan:</b><a href="' + wa + '" target="_blank" rel="noopener">WhatsApp</a><button type="button" id="bcopy">Salin tautan</button></div>';
       $('bcopy').addEventListener('click', function () { (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { $('bcopy').textContent = 'Tersalin'; }, function () { prompt('Salin tautan:', url); }); });
       $('brelated').innerHTML = D.berita.filter(function (x) { return x.id !== b.id; }).slice(0, 3).map(function (x) {

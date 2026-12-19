@@ -184,3 +184,8 @@ button.chip:hover{background:var(--yellow);color:#0d0d0d;transform:translateY(-2
 .f-peta .peta .alamat,.f-peta .peta .peta-list b{color:#555}
 .f-peta .peta .tag{color:#9a7400}
 .f-peta .peta-btn .btn-dark{background:#0d0d0d;color:#fff}
+
+.f-mini{margin-top:16px;max-width:320px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.15)}
+.f-mini iframe{display:block;width:100%;height:150px;border:0}
+.f-mini div{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;background:rgba(255,255,255,.06);font-size:13px}
+.f-mini a{color:var(--yellow);font-weight:700;text-decoration:none}

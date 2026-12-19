@@ -27,7 +27,7 @@
   transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0));transition:transform .3s var(--ease),box-shadow .3s;
   animation:rise .6s var(--ease) both;animation-delay:calc(.08s + var(--i) * .07s)}
 .pcard:hover{box-shadow:0 20px 36px var(--shadow)}
-.pcard:not(.lead) .badge{background:#111;color:#fff}
+.pcard:not(.is-lead) .badge{background:#111;color:#fff}
 .pcard .pinfo{flex:1}
 .pphoto{position:relative;flex:1;min-height:0;border-radius:15px;overflow:hidden;background:var(--ph)}
 .pphoto.fit{background:#111;flex:none;aspect-ratio:3/4}
