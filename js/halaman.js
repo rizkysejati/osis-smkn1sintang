@@ -23,6 +23,8 @@
     var txt = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'BEGIN:VEVENT', 'UID:' + e.id + '@osis-smkn1sintang', 'DTSTAMP:' + f(new Date()), 'DTSTART:' + f(t), 'DTEND:' + f(end), 'SUMMARY:' + e.nama, 'LOCATION:' + (e.lokasi || ''), 'DESCRIPTION:' + (e.deskripsi || ''), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/calendar' })); a.download = e.id + '.ics'; a.click();
   }
+  function videoEmbed() { return '<iframe src="https://www.instagram.com/p/' + D.video.id + '/embed" title="' + esc(D.video.judul) + '" loading="lazy" allowfullscreen scrolling="no"></iframe><a class="vlink" href="' + D.video.url + '" target="_blank" rel="noopener">Buka di Instagram &rarr;</a>'; }
+  window.OSISVideo = videoEmbed;
   function bidangName(id) { var b = D.bidang.filter(function (x) { return x.id === id; })[0]; return b ? b.tab : id; }
   var R = {
     profil: function () {
@@ -70,13 +72,16 @@
           var ev = map[cy + '-' + cmo + '-' + d], today = (now.getFullYear() === cy && now.getMonth() === cmo && now.getDate() === d);
           cells += ev ? '<button type="button" class="day has' + (today ? ' today' : '') + '" data-day="' + ev[0].id + '" aria-label="' + d + ' ' + BLN[cmo] + ': ' + esc(ev[0].nama) + '">' + d + '<i></i></button>' : '<span class="day' + (today ? ' today' : '') + '">' + d + '</span>';
         }
-        cal.innerHTML = '<div class="cal-head"><button type="button" data-nav="-1" aria-label="Bulan sebelumnya">&lsaquo;</button><h3>' + BLN[cmo] + ' ' + cy + '</h3><button type="button" data-nav="1" aria-label="Bulan berikutnya">&rsaquo;</button></div><div class="cal-grid">' + cells + '</div><p class="cal-note"><i></i> Tanggal bertanda titik memiliki agenda. Ketuk untuk melihat detail.</p>';
+        var mo = BLN.map(function (n, k) { return '<option value="' + k + '"' + (k === cmo ? ' selected' : '') + '>' + n + '</option>'; }).join(''), yo = ''; for (var yy = now.getFullYear() - 3; yy <= now.getFullYear() + 3; yy++) yo += '<option' + (yy === cy ? ' selected' : '') + '>' + yy + '</option>';
+        cal.innerHTML = '<div class="cal-head"><button type="button" data-nav="-1" aria-label="Bulan sebelumnya">&lsaquo;</button><div class="cal-sel"><select id="calM" aria-label="Pilih bulan">' + mo + '</select><select id="calY" aria-label="Pilih tahun">' + yo + '</select></div><button type="button" data-nav="1" aria-label="Bulan berikutnya">&rsaquo;</button></div><button type="button" class="cal-today" data-today>Hari ini</button><div class="cal-grid">' + cells + '</div><p class="cal-note"><i></i> Tanggal bertanda titik memiliki agenda. Ketuk untuk melihat detail.</p>';
       }
       if (cal) cal.addEventListener('click', function (e) {
         var n = e.target.closest('[data-nav]'), d = e.target.closest('[data-day]');
         if (n) { cmo += +n.dataset.nav; if (cmo < 0) { cmo = 11; cy--; } if (cmo > 11) { cmo = 0; cy++; } drawCal(); }
         else if (d) open(d.dataset.day);
       });
+      if (cal) cal.addEventListener('change', function (e) { if (e.target.id === 'calM') cmo = +e.target.value; else if (e.target.id === 'calY') cy = +e.target.value; else return; drawCal(); });
+      if (cal) cal.addEventListener('click', function (e) { if (e.target.closest('[data-today]')) { var n = new Date(); cy = n.getFullYear(); cmo = n.getMonth(); drawCal(); } });
       drawCal();
       function open(id) {
         var x = all.filter(function (a) { return a.e.id === id; })[0]; if (!x) return; var e = x.e;
@@ -108,42 +113,71 @@
       });
     },
     riwayat: function () {
-      D.koleksi.riwayat = D.riwayat.filter(function (r) { return r.foto; }).map(function (r) { return { src: r.foto, label: r.kategori, title: r.nama, desc: r.tanggal + ' \u2014 ' + (r.desc || '') }; });
-      var n = -1;
-      $('rtl').innerHTML = D.riwayat.map(function (r, i) {
-        var ph = r.foto ? '<button type="button" class="rph fit" data-lb="riwayat" data-i="' + (++n) + '" style="--img:url(' + OSISU.abs(r.foto) + ')" aria-label="Perbesar foto ' + esc(r.nama) + '"><img src="' + esc(r.foto) + '" alt="' + esc(r.nama) + '" loading="lazy"><em>' + esc(r.kategori) + '</em></button>' : '<div class="rph"><em>' + esc(r.kategori) + '</em>Foto menyusul</div>';
-        return '<div class="it" data-reveal style="--d:' + (i % 3) + '"><div class="card rcard-l">' + ph + '<div class="rt"><span class="meta">' + esc(r.tanggal) + '</span><h3>' + esc(r.nama) + '</h3><p>' + esc(r.desc || 'Dokumentasi menyusul.') + '</p></div></div></div>';
-      }).join('');
-    },
-    galeri: function () {
-      var list = [{ src: D.kabinet.foto, label: 'Kabinet', title: 'Seluruh Pengurus ' + D.masaBakti, desc: D.kabinet.nama }];
-      D.bidang.forEach(function (b) { if (b.foto) list.push({ src: b.foto, label: 'Bidang', title: b.nama, desc: b.deskripsi }); });
-      D.koleksi.galeri = list;
-      $('ggal').innerHTML = list.map(function (p, i) { return '<button type="button" data-lb="galeri" data-i="' + i + '" data-reveal style="--d:' + (i % 4) + '" aria-label="' + esc(p.title) + '"><img src="' + esc(p.src) + '" alt="' + esc(p.title) + '" loading="lazy"></button>'; }).join('');
-      soc('gsoc');
-    },
-    ekskul: function () {
-      var cats = ['semua'].concat(D.ekskul.map(function (x) { return x.kategori; }).filter(function (v, i, a) { return a.indexOf(v) === i; })), cur = 'semua', f = $('efilter'), g = $('egrid');
-      f.innerHTML = cats.map(function (c, i) { return '<button data-f="' + esc(c) + '"' + (i ? '' : ' class="on"') + '>' + (i ? esc(c) : 'Semua') + '</button>'; }).join('');
+      var cats = ['Semua'].concat(D.riwayat.map(function (r) { return r.kategori; }).filter(function (v, i, a) { return a.indexOf(v) === i; })), cur = 'Semua', f = $('rfilter'), g = $('rgrid');
+      f.innerHTML = cats.map(function (c, i) { return '<button type="button" data-f="' + esc(c) + '"' + (i ? '' : ' class="on"') + '>' + esc(c) + '</button>'; }).join('');
       function draw() {
-        g.innerHTML = D.ekskul.filter(function (x) { return cur === 'semua' || x.kategori === cur; }).map(function (x, i) { return '<article class="card" data-reveal style="--d:' + (i % 3) + '"><span class="meta">' + esc(x.kategori) + ' \u00B7 ' + esc(x.jadwal) + '</span><h3>' + esc(x.nama) + '</h3><p>' + esc(x.desc) + '</p></article>'; }).join('');
+        var l = D.riwayat.filter(function (r) { return cur === 'Semua' || r.kategori === cur; });
+        D.koleksi.riwayat = l.map(function (r) { return { src: r.foto, label: r.kategori, title: r.nama, desc: r.tanggal + ' \u2014 ' + (r.desc || '') }; });
+        g.innerHTML = l.map(function (r, i) {
+          return '<article class="rk" data-reveal style="--d:' + (i % 3) + '"><button type="button" class="rk-ph fit" data-lb="riwayat" data-i="' + i + '" style="--img:url(' + OSISU.abs(r.foto) + ')" aria-label="Perbesar foto ' + esc(r.nama) + '"><img src="' + esc(r.foto) + '" alt="' + esc(r.nama) + '" loading="lazy"><em>' + esc(r.kategori) + '</em></button><div class="rk-b"><span class="rk-d">' + esc(r.tanggal) + '</span><h3>' + esc(r.nama) + '</h3><p>' + esc(r.desc) + '</p><button type="button" class="rk-l" data-lb="riwayat" data-i="' + i + '">Lihat dokumentasi &rarr;</button></div></article>';
+        }).join('') || '<p class="empty">Belum ada kegiatan.</p>';
         OSISFX.scan();
       }
       f.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; cur = b.dataset.f; f.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); draw(); });
       draw();
     },
-    berita: function () {
-      $('bgrid').innerHTML = D.berita.map(function (b, i) {
-        return '<article class="card" data-reveal style="--d:' + (i % 3) + '"><span class="meta">' + esc(b.kategori) + ' \u00B7 ' + esc(b.tanggal) + '</span><h3>' + esc(b.judul) + '</h3><p>' + esc(b.ringkas) + '</p><p class="isi" hidden style="margin-top:10px">' + esc(b.isi) + '</p><button type="button" class="btn btn-dark" data-more style="margin-top:14px;padding:9px 18px;font-size:13px">Baca selengkapnya</button></article>';
-      }).join('');
-      $('bgrid').addEventListener('click', function (e) {
-        var t = e.target.closest('[data-more]'); if (!t) return;
-        var p = t.parentNode.querySelector('.isi'); p.hidden = !p.hidden; t.textContent = p.hidden ? 'Baca selengkapnya' : 'Tutup';
+    galeri: function () {
+      var cats = ['Semua'].concat(D.galeriItems.map(function (r) { return r.kategori; }).filter(function (v, i, a) { return a.indexOf(v) === i; })).concat(['Video']), cur = 'Semua', f = $('gfilter'), g = $('ggal');
+      f.innerHTML = cats.map(function (c, i) { return '<button type="button" data-f="' + esc(c) + '"' + (i ? '' : ' class="on"') + '>' + esc(c) + '</button>'; }).join('');
+      function draw() {
+        if (cur === 'Video') { g.className = 'vid'; g.innerHTML = '<div class="vbox">' + videoEmbed() + '</div>'; return; }
+        g.className = 'gal';
+        var l = D.galeriItems.filter(function (r) { return cur === 'Semua' || r.kategori === cur; });
+        D.koleksi.galeri = l.map(function (p) { return { src: p.src, label: p.kategori, title: p.title, desc: p.desc }; });
+        g.innerHTML = l.map(function (p, i) { return '<button type="button" class="gi" data-lb="galeri" data-i="' + i + '" data-reveal style="--d:' + (i % 4) + '" aria-label="' + esc(p.title) + '"><img src="' + esc(p.src) + '" alt="' + esc(p.title) + '" loading="lazy"></button>'; }).join('');
+        OSISFX.scan();
+      }
+      f.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; cur = b.dataset.f; f.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); draw(); });
+      draw(); soc('gsoc');
+    },
+    ekskul: function () {
+      var cats = ['Semua'].concat(D.ekskul.map(function (x) { return x.kategori; }).filter(function (v, i, a) { return a.indexOf(v) === i; })), cur = 'Semua', f = $('efilter'), g = $('egrid');
+      f.innerHTML = cats.map(function (c, i) { return '<button type="button" data-f="' + esc(c) + '"' + (i ? '' : ' class="on"') + '>' + esc(c) + '</button>'; }).join('');
+      function draw() {
+        g.innerHTML = D.ekskul.map(function (x, i) { return { x: x, i: i }; }).filter(function (o) { return cur === 'Semua' || o.x.kategori === cur; }).map(function (o, k) {
+          return '<button type="button" class="card card-btn" data-reveal data-e="' + o.i + '" style="--d:' + (k % 3) + '"><span class="meta">' + esc(o.x.kategori) + ' \u00B7 ' + esc(o.x.hari) + '</span><h3>' + esc(o.x.nama) + '</h3><p>' + esc(o.x.desc) + '</p><span class="go">Lihat detail &rarr;</span></button>';
+        }).join('');
+        OSISFX.scan();
+      }
+      f.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; cur = b.dataset.f; f.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); draw(); });
+      g.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-e]'); if (!b) return; var x = D.ekskul[+b.dataset.e];
+        modal('<p class="tag">' + esc(x.kategori) + '</p><h3>' + esc(x.nama) + '</h3><div class="info"><div><b>Pembina</b>' + esc(x.pembina) + '</div><div><b>Hari</b>' + esc(x.hari) + '</div><div><b>Jam</b>' + esc(x.jam) + '</div><div><b>Tempat</b>' + esc(x.tempat) + '</div></div><p class="m-desc">' + esc(x.desc) + '</p><h4 class="m-sub">Kegiatan</h4><ol class="steps">' + x.kegiatan.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol><p class="note">Data contoh, akan disesuaikan dengan data sekolah.</p>');
       });
+      draw();
+    },
+    berita: function () {
+      var l = D.berita, a = l[0];
+      function img(b) { return '<div class="nph fit" style="--img:url(' + OSISU.abs(b.foto) + ')"><img src="' + esc(b.foto) + '" alt="' + esc(b.judul) + '" loading="lazy"></div>'; }
+      $('bfeat').innerHTML = '<a class="nfeat" href="pages/berita-detail.html?id=' + a.id + '">' + img(a) + '<div class="nb"><span class="meta">' + esc(a.kategori) + ' \u00B7 ' + esc(a.tanggal) + '</span><h2>' + esc(a.judul) + '</h2><p>' + esc(a.ringkas) + '</p><span class="btn btn-dark">Baca selengkapnya</span></div></a>' +
+        '<div class="nside">' + l.slice(1, 5).map(function (b) { return '<a class="nitem" href="pages/berita-detail.html?id=' + b.id + '">' + img(b) + '<div><h4>' + esc(b.judul) + '</h4><span>' + esc(b.tanggal) + ' \u00B7 Baca &rarr;</span></div></a>'; }).join('') + '</div>';
       soc('bsoc');
     },
+    'berita-detail': function () {
+      var id = new URLSearchParams(location.search).get('id'), b = D.berita.filter(function (x) { return x.id === id; })[0] || D.berita[0];
+      document.title = b.judul + ' | OSIS SMK Negeri 1 Sintang';
+      var url = location.href, wa = 'https://wa.me/?text=' + encodeURIComponent(b.judul + ' ' + url);
+      $('bdetail').innerHTML = '<p class="crumb"><a href="pages/berita.html">Berita</a> &rsaquo; ' + esc(b.kategori) + '</p><h1>' + esc(b.judul) + '</h1><div class="bmeta"><span>' + esc(b.tanggal) + '</span><span>' + esc(b.kategori) + '</span><span>Oleh ' + esc(b.penulis) + '</span></div>' +
+        '<figure class="bfig fit" style="--img:url(' + OSISU.abs(b.foto) + ')"><img src="' + esc(b.foto) + '" alt="' + esc(b.judul) + '"></figure>' +
+        '<div class="bisi">' + b.isi.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>' +
+        '<div class="bshare"><b>Bagikan:</b><a href="' + wa + '" target="_blank" rel="noopener">WhatsApp</a><button type="button" id="bcopy">Salin tautan</button></div>';
+      $('bcopy').addEventListener('click', function () { (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { $('bcopy').textContent = 'Tersalin'; }, function () { prompt('Salin tautan:', url); }); });
+      $('brelated').innerHTML = D.berita.filter(function (x) { return x.id !== b.id; }).slice(0, 3).map(function (x) {
+        return '<a class="card" href="pages/berita-detail.html?id=' + x.id + '"><span class="meta">' + esc(x.kategori) + ' \u00B7 ' + esc(x.tanggal) + '</span><h3>' + esc(x.judul) + '</h3><p>' + esc(x.ringkas) + '</p></a>';
+      }).join('');
+    },
     kontak: function () {
-      $('kalamat').textContent = D.alamat; $('kpeta').href = D.peta; soc('ksoc');
+      $('kpeta').innerHTML = OSISU.petaCard(); soc('ksoc');
       $('kform').addEventListener('submit', function (e) {
         e.preventDefault(); var f = e.target;
         var body = 'Nama: ' + f.nama.value + '\nKelas: ' + f.kelas.value + '\n\n' + f.pesan.value;

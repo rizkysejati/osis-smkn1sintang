@@ -16,7 +16,16 @@
       .map(function (k) { return { key: k, label: NAMES[k], url: D.sosial[k].url, handle: D.sosial[k].handle, icon: ICON[k] }; });
   }
   function abs(p) { return /^(https?:|file:|data:|blob:|\/)/.test(p) ? p : new URL(p, document.baseURI).href; }
-  window.OSISU = { esc: esc, abs: abs, sosialList: sosialList };
+  function petaCard() {
+    var gm = 'https://mail.google.com/mail/?view=cm&to=' + D.sosial.email.url.replace('mailto:', '');
+    return '<div class="peta"><div class="peta-map"><iframe title="Peta lokasi SMK Negeri 1 Sintang" src="' + D.petaEmbed + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>' +
+      '<div class="peta-info"><p class="tag">Kantor kami</p><h3>' + esc(D.namaPanjang) + '</h3><p class="alamat">' + esc(D.alamat) + '</p>' +
+      '<ul class="peta-list"><li><b>Telepon</b><a href="tel:' + D.telepon + '">' + esc(D.teleponTampil) + '</a></li>' +
+      '<li><b>Email</b><a href="' + esc(D.sosial.email.url) + '">' + esc(D.sosial.email.handle) + '</a> <a class="mini" href="' + gm + '" target="_blank" rel="noopener">Gmail</a></li>' +
+      '<li><b>Jam layanan</b><span>' + esc(D.jam) + '</span></li></ul>' +
+      '<div class="peta-btn"><a class="btn btn-yellow" href="' + D.petaArah + '" target="_blank" rel="noopener">Petunjuk arah</a><a class="btn btn-dark" href="' + D.peta + '" target="_blank" rel="noopener">Google Maps</a></div></div></div>';
+  }
+  window.OSISU = { esc: esc, abs: abs, sosialList: sosialList, petaCard: petaCard };
 
   function leaf(m, cls) {
     if (!m.ready) return '<a href="#" class="soon" data-soon>' + esc(m.label) + '</a>';
@@ -68,6 +77,7 @@
         '<div class="f-col"><h4>JELAJAH</h4><div class="f-links">' + pick(['Beranda', 'Tentang & Kabinet', 'Pengurus', 'Program Kerja', 'Riwayat', 'Galeri', 'Berita']) + '</div></div>' +
         '<div class="f-col"><h4>LAYANAN</h4><div class="f-links">' + pick(['Ekstrakurikuler', 'Pendaftaran Lomba', 'Kotak Aspirasi', 'Kontak']) + '</div></div>' +
         '<div class="f-col f-soc"><h4>TERHUBUNG</h4>' + soc + '</div></div>' +
+        '<div class="f-peta">' + petaCard() + '</div>' +
         '<div class="f-bottom"><span>\u00A9 2026 ' + esc(D.namaPanjang) + '</span>' +
         (D.sosial.linktree ? '<a href="' + esc(D.sosial.linktree) + '" target="_blank" rel="noopener">Semua tautan OSIS</a>' : '') +
         '<button class="totop" type="button">Ke atas \u2191</button></div></footer>';

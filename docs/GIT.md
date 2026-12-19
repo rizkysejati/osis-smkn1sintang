@@ -12,6 +12,7 @@ Satu repository, banyak versi. Setiap versi = satu **commit** + satu **tag** (v1
 | v5 | Perbaikan tautan antar halaman, deskripsi bidang diringkas, contoh foto anggota (Ketua) |
 | v6 | Agenda bisa diklik (detail + tambah ke kalender), Pendaftaran Lomba, Kotak Aspirasi (via email), poster Ketua dibersihkan |
 | v7 | Foto asli 30 pengurus (6 bidang), perbaikan tampilan HP, kalender agenda, detail program kerja (bisa diklik), riwayat kegiatan dengan foto |
+| v8 | Kartu pengurus seragam, kalender pilih bulan/tahun, Riwayat/Berita (halaman detail)/Galeri (filter + video)/Ekskul (detail) ala Figma, peta lokasi + telepon di footer dan Kontak, video Instagram |
 
 ## A. Persiapan sekali saja
 1. Pasang Git (git-scm.com) dan buat akun GitHub.

@@ -164,3 +164,23 @@ button.chip:hover{background:var(--yellow);color:#0d0d0d;transform:translateY(-2
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
 }
+
+/* v8 peta + video (dipakai semua halaman) */
+.vid,.vbox{max-width:540px;margin:0 auto;display:grid;gap:12px}
+.vbox iframe,.vid iframe{width:100%;height:640px;border:0;border-radius:20px;background:var(--surface)}
+.vlink{font-weight:700;color:var(--gold);text-decoration:none}
+.peta{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);background:var(--surface);border:1px solid var(--line);border-radius:26px;overflow:hidden}
+.peta-map iframe{display:block;width:100%;height:100%;min-height:340px;border:0}
+.peta-info{padding:28px;display:grid;gap:12px;align-content:center}
+.peta-info h3{font-size:22px;font-weight:800}.peta-info .alamat{color:var(--soft);line-height:1.6}
+.peta-list{list-style:none;display:grid;gap:10px;font-size:14px}.peta-list li{display:grid;gap:2px}
+.peta-list b{font-size:12px;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}
+.peta-list a{color:inherit;font-weight:700;overflow-wrap:anywhere}.peta-list .mini{font-size:12px;color:var(--gold);margin-left:6px}
+.peta-btn{display:flex;gap:10px;flex-wrap:wrap}.peta-btn .btn{flex:1;justify-content:center;min-height:46px}
+.f-peta{padding:10px clamp(20px,5.5vw,80px) 34px}
+@media(max-width:900px){.peta{grid-template-columns:minmax(0,1fr)}.peta-map iframe{min-height:260px}}@media(max-width:600px){.vbox iframe{height:560px}.peta-info{padding:20px}}
+.f-peta .peta{background:#fff;color:#0d0d0d;border-color:transparent}
+.f-peta .peta h3,.f-peta .peta .peta-list a,.f-peta .peta .peta-list span{color:#0d0d0d}
+.f-peta .peta .alamat,.f-peta .peta .peta-list b{color:#555}
+.f-peta .peta .tag{color:#9a7400}
+.f-peta .peta-btn .btn-dark{background:#0d0d0d;color:#fff}

@@ -349,4 +349,70 @@ window.OSIS = {
     if (b.foto) { b.fi = O.koleksi.kabinet.length; O.koleksi.kabinet.push({ src: b.foto, label: 'Foto tim', title: b.nama, desc: b.deskripsi }); }
     else b.fi = -1;
   });
+
+  // ===== v8: data contoh tambahan (ganti dengan data asli) =====
+  O.telepon = '081242393442'; O.teleponTampil = '0812-4239-3442';
+  O.jam = 'Senin - Jumat, jam sekolah';
+  O.petaEmbed = 'https://maps.google.com/maps?q=SMK+Negeri+1+Sintang&output=embed';
+  O.petaArah = 'https://www.google.com/maps/dir/?api=1&destination=SMK+Negeri+1+Sintang';
+  O.video = { id: 'Dcs-LC8TgBS', url: 'https://www.instagram.com/p/Dcs-LC8TgBS/', judul: 'Video terbaru OSIS' };
+  var BG = 'assets/img/bidang/', KB = 'assets/img/seluruh-pengurus.jpg';
+  O.riwayat = [
+    { id: 'pengenalan-pengurus', nama: 'Pengenalan Pengurus Kabinet Cakrawala Akselerasi', tanggal: '31 Agustus 2026', kategori: 'Internal', foto: KB, desc: 'Perkenalan seluruh pengurus OSIS masa bakti 2026/2027 beserta enam bidangnya.' },
+    { id: 'mpls-2026', nama: 'Pendampingan MPLS 2026 (contoh)', tanggal: 'Juli 2026', kategori: 'Internal', foto: BG + 'kominfo.jpg', desc: 'OSIS mendampingi siswa baru pada Masa Pengenalan Lingkungan Sekolah.' },
+    { id: 'open-recruitment', nama: 'Open Recruitment Pengurus (contoh)', tanggal: 'Agustus 2026', kategori: 'Internal', foto: BG + 'psdm.jpg', desc: 'Seleksi calon pengurus OSIS yang diumumkan lewat media sosial.' },
+    { id: 'hari-anak', nama: 'Hari Anak Nasional (contoh)', tanggal: '23 Juli 2026', kategori: 'Sosial', foto: BG + 'sosma.jpg', desc: 'Kegiatan berbagi dan bermain bersama anak-anak di sekitar sekolah.' },
+    { id: 'lomba-17', nama: 'Lomba 17 Agustus (contoh)', tanggal: '17 Agustus 2026', kategori: 'Lomba', foto: BG + 'bph.jpg', desc: 'Rangkaian lomba tradisional antar kelas dalam rangka HUT RI.' },
+    { id: 'bazar-kwu', nama: 'Bazar Kewirausahaan (contoh)', tanggal: 'September 2026', kategori: 'Lomba', foto: BG + 'kwu.jpg', desc: 'Siswa menjual produk kreasi sendiri untuk melatih jiwa wirausaha.' }
+  ];
+  O.ekskul = [
+    { nama: 'Pramuka', kategori: 'Kepramukaan', desc: 'Melatih kemandirian, kepemimpinan, dan kerja sama tim melalui kegiatan kepramukaan.', pembina: 'Bapak/Ibu Pembina (contoh)', hari: 'Sabtu', jam: '14.00 - 16.00 WIB', tempat: 'Lapangan sekolah', kegiatan: ['Latihan baris-berbaris', 'Tali-temali dan sandi', 'Perkemahan Sabtu Minggu'] },
+    { nama: 'PMR', kategori: 'Sosial', desc: 'Palang Merah Remaja: pertolongan pertama dan kepedulian kemanusiaan.', pembina: 'Bapak/Ibu Pembina (contoh)', hari: 'Jumat', jam: '14.00 - 15.30 WIB', tempat: 'Ruang UKS', kegiatan: ['Praktik P3K', 'Donor darah', 'Simulasi tanggap bencana'] },
+    { nama: 'Paskibra', kategori: 'Kedisiplinan', desc: 'Pelatihan baris-berbaris dan petugas upacara bendera.', pembina: 'Bapak/Ibu Pembina (contoh)', hari: 'Selasa', jam: '15.00 - 17.00 WIB', tempat: 'Lapangan upacara', kegiatan: ['Latihan PBB', 'Latihan pengibaran bendera', 'Seleksi petugas upacara'] },
+    { nama: 'Futsal', kategori: 'Olahraga', desc: 'Latihan rutin dan persiapan turnamen antar sekolah.', pembina: 'Bapak/Ibu Pembina (contoh)', hari: 'Rabu', jam: '15.00 - 17.00 WIB', tempat: 'Lapangan futsal', kegiatan: ['Latihan teknik dasar', 'Latih tanding', 'Turnamen antar sekolah'] },
+    { nama: 'Basket', kategori: 'Olahraga', desc: 'Latihan teknik dan pertandingan persahabatan.', pembina: 'Bapak/Ibu Pembina (contoh)', hari: 'Kamis', jam: '15.00 - 17.00 WIB', tempat: 'Lapangan basket', kegiatan: ['Latihan dribble dan shooting', 'Latih tanding', 'Ikut kompetisi pelajar'] },
+    { nama: 'Musik dan Band', kategori: 'Seni', desc: 'Wadah bermusik dan tampil di acara sekolah.', pembina: 'Bapak/Ibu Pembina (contoh)', hari: 'Jumat', jam: '14.00 - 16.00 WIB', tempat: 'Ruang musik', kegiatan: ['Latihan band', 'Penampilan di acara sekolah', 'Lomba musik'] },
+    { nama: 'Fotografi dan Videografi', kategori: 'Teknologi dan Kreatif', desc: 'Belajar foto, video, dan editing untuk dokumentasi sekolah.', pembina: 'Bapak/Ibu Pembina (contoh)', hari: 'Sabtu', jam: '09.00 - 11.00 WIB', tempat: 'Lab multimedia', kegiatan: ['Teknik komposisi dan cahaya', 'Editing video', 'Dokumentasi kegiatan sekolah'] },
+    { nama: 'Rohis', kategori: 'Keagamaan', desc: 'Kajian, pembinaan karakter, dan kegiatan keagamaan.', pembina: 'Bapak/Ibu Pembina (contoh)', hari: 'Jumat', jam: '11.30 - 13.00 WIB', tempat: 'Musala sekolah', kegiatan: ['Kajian rutin', 'Peringatan hari besar', 'Bakti sosial'] }
+  ];
+  var LOREM = function (a, b) { return [a, b]; };
+  O.berita = [
+    { id: 'kabinet-cakrawala-akselerasi', judul: 'OSIS SMKN 1 Sintang Perkenalkan Kabinet Cakrawala Akselerasi', tanggal: '31 Agustus 2026', kategori: 'Pengumuman', penulis: 'Bidang Kominfo', foto: KB,
+      ringkas: 'Seluruh pengurus masa bakti 2026/2027 resmi diperkenalkan dengan tagar #LangkahBerdampak.',
+      isi: ['SINTANG - OSIS SMK Negeri 1 Sintang resmi memperkenalkan seluruh pengurus Kabinet Cakrawala Akselerasi masa bakti 2026/2027 pada Senin (31/8/2026). Perkenalan dilakukan melalui media sosial resmi OSIS dan disambut antusias oleh warga sekolah.',
+        'Kabinet ini terdiri atas enam bidang, yaitu Badan Pengurus Harian (BPH), Pengembangan Sumber Daya Manusia, Komunikasi dan Informasi, Kesekretariatan, Kewirausahaan, serta Sosial Masyarakat. Total ada 30 siswa yang akan bekerja bersama selama satu periode kepengurusan.',
+        'Tema "Cakrawala Akselerasi" dipilih sebagai simbol keinginan untuk memperluas wawasan sekaligus mempercepat langkah menuju perubahan yang baik. Seluruh program kerja disusun dengan semangat #LangkahBerdampak agar manfaatnya dirasakan siswa dan lingkungan sekitar.',
+        'Ketua OSIS berharap seluruh pengurus dapat bekerja sama dan menjalankan amanah dengan baik. "Semoga kabinet ini bisa memberi dampak nyata bagi sekolah," ujarnya. (Berita contoh)'] },
+    { id: 'open-recruitment-pengurus', judul: 'Open Recruitment Pengurus OSIS Dibuka untuk Seluruh Siswa Kelas X', tanggal: '12 Agustus 2026', kategori: 'Informasi', penulis: 'Bidang PSDM', foto: BG + 'psdm.jpg',
+      ringkas: 'Calon pengurus dapat mendaftar melalui informasi di media sosial resmi OSIS.',
+      isi: ['SINTANG - OSIS SMK Negeri 1 Sintang membuka pendaftaran calon pengurus baru. Seleksi terbuka bagi seluruh siswa yang memenuhi persyaratan dan siap berkomitmen mengikuti kegiatan organisasi.',
+        'Tahapan seleksi meliputi pengumpulan berkas, wawancara, dan pengumuman hasil. Informasi lengkap disampaikan melalui akun Instagram OSIS.',
+        'Bidang PSDM mengimbau siswa mempersiapkan diri dan tidak ragu mendaftar. "Organisasi adalah tempat belajar bertanggung jawab," kata perwakilan panitia. (Berita contoh)'] },
+    { id: 'lomba-hut-ri', judul: 'Keseruan Lomba Antar Kelas Meriahkan HUT RI di SMKN 1 Sintang', tanggal: '17 Agustus 2026', kategori: 'Kegiatan', penulis: 'Bidang Kominfo', foto: BG + 'bph.jpg',
+      ringkas: 'Tarik tambang, balap karung, hingga estafet meramaikan halaman sekolah.',
+      isi: ['SINTANG - Halaman SMK Negeri 1 Sintang dipenuhi sorak-sorai siswa saat lomba antar kelas digelar dalam rangka memperingati HUT Kemerdekaan RI, Senin (17/8/2026).',
+        'Berbagai cabang lomba dipertandingkan, mulai dari tarik tambang, balap karung, hingga estafet. Setiap kelas mengirim perwakilan terbaiknya.',
+        'Kegiatan berlangsung tertib dan diakhiri penyerahan piala kepada kelas juara. (Berita contoh)'] },
+    { id: 'bakti-sosial-hari-anak', judul: 'OSIS Berbagi Keceriaan di Hari Anak Nasional', tanggal: '23 Juli 2026', kategori: 'Sosial', penulis: 'Bidang Sosial Masyarakat', foto: BG + 'sosma.jpg',
+      ringkas: 'Bidang Sosial Masyarakat mengajak anak-anak sekitar sekolah bermain dan belajar bersama.',
+      isi: ['SINTANG - Bidang Sosial Masyarakat OSIS SMK Negeri 1 Sintang mengadakan kegiatan berbagi bersama anak-anak di sekitar sekolah dalam rangka Hari Anak Nasional.',
+        'Acara diisi permainan, mendongeng, dan pembagian bingkisan sederhana. Anak-anak tampak gembira mengikuti setiap sesi.',
+        'Kegiatan ini diharapkan menjadi agenda rutin OSIS sebagai wujud kepedulian terhadap lingkungan. (Berita contoh)'] },
+    { id: 'bazar-kewirausahaan', judul: 'Bazar Kewirausahaan: Siswa Jajakan Karya dan Kuliner Buatan Sendiri', tanggal: '5 September 2026', kategori: 'Kegiatan', penulis: 'Bidang Kewirausahaan', foto: BG + 'kwu.jpg',
+      ringkas: 'Bazar melatih jiwa wirausaha dan menjadi sumber dana kegiatan OSIS.',
+      isi: ['SINTANG - Bidang Kewirausahaan OSIS menggelar bazar yang diikuti puluhan siswa. Berbagai produk dijajakan, dari makanan ringan hingga kerajinan tangan.',
+        'Menurut panitia, kegiatan ini melatih keberanian berjualan sekaligus menumbuhkan kreativitas siswa.',
+        'Sebagian hasil penjualan dialokasikan untuk mendukung program kerja OSIS. (Berita contoh)'] }
+  ];
+  O.galeriItems = [
+    { src: KB, kategori: 'Pengurus', title: 'Seluruh Pengurus ' + O.masaBakti, desc: O.kabinet.nama },
+    { src: BG + 'bph.jpg', kategori: 'Pengurus', title: 'Badan Pengurus Harian', desc: '' },
+    { src: BG + 'psdm.jpg', kategori: 'Pengurus', title: 'Bidang PSDM', desc: '' },
+    { src: BG + 'kominfo.jpg', kategori: 'Pengurus', title: 'Bidang Kominfo', desc: '' },
+    { src: BG + 'kesekretariatan.jpg', kategori: 'Pengurus', title: 'Bidang Kesekretariatan', desc: '' },
+    { src: BG + 'kwu.jpg', kategori: 'Kegiatan', title: 'Bidang Kewirausahaan (contoh kegiatan)', desc: '' },
+    { src: BG + 'sosma.jpg', kategori: 'Sosial', title: 'Bidang Sosial Masyarakat (contoh kegiatan)', desc: '' },
+    { src: KB, kategori: 'Berita', title: 'Perkenalan Kabinet', desc: 'Foto berita contoh' },
+    { src: BG + 'bph.jpg', kategori: 'Lomba', title: 'Lomba HUT RI (contoh)', desc: '' }
+  ];
 })(window.OSIS);
