@@ -425,4 +425,15 @@ window.OSIS = {
   [1,2,3,4,5,6,7].forEach(function (n) { O.galeriItems.push({ src: K + 'mpls-' + n + '.jpg', kategori: 'MPLS', title: 'MPLS Day 1 (' + n + ')', desc: 'Siswa baru tahun pelajaran 2026/2027' }); });
   [1,2,3,4,5].forEach(function (n) { O.galeriItems.push({ src: K + 'rekrut-' + n + '.jpg', kategori: 'Rekrutmen', title: 'Open Recruitment (' + n + ')', desc: 'Pendaftaran pengurus 2026/2027' }); });
   O.galeriItems.push({ src: K + 'hari-anak.jpg', kategori: 'Sosial', title: 'Hari Anak Nasional', desc: '23 Juli 2026' }, { src: K + 'futsal.jpg', kategori: 'Prestasi', title: 'Pumas FC Juara 1 Futsal', desc: 'Galaticos Futsal Series V 2026' });
+
+  // ===== S3: konten dari database (jika ada), cadangan = data di file ini =====
+  O._asli = { events: O.events, berita: O.berita, riwayat: O.riwayat, galeriItems: O.galeriItems, ekskul: O.ekskul, proker: O.proker, lomba: O.lomba };
+  O.JENIS = { agenda: 'events', berita: 'berita', riwayat: 'riwayat', galeri: 'galeriItems', ekskul: 'ekskul', proker: 'proker', lomba: 'lomba' };
+  var tarik = (window.fetch && O.supabase) ? fetch(O.supabase.url + '/rest/v1/osis_konten?select=jenis,data&aktif=eq.true&order=jenis,urut', { headers: { apikey: O.supabase.key, Authorization: 'Bearer ' + O.supabase.key } })
+    .then(function (r) { return r.ok ? r.json() : []; })
+    .then(function (rows) {
+      var g = {}; rows.forEach(function (r) { (g[r.jenis] = g[r.jenis] || []).push(r.data); });
+      Object.keys(g).forEach(function (j) { if (O.JENIS[j]) O[O.JENIS[j]] = g[j]; });
+    }).catch(function () {}) : Promise.resolve();
+  O.siap = function (fn) { var t = new Promise(function (r) { setTimeout(r, 2500); }); return Promise.race([tarik, t]).then(fn); };
 })(window.OSIS);

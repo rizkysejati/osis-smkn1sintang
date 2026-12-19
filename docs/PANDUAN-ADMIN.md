@@ -1,11 +1,33 @@
 # Panduan Admin OSIS
 
-1. Buka website, klik tombol **Admin** (atau alamat `/pages/admin`).
-2. Masuk dengan email dan password admin.
-3. Ada tiga tab: **Aspirasi**, **Pendaftaran**, **Pesan**. Angka kuning = data baru.
-4. Ubah **status** lewat menu di tiap kartu (baru, dibaca, ditindak/selesai, dan seterusnya). Isi **catatan internal** bila perlu.
-5. **Ekspor CSV** untuk membuka data di Excel atau Google Sheets.
-6. **Hapus** hanya untuk data yang tidak diperlukan. Penghapusan permanen.
-7. Selesai? Klik **Keluar**.
+## Masuk
+1. Buka website, klik **Admin** (alamat `/pages/admin.html`).
+2. Masuk dengan email + password (klik ikon mata untuk melihat sandi) atau **Login dengan Google**.
+3. Lupa sandi? Klik **Lupa sandi?**, isi email, lalu buka tautan di email untuk membuat sandi baru. Lupa akun? Klik **Lupa akun?** dan hubungi pembina/ketua.
 
-Catatan: data siswa bersifat pribadi. Jangan dibagikan di luar pengurus.
+## Kotak masuk
+- Tab **Aspirasi**, **Pendaftaran**, **Pesan**. Angka kuning = data baru.
+- Ubah **status** dan isi **catatan internal** di tiap kartu. **Ekspor CSV** untuk Excel/Sheets. **Hapus** bersifat permanen.
+
+## Kelola konten (tanpa mengubah kode)
+1. Pilih mode **Kelola konten**, lalu tab: Agenda, Berita, Riwayat, Galeri, Ekskul, Proker, Lomba.
+2. Pertama kali: klik **Isi dari data awal** di tiap tab agar isi bawaan bisa diedit.
+3. **+ Tambah** untuk data baru; **Ubah**, **Sembunyikan/Tampilkan**, **Hapus**, dan tombol ▲▼ untuk urutan.
+4. Foto: pilih file, otomatis diperkecil dan diunggah. Foto tidak dipotong di website.
+5. Perubahan langsung tampil di website (muat ulang halaman).
+
+Belum bisa lewat admin: deskripsi bidang/foto pengurus, nomor telepon/jam/peta, teks hero. Itu masih di `js/data.js`.
+
+Selesai? Klik **Keluar**. Data siswa bersifat pribadi; jangan dibagikan di luar pengurus.
+
+## Masuk (v10)
+- Ikon mata di kolom password = lihat/sembunyikan sandi.
+- **Lupa sandi?** isi email, lalu buka tautan di email untuk membuat sandi baru langsung di website.
+- **Lupa akun?** hubungi pembina/ketua OSIS untuk menambah email admin.
+- **Masuk dengan Google** (jika sudah diaktifkan di Supabase).
+
+## Kelola konten
+1. Masuk, pilih mode **Kelola konten**, lalu pilih tab (Agenda, Berita, Riwayat, Galeri, Ekskul, Proker, Lomba).
+2. Pertama kali: klik **Isi dari data awal** agar isi website sekarang bisa diubah.
+3. **+ Tambah** untuk konten baru, **Ubah** untuk mengedit, **Sembunyikan** untuk menyembunyikan tanpa hapus, ▲▼ untuk urutan.
+4. Foto diunggah langsung dari form (otomatis dikecilkan). Perubahan langsung tampil di website.

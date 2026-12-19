@@ -22,9 +22,9 @@
   }
   function kirimForm(form, tabel, row, fallback, okMsg) {
     var btn = form.querySelector('[type=submit]'), t = btn.textContent; btn.disabled = true; btn.textContent = 'Mengirim...';
-    kirim(tabel, row).then(function () { form.reset(); toastMsg(okMsg); }, function () { toastMsg('Server sibuk, membuka aplikasi email sebagai cadangan'); fallback(); }).then(function () { btn.disabled = false; btn.textContent = t; });
+    kirim(tabel, row).then(function () { form.reset(); var x = document.querySelector('.modal .m-x'); if (x) x.click(); toastMsg(okMsg); }, function () { OSISUI.konfirmasi('Server sedang sibuk', 'Pesanmu belum tersimpan. Kirim lewat aplikasi email sebagai cadangan?', { ya: 'Buka email' }).then(function (y) { if (y) fallback(); }); }).then(function () { btn.disabled = false; btn.textContent = t; });
   }
-  function toastMsg(m) { var d = document.createElement('div'); d.className = 'toast on'; d.textContent = m; d.setAttribute('role', 'status'); d.style.cssText = 'position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:300;background:#0d0d0d;color:#fff;padding:14px 22px;border-radius:14px;font-weight:600;max-width:90vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)'; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 4500); }
+  function toastMsg(m, gagal) { return gagal ? OSISUI.gagal('Terjadi kendala', m) : OSISUI.sukses('Berhasil terkirim', m); }
   function tgl(t, o) { o.timeZone = 'Asia/Jakarta'; return t.toLocaleDateString('id-ID', o); }
   function jam(t) { return t.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jakarta' }).replace('.', ':') + ' WIB'; }
   function mailto(subject, body) { location.href = 'mailto:' + D.sosial.email.url.replace('mailto:', '') + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body); }
@@ -111,7 +111,7 @@
       $('dgrid').addEventListener('click', function (ev) {
         var b = ev.target.closest('[data-l]'); if (!b || b.disabled) return;
         var l = D.lomba.filter(function (x) { return x.id === b.dataset.l; })[0];
-        var m = modal('<p class="tag">Pendaftaran</p><h3>' + esc(l.nama) + '</h3><p class="m-desc">Hadiah: ' + esc(l.hadiah) + '</p><ul class="syarat">' + l.syarat.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul><form class="mform"><input name="nama" placeholder="Nama lengkap / nama tim" required><input name="kelas" placeholder="Kelas" required><input name="kontak" placeholder="No. WhatsApp" required><button class="btn btn-yellow" type="submit">Kirim pendaftaran</button></form><p class="note">Data tersimpan di sistem OSIS.</p>');
+        var m = modal('<p class="tag">Pendaftaran</p><h3>' + esc(l.nama) + '</h3><p class="m-desc">Hadiah: ' + esc(l.hadiah) + '</p><ul class="syarat">' + l.syarat.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul><form class="mform"><input name="nama" data-label="Nama lengkap / nama tim" placeholder="Nama lengkap / nama tim" minlength="2" required><input name="kelas" placeholder="Kelas" required><input name="kontak" data-label="No. WhatsApp" placeholder="No. WhatsApp" minlength="5" required><button class="btn btn-yellow" type="submit">Kirim pendaftaran</button></form><p class="note">Data tersimpan di sistem OSIS.</p>');
         m.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); var f = e.target; kirimForm(f, 'osis_pendaftaran', { lomba_id: l.id, lomba_nama: l.nama, nama: f.nama.value, kelas: f.kelas.value, kontak: f.kontak.value }, function () { mailto('Pendaftaran ' + l.nama, 'Lomba: ' + l.nama + '\nNama: ' + f.nama.value + '\nKelas: ' + f.kelas.value + '\nKontak: ' + f.kontak.value); }, 'Pendaftaran terkirim. Panitia akan menghubungimu.'); });
       });
     },
@@ -184,7 +184,7 @@
         '<figure class="bfig fit" data-lb="berita-' + b.id + '" data-i="0" style="--img:url(' + OSISU.abs(b.foto) + ')"><img src="' + esc(b.foto) + '" alt="' + esc(b.judul) + '"></figure>' +
         '<div class="bisi">' + b.isi.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>' + (b.galeri && b.galeri.length > 1 ? '<div class="bgal">' + b.galeri.map(function (f, k) { return '<button type="button" data-lb="berita-' + b.id + '" data-i="' + k + '" aria-label="Foto ' + (k + 1) + '"><img src="' + esc(f) + '" alt="" loading="lazy"></button>'; }).join('') + '</div>' : '') +
         '<div class="bshare"><b>Bagikan:</b><a href="' + wa + '" target="_blank" rel="noopener">WhatsApp</a><button type="button" id="bcopy">Salin tautan</button></div>';
-      $('bcopy').addEventListener('click', function () { (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { $('bcopy').textContent = 'Tersalin'; }, function () { prompt('Salin tautan:', url); }); });
+      $('bcopy').addEventListener('click', function () { (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { $('bcopy').textContent = 'Tersalin'; OSISUI.sukses('Tautan tersalin', 'Tautan berita sudah disalin. Tinggal tempel di mana saja.'); }, function () { OSISUI.tanya('Salin tautan ini', 'Tekan Ctrl+C atau tahan lalu salin.', { val: url, ya: 'Tutup' }); }); });
       $('brelated').innerHTML = D.berita.filter(function (x) { return x.id !== b.id; }).slice(0, 3).map(function (x) {
         return '<a class="card" href="pages/berita-detail.html?id=' + x.id + '"><span class="meta">' + esc(x.kategori) + ' \u00B7 ' + esc(x.tanggal) + '</span><h3>' + esc(x.judul) + '</h3><p>' + esc(x.ringkas) + '</p></a>';
       }).join('');
@@ -199,6 +199,5 @@
       });
     }
   };
-  if (R[P]) R[P]();
-  OSISFX.scan();
+  D.siap(function () { if (R[P]) R[P](); OSISFX.scan(); });
 })();

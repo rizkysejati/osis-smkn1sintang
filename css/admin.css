@@ -16,3 +16,37 @@
 .adm .del{color:#c0392b}
 .adm .err{color:#c0392b;font-weight:600}
 @media(max-width:700px){.adm .ctl{grid-template-columns:1fr}}
+.adm .bar.top{border-bottom:1px solid var(--line);padding-bottom:14px}
+.pwrap{position:relative}.pwrap input{padding-right:52px}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:42px;height:42px;border:0;background:transparent;font-size:18px;cursor:pointer;opacity:.55;border-radius:10px}
+.eye.on{opacity:1;background:rgba(255,204,0,.35)}
+.or{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:13px}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.gbtn{background:#fff;color:#0d0d0d;border:1px solid var(--line);display:flex;gap:10px;align-items:center;justify-content:center;min-height:48px}
+.adm .lnk{display:flex;justify-content:space-between}.adm .lnk button{background:none;border:0;font:inherit;font-weight:600;font-size:14px;color:var(--gold);cursor:pointer;padding:8px 0;min-height:40px}
+.adm .act .pri{background:#ffcc00;color:#0d0d0d;border-color:transparent}
+.adm .act .del,.adm .rowc .del{color:#c0392b}
+.adm .act button[disabled]{opacity:.35;cursor:default}
+.kr{grid-template-columns:minmax(0,1fr) auto;align-items:center}.kr.off{opacity:.55}
+.krt{display:grid;gap:2px;min-width:0}.krt b{overflow-wrap:anywhere}
+@media(max-width:700px){.kr{grid-template-columns:minmax(0,1fr)}}
+.kform{text-align:left;width:min(640px,100%)}.kform h3{text-align:center;margin-bottom:12px}
+.kform label{display:block;font-weight:700;font-size:13px;margin:12px 0 5px}
+.kform input,.kform textarea,.kform select{font:inherit;width:100%;box-sizing:border-box;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:transparent;color:inherit;min-height:44px}
+.kform textarea{resize:vertical}
+.img1,.imgn{display:grid;gap:8px;justify-items:start}
+.pv{width:160px;aspect-ratio:4/3;border-radius:12px;background:#111;overflow:hidden;display:grid;place-items:center;color:#aaa;font-size:12px}
+.pv img{width:100%;height:100%;object-fit:contain}
+.pvs{display:flex;gap:8px;flex-wrap:wrap}.th{position:relative;width:90px;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#111}
+.th img{width:100%;height:100%;object-fit:contain}.th button{position:absolute;top:3px;right:3px;width:26px;height:26px;border-radius:50%;border:0;background:#ef4444;color:#fff;cursor:pointer;font-size:16px;line-height:1}
+.kform [data-pick],.kform [data-x]{font:inherit;font-weight:700;padding:9px 16px;border-radius:99px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer;min-height:42px}
+.kform .hint{font-size:12px;color:var(--soft)}
+.ui-ov.kf{align-items:start;overflow:auto}
+
+/* ---- Tampilan login di tengah (seperti mockup 14-login) ---- */
+.adm:has(> form.login){position:relative;max-width:560px;min-height:70vh;padding:56px 0 40px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.adm:has(> form.login)::before{content:"";position:absolute;top:24px;right:-30px;width:130px;height:130px;border-radius:50%;background:var(--yellow);opacity:.35;z-index:0;pointer-events:none}
+.adm:has(> form.login)>*{position:relative;z-index:1}
+.adm:has(> form.login) .lead{margin:0 0 6px}
+.adm .login{width:100%;max-width:420px;margin:18px auto 0;padding:28px 26px;text-align:left;box-shadow:0 18px 50px rgba(0,0,0,.08)}
+@media(max-width:560px){.adm:has(> form.login)::before{right:-50px;width:100px;height:100px}.adm .login{padding:22px 18px}}
+.adm .login .btn{justify-content:center;text-align:center;width:100%}

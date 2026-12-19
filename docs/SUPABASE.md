@@ -18,3 +18,26 @@ Keamanan memakai RLS di database, bukan hanya tampilan. Kunci di `js/data.js` (`
 
 ## Menghapus admin
 `delete from public.osis_admins where email = 'email-admin@contoh.com';`
+
+## Tahap S3 — Kelola konten (v10)
+- Tabel `osis_konten` (kolom `jenis`, `urut`, `aktif`, `data` jsonb). Jenis: agenda, berita, riwayat, galeri, ekskul, proker, lomba.
+- Publik hanya bisa **membaca** baris `aktif = true`; hanya admin (`osis_is_admin()`) yang bisa menambah/ubah/hapus.
+- Bucket Storage `osis-foto` (publik, maks 5 MB, jpeg/png/webp). Hanya admin yang boleh unggah/ubah/hapus.
+- Jika tabel kosong untuk suatu jenis, website memakai data bawaan di `js/data.js`. Tombol **Isi dari data awal** di admin menyalin data bawaan ke database agar bisa diubah.
+
+## Login admin (v10)
+- Email + password (ada tombol mata), **Lupa sandi** (email reset dikirim Supabase, sandi baru diisi di halaman admin), **Login dengan Google**.
+- Di Supabase: Authentication > URL Configuration → isi **Site URL** dan tambahkan alamat `.../pages/admin.html` (Vercel dan lokal) ke **Redirect URLs**.
+- Google: Authentication > Providers > Google, isi Client ID/Secret dari Google Cloud (callback: `https://pwujkopkwbzpsbwswzdv.supabase.co/auth/v1/callback`). Email Google harus sama dengan email di tabel `osis_admins`.
+
+## S3: Kelola konten tanpa mengubah kode (v10)
+- Tabel `osis_konten` (kolom `jenis`, `urut`, `aktif`, `data` jsonb). Jenis: agenda, berita, riwayat, galeri, ekskul, proker, lomba.
+- Pengunjung hanya bisa membaca baris `aktif = true`. Hanya admin (`osis_is_admin()`) yang boleh menulis.
+- Bucket Storage `osis-foto` (publik, maks 5 MB, jpeg/png/webp). Hanya admin yang boleh unggah/hapus.
+- Jika tabel kosong atau database tidak terjangkau, website memakai data bawaan di `js/data.js`.
+- Belum lewat admin: deskripsi bidang/pengurus, kontak/telepon/peta, teks hero.
+
+## Pengaturan login (dilakukan di dashboard Supabase, sekali saja)
+1. Authentication > Users > Add user (centang Auto Confirm). Email harus ada di tabel `osis_admins`.
+2. Authentication > URL Configuration: isi Site URL dan tambahkan alamat halaman admin (Vercel dan `http://127.0.0.1:5500/pages/admin.html`) ke Redirect URLs. Wajib agar email reset sandi dan login Google kembali ke website.
+3. Login Google: Authentication > Providers > Google, isi Client ID/Secret dari Google Cloud; callback `https://pwujkopkwbzpsbwswzdv.supabase.co/auth/v1/callback`. Email Google harus sama dengan email admin.

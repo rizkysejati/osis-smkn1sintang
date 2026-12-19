@@ -1,5 +1,6 @@
 /* Beranda: motif pixel, countdown, dan isi section dari data.js */
 (function () {
+  window.OSIS.siap(function () {
   var D = window.OSIS, esc = OSISU.esc;
   function $(id) { return document.getElementById(id); }
   function tz(t, o) { o.timeZone = 'Asia/Jakarta'; return t.toLocaleDateString('id-ID', o); }
@@ -65,4 +66,5 @@
   }).join('');
   OSISFX.scan();
   var vb = document.getElementById('vbox'); if (vb && D.video) vb.innerHTML = '<iframe src="https://www.instagram.com/p/' + D.video.id + '/embed" title="' + D.video.judul + '" loading="lazy" allowfullscreen scrolling="no"></iframe><a class="vlink" href="' + D.video.url + '" target="_blank" rel="noopener">Buka di Instagram &rarr;</a>';
+  });
 })();
