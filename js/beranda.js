@@ -56,7 +56,7 @@
       esc(x.e.lokasi || '') + '</p></div></a></li>';
   }).join('') : '<li class="ev"><div><h4>Belum ada agenda</h4></div></li>';
   $('riwayatGrid').innerHTML = D.riwayat.map(function (r, i) {
-    return '<article class="rcard" data-reveal style="--d:' + i + '"><div class="rph"><em>' + esc(r.kategori) + '</em>Foto menyusul</div><h4>' + esc(r.nama) + '</h4><p>' + esc(r.tanggal) + '</p></article>';
+    return '<a class="rcard" href="pages/riwayat.html" data-reveal style="--d:' + i + '"><div class="rph' + (r.foto ? ' fit' : '') + '"' + (r.foto ? ' style="--img:url(' + OSISU.abs(r.foto) + ')"' : '') + '>' + (r.foto ? '<img src="' + esc(r.foto) + '" alt="' + esc(r.nama) + '" loading="lazy">' : 'Foto menyusul') + '<em>' + esc(r.kategori) + '</em></div><h4>' + esc(r.nama) + '</h4><p>' + esc(r.tanggal) + '</p></a>';
   }).join('');
 
   // sosial media

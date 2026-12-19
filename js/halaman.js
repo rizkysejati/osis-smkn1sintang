@@ -40,10 +40,14 @@
       f.innerHTML = '<button data-f="semua" class="on">Semua</button>' + D.bidang.map(function (b) { return '<button data-f="' + b.id + '">' + esc(b.tab) + '</button>'; }).join('');
       function draw() {
         var l = D.proker.filter(function (p) { return cur === 'semua' || p.bidang === cur; });
-        g.innerHTML = l.length ? l.map(function (p, i) { return '<article class="card" data-reveal style="--d:' + (i % 3) + '"><span class="meta">' + esc(bidangName(p.bidang)) + ' \u00B7 ' + esc(p.waktu) + '</span><h3>' + esc(p.nama) + '</h3><p>' + esc(p.desc) + '</p></article>'; }).join('') : '<p class="empty">Belum ada program kerja.</p>';
+        g.innerHTML = l.length ? l.map(function (p, i) { return '<button type="button" class="card card-btn" data-reveal data-p="' + D.proker.indexOf(p) + '" style="--d:' + (i % 3) + '"><span class="meta">' + esc(bidangName(p.bidang)) + ' \u00B7 ' + esc(p.waktu) + '</span><h3>' + esc(p.nama) + '</h3><p>' + esc(p.desc) + '</p><span class="go">Lihat detail &rarr;</span></button>'; }).join('') : '<p class="empty">Belum ada program kerja.</p>';
         OSISFX.scan();
       }
       f.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; cur = b.dataset.f; f.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); draw(); });
+      g.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-p]'); if (!b) return; var p = D.proker[+b.dataset.p];
+        modal('<p class="tag">' + esc(bidangName(p.bidang)) + '</p><h3>' + esc(p.nama) + '</h3><div class="info"><div><b>Waktu</b>' + esc(p.waktu) + '</div><div><b>Sasaran</b>' + esc(p.sasaran || '-') + '</div><div><b>Status</b>' + esc(p.status || 'Rencana') + '</div></div><p class="m-desc">' + esc(p.desc) + '</p>' + (p.langkah && p.langkah.length ? '<h4 class="m-sub">Rencana pelaksanaan</h4><ol class="steps">' + p.langkah.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>' : '') + '<p class="note">Rincian program kerja ini contoh dan akan disesuaikan oleh pengurus.</p>');
+      });
       draw();
     },
     agenda: function () {
@@ -52,6 +56,28 @@
       $('alist').innerHTML = up.length ? up.map(function (x, i) {
         return '<li data-reveal style="--d:' + i + '"><button type="button" class="ev" data-id="' + esc(x.e.id) + '"><div class="date"><b>' + tgl(x.t, { day: 'numeric' }) + '</b><span>' + tgl(x.t, { month: 'short' }).toUpperCase() + '</span></div><div><h4>' + esc(x.e.nama) + '</h4><p>' + tgl(x.t, { weekday: 'long', year: 'numeric' }) + ' \u00B7 ' + esc(x.e.lokasi || '') + '</p></div><span class="go">Detail &rarr;</span></button></li>';
       }).join('') : '<li class="empty">Belum ada agenda mendatang.</li>';
+      var cal = $('kal'), cm = new Date(), BLN = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+      var first = all[0] && all.filter(function (a) { return a.t > Date.now(); })[0]; if (first) cm = first.t;
+      var cy = +tgl(cm, { year: 'numeric' }), cmo = +tgl(cm, { month: 'numeric' }) - 1;
+      function key(t) { return tgl(t, { year: 'numeric' }) + '-' + (+tgl(t, { month: 'numeric' }) - 1) + '-' + (+tgl(t, { day: 'numeric' })); }
+      function drawCal() {
+        if (!cal) return;
+        var map = {}; all.forEach(function (a) { var k = key(a.t); (map[k] = map[k] || []).push(a.e); });
+        var start = new Date(cy, cmo, 1).getDay(), days = new Date(cy, cmo + 1, 0).getDate(), now = new Date(), cells = '';
+        ['Min','Sen','Sel','Rab','Kam','Jum','Sab'].forEach(function (h) { cells += '<span class="dow">' + h + '</span>'; });
+        for (var i = 0; i < start; i++) cells += '<span class="blank"></span>';
+        for (var d = 1; d <= days; d++) {
+          var ev = map[cy + '-' + cmo + '-' + d], today = (now.getFullYear() === cy && now.getMonth() === cmo && now.getDate() === d);
+          cells += ev ? '<button type="button" class="day has' + (today ? ' today' : '') + '" data-day="' + ev[0].id + '" aria-label="' + d + ' ' + BLN[cmo] + ': ' + esc(ev[0].nama) + '">' + d + '<i></i></button>' : '<span class="day' + (today ? ' today' : '') + '">' + d + '</span>';
+        }
+        cal.innerHTML = '<div class="cal-head"><button type="button" data-nav="-1" aria-label="Bulan sebelumnya">&lsaquo;</button><h3>' + BLN[cmo] + ' ' + cy + '</h3><button type="button" data-nav="1" aria-label="Bulan berikutnya">&rsaquo;</button></div><div class="cal-grid">' + cells + '</div><p class="cal-note"><i></i> Tanggal bertanda titik memiliki agenda. Ketuk untuk melihat detail.</p>';
+      }
+      if (cal) cal.addEventListener('click', function (e) {
+        var n = e.target.closest('[data-nav]'), d = e.target.closest('[data-day]');
+        if (n) { cmo += +n.dataset.nav; if (cmo < 0) { cmo = 11; cy--; } if (cmo > 11) { cmo = 0; cy++; } drawCal(); }
+        else if (d) open(d.dataset.day);
+      });
+      drawCal();
       function open(id) {
         var x = all.filter(function (a) { return a.e.id === id; })[0]; if (!x) return; var e = x.e;
         var m = modal('<p class="tag">' + esc(e.kategori || 'Agenda') + '</p><h3>' + esc(e.nama) + '</h3><div class="info"><div><b>Tanggal</b>' + tgl(x.t, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + '</div><div><b>Waktu</b>' + jam(x.t) + '</div><div><b>Tempat</b>' + esc(e.lokasi || '-') + '</div><div><b>Penanggung jawab</b>' + esc(e.pj || '-') + '</div></div><p class="m-desc">' + esc(e.deskripsi || 'Detail menyusul.') + '</p><button type="button" class="btn btn-yellow" data-ics>Tambah ke kalender</button>');
@@ -82,8 +108,11 @@
       });
     },
     riwayat: function () {
+      D.koleksi.riwayat = D.riwayat.filter(function (r) { return r.foto; }).map(function (r) { return { src: r.foto, label: r.kategori, title: r.nama, desc: r.tanggal + ' \u2014 ' + (r.desc || '') }; });
+      var n = -1;
       $('rtl').innerHTML = D.riwayat.map(function (r, i) {
-        return '<div class="it" data-reveal style="--d:' + (i % 3) + '"><div class="card"><span class="meta">' + esc(r.kategori) + ' \u00B7 ' + esc(r.tanggal) + '</span><h3>' + esc(r.nama) + '</h3><p>' + esc(r.desc || 'Dokumentasi menyusul.') + '</p></div></div>';
+        var ph = r.foto ? '<button type="button" class="rph fit" data-lb="riwayat" data-i="' + (++n) + '" style="--img:url(' + OSISU.abs(r.foto) + ')" aria-label="Perbesar foto ' + esc(r.nama) + '"><img src="' + esc(r.foto) + '" alt="' + esc(r.nama) + '" loading="lazy"><em>' + esc(r.kategori) + '</em></button>' : '<div class="rph"><em>' + esc(r.kategori) + '</em>Foto menyusul</div>';
+        return '<div class="it" data-reveal style="--d:' + (i % 3) + '"><div class="card rcard-l">' + ph + '<div class="rt"><span class="meta">' + esc(r.tanggal) + '</span><h3>' + esc(r.nama) + '</h3><p>' + esc(r.desc || 'Dokumentasi menyusul.') + '</p></div></div></div>';
       }).join('');
     },
     galeri: function () {

@@ -20,7 +20,7 @@
   }
   function card(b, list) {
     return function (p, i) {
-      var lead = /^(ketua|koordinator)$/i.test(p.jabatan), photo, attrs = '';
+      var lead = /^(ketua|kepala bidang|koordinator)$/i.test(p.jabatan), photo, attrs = '';
       if (p.foto) { var k = list.length; list.push({ src: p.foto, label: p.jabatan + ' \u00B7 ' + b.tab, title: p.nama, desc: p.kelas + ' \u00B7 ' + b.nama }); attrs = ' data-lb="anggota-' + b.id + '" data-i="' + k + '" role="button" tabindex="0"'; }
       photo = p.foto ? '<div class="pphoto fit" style="--img:url(' + esc(OSISU.abs(p.foto)) + ')"><img src="' + esc(p.foto) + '" alt="' + esc(p.nama) + '">' : '<div class="pphoto">' + SIL;
       return '<article class="pcard' + (lead ? ' lead' : '') + '" style="--i:' + i + '" data-tilt' + attrs + '>' + photo + '<span class="badge">' + esc(p.jabatan) + '</span></div>' +

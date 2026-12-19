@@ -1,5 +1,5 @@
 /* ===== PENGURUS ===== */
-.pengurus{height:calc(100dvh - var(--nav-h));min-height:640px;display:flex;flex-direction:column;gap:16px;padding:22px clamp(20px,5.5vw,80px) 26px;scroll-snap-align:start}
+.pengurus{min-height:calc(100dvh - var(--nav-h));display:flex;flex-direction:column;gap:16px;padding:22px clamp(20px,5.5vw,80px) 26px;scroll-snap-align:start}
 .p-title h1{font-size:clamp(28px,3vw,40px);font-weight:800;letter-spacing:-.02em}
 .p-title p{color:var(--muted);margin-top:4px;font-size:15px}
 .tabs{position:relative;display:flex;gap:10px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
@@ -10,11 +10,11 @@
 .tab:hover{transform:translateY(-2px)}
 .tab.on{background:transparent;border-color:transparent;color:var(--pill-fg)}
 
-.stage{flex:1;min-height:0;display:flex;gap:20px;transition:opacity .22s,translate .22s}
+.stage{flex:1;min-height:0;display:flex;align-items:flex-start;gap:20px;transition:opacity .22s,translate .22s}
 .stage.out{opacity:0;translate:0 12px}
-.poster{position:relative;flex:none;height:100%;aspect-ratio:3/4;max-width:40%;margin:0;border-radius:24px;box-shadow:0 18px 40px var(--shadow);animation:rise .7s var(--ease) both;text-align:left}
+.poster{position:sticky;top:calc(var(--nav-h) + 16px);flex:none;width:min(34%,440px);aspect-ratio:3/4;margin:0;border-radius:24px;box-shadow:0 18px 40px var(--shadow);animation:rise .7s var(--ease) both;text-align:left}
 .poster .count{position:absolute;right:14px;top:14px;z-index:2;background:var(--yellow);color:#0d0d0d;padding:7px 15px;border-radius:999px;font-size:13px;font-weight:700}
-.pano{flex:1;min-width:0;height:100%;border-radius:26px;box-shadow:0 18px 40px var(--shadow);animation:rise .7s var(--ease) both}
+.pano{flex:1;min-width:0;aspect-ratio:2000/1323;border-radius:26px;box-shadow:0 18px 40px var(--shadow);animation:rise .7s var(--ease) both}
 .semua-info{flex:none;width:min(380px,32%);display:flex;flex-direction:column;justify-content:center;gap:14px;padding:6px 4px}
 .semua-info h2{font-size:clamp(26px,2.6vw,36px);font-weight:800;line-height:1.1}
 .semua-info h2 span{color:var(--gold2)}
@@ -22,14 +22,14 @@
 .mini{display:flex;gap:12px}.mini div{flex:1;padding:12px;border-radius:16px;background:var(--surface);border:1px solid var(--line);text-align:center}
 .mini b{display:block;font-size:28px;font-weight:800;color:var(--gold2);line-height:1.1}.mini span{font-size:12px;color:var(--soft);font-weight:600}
 
-.grid{flex:1;min-width:0;display:grid;gap:14px;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-template-rows:repeat(var(--rows),minmax(0,1fr))}
+.grid{flex:1;min-width:0;display:grid;gap:14px;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-auto-rows:min-content}
 .pcard{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:10px;min-height:0;
   transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0));transition:transform .3s var(--ease),box-shadow .3s;
   animation:rise .6s var(--ease) both;animation-delay:calc(.08s + var(--i) * .07s)}
 .pcard:hover{box-shadow:0 20px 36px var(--shadow)}
 .pcard.lead{border-color:var(--yellow);box-shadow:inset 0 4px 0 var(--yellow)}
 .pphoto{position:relative;flex:1;min-height:0;border-radius:15px;overflow:hidden;background:var(--ph)}
-.pphoto.fit{background:#111}
+.pphoto.fit{background:#111;flex:none;aspect-ratio:3/4}
 .pphoto svg{position:absolute;left:50%;bottom:0;translate:-50% 0;width:78%;color:var(--sil);transition:transform .6s var(--ease)}
 .pcard:hover .pphoto svg{transform:scale(1.08)}
 .badge{position:absolute;left:10px;bottom:10px;z-index:2;background:var(--yellow);color:#0d0d0d;padding:5px 13px;border-radius:999px;font-size:12px;font-weight:700;transition:transform .3s var(--ease)}
@@ -57,8 +57,8 @@
 @media(max-width:900px){
   .pengurus{height:auto;min-height:0}
   .stage{flex-direction:column}
-  .poster{height:auto;width:min(100%,420px);max-width:none;align-self:center}
+  .poster{position:relative;top:auto;width:min(100%,420px);align-self:center}
   .pano{height:auto;aspect-ratio:3/2;flex:none}.semua-info{width:100%}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:270px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:min-content}
   .peran-grid,.cta-card{grid-template-columns:1fr}.sec{min-height:0}
 }

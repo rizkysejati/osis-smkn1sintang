@@ -55,7 +55,10 @@ window.OSIS = {
     { id: 'aksi-bersih', nama: 'Aksi Bersih Sekolah (contoh)', tanggal: '2026-12-23T07:00:00+07:00', lokasi: 'Lingkungan sekolah', kategori: 'Sosial',
       deskripsi: 'Gotong royong membersihkan kelas, halaman, dan sekitar sekolah bersama seluruh warga sekolah.', pj: 'Bidang Sosial Masyarakat' },
     { id: 'raker', nama: 'Rapat Kerja OSIS (contoh)', tanggal: '2027-01-09T09:00:00+07:00', lokasi: 'Ruang OSIS', kategori: 'Internal',
-      deskripsi: 'Penyusunan dan evaluasi program kerja semester berikutnya bersama seluruh bidang.', pj: 'BPH' }
+      deskripsi: 'Penyusunan dan evaluasi program kerja semester berikutnya bersama seluruh bidang.', pj: 'BPH' },
+    { id: 'rapat-bulanan', nama: 'Rapat Koordinasi Bulanan (contoh)', tanggal: '2027-01-16T13:00:00+07:00', lokasi: 'Ruang OSIS', kategori: 'Internal', deskripsi: 'Rapat rutin seluruh bidang untuk memantau progres program kerja.', pj: 'BPH' },
+    { id: 'bakti-sosial', nama: 'Bakti Sosial (contoh)', tanggal: '2027-01-23T08:00:00+07:00', lokasi: 'Lingkungan sekitar sekolah', kategori: 'Sosial', deskripsi: 'Penyaluran bantuan dan kegiatan peduli sesama bersama masyarakat.', pj: 'Bidang Sosial Masyarakat' },
+    { id: 'bazar', nama: 'Bazar Siswa (contoh)', tanggal: '2027-02-06T09:00:00+07:00', lokasi: 'Halaman sekolah', kategori: 'Kewirausahaan', deskripsi: 'Bazar produk kreasi siswa sekaligus pendukung dana kegiatan OSIS.', pj: 'Bidang Kewirausahaan' }
   ],
 
   // Lomba / pendaftaran (CONTOH). tutup = batas pendaftaran.
@@ -70,25 +73,26 @@ window.OSIS = {
 
   // Riwayat kegiatan (CONTOH). foto: jalur gambar atau null.
   riwayat: [
-    { nama: 'Dokumentasi MPLS 2026', tanggal: 'Juli 2026', kategori: 'Internal', foto: null },
-    { nama: 'Open Recruitment Pengurus', tanggal: '2026', kategori: 'Internal', foto: null },
-    { nama: 'Hari Anak Nasional', tanggal: '23 Juli 2026', kategori: 'Sosial', foto: null }
+    { id: 'pengenalan-pengurus', nama: 'Pengenalan Pengurus Kabinet Cakrawala Akselerasi', tanggal: '31 Agustus 2026', kategori: 'Internal', foto: 'assets/img/seluruh-pengurus.jpg', desc: 'Perkenalan seluruh pengurus OSIS masa bakti 2026/2027 beserta enam bidangnya melalui media sosial OSIS.' },
+    { id: 'mpls-2026', nama: 'Dokumentasi MPLS 2026 (contoh)', tanggal: 'Juli 2026', kategori: 'Internal', foto: 'assets/img/bidang/kominfo.jpg', desc: 'Pendampingan OSIS pada Masa Pengenalan Lingkungan Sekolah untuk siswa baru.' },
+    { id: 'open-recruitment', nama: 'Open Recruitment Pengurus (contoh)', tanggal: 'Agustus 2026', kategori: 'Internal', foto: 'assets/img/bidang/psdm.jpg', desc: 'Seleksi calon pengurus OSIS yang diumumkan lewat media sosial.' },
+    { id: 'hari-anak', nama: 'Hari Anak Nasional (contoh)', tanggal: '23 Juli 2026', kategori: 'Sosial', foto: 'assets/img/bidang/sosma.jpg', desc: 'Kegiatan berbagi dan bermain bersama anak-anak di sekitar sekolah.' }
   ],
 
   // Program kerja (rancangan awal, sesuaikan dengan proker resmi).
   proker: [
-    { bidang: "bph", nama: "Rapat Koordinasi Bulanan", waktu: "Setiap bulan", desc: "Evaluasi dan sinkronisasi program seluruh bidang." },
-    { bidang: "bph", nama: "Evaluasi Kinerja Semester", waktu: "Akhir semester", desc: "Menilai capaian program kerja dan menyusun perbaikan." },
-    { bidang: "psdm", nama: "Latihan Dasar Kepemimpinan", waktu: "Semester 1", desc: "Pembinaan kepemimpinan dan kedisiplinan pengurus." },
-    { bidang: "psdm", nama: "Mentoring dan Pelatihan Organisasi", waktu: "Sepanjang tahun", desc: "Pendampingan anggota untuk berani belajar dan mengambil peran." },
-    { bidang: "kominfo", nama: "Publikasi dan Dokumentasi Kegiatan", waktu: "Sepanjang tahun", desc: "Konten Instagram, TikTok, dan YouTube untuk setiap kegiatan OSIS." },
-    { bidang: "kominfo", nama: "Pengelolaan Website OSIS", waktu: "Sepanjang tahun", desc: "Memperbarui agenda, berita, dan galeri website." },
-    { bidang: "kesekretariatan", nama: "Pengarsipan Surat dan Notulen", waktu: "Sepanjang tahun", desc: "Administrasi dan arsip OSIS yang tertata rapi." },
-    { bidang: "kesekretariatan", nama: "Inventaris Perlengkapan OSIS", waktu: "Semester 2", desc: "Pendataan barang dan perlengkapan ruang OSIS." },
-    { bidang: "kwu", nama: "Bazar Siswa", waktu: "Semester 2", desc: "Wadah usaha siswa sekaligus pendukung dana kegiatan." },
-    { bidang: "kwu", nama: "Penjualan Merchandise OSIS", waktu: "Semester 1", desc: "Produk kreasi siswa bernilai guna dan bernilai jual." },
-    { bidang: "sosma", nama: "Bakti Sosial", waktu: "Semester 1", desc: "Kegiatan peduli sesama bersama masyarakat sekitar." },
-    { bidang: "sosma", nama: "Aksi Bersih Lingkungan", waktu: "Setiap bulan", desc: "Gotong royong menjaga kebersihan sekolah dan sekitarnya." }
+    { bidang: "bph", nama: "Rapat Koordinasi Bulanan", waktu: "Setiap bulan", desc: "Evaluasi dan sinkronisasi program seluruh bidang.", langkah: ["Rapat rutin tiap bulan", "Laporan singkat tiap bidang", "Menyusun tindak lanjut"], sasaran: "Seluruh warga SMKN 1 Sintang", status: "Rencana" },
+    { bidang: "bph", nama: "Evaluasi Kinerja Semester", waktu: "Akhir semester", desc: "Menilai capaian program kerja dan menyusun perbaikan.", langkah: ["Pengumpulan laporan bidang", "Rapat evaluasi", "Rekomendasi perbaikan"], sasaran: "Seluruh warga SMKN 1 Sintang", status: "Rencana" },
+    { bidang: "psdm", nama: "Latihan Dasar Kepemimpinan", waktu: "Semester 1", desc: "Pembinaan kepemimpinan dan kedisiplinan pengurus.", langkah: ["Pembukaan dan materi", "Simulasi organisasi", "Refleksi dan penutupan"], sasaran: "Seluruh warga SMKN 1 Sintang", status: "Rencana" },
+    { bidang: "psdm", nama: "Mentoring dan Pelatihan Organisasi", waktu: "Sepanjang tahun", desc: "Pendampingan anggota untuk berani belajar dan mengambil peran.", langkah: ["Pembagian kelompok mentoring", "Pertemuan berkala", "Penilaian perkembangan"], sasaran: "Seluruh warga SMKN 1 Sintang", status: "Rencana" },
+    { bidang: "kominfo", nama: "Publikasi dan Dokumentasi Kegiatan", waktu: "Sepanjang tahun", desc: "Konten Instagram, TikTok, dan YouTube untuk setiap kegiatan OSIS.", langkah: ["Rencana konten bulanan", "Liputan tiap kegiatan", "Unggah ke Instagram, TikTok, YouTube"], sasaran: "Seluruh warga SMKN 1 Sintang", status: "Rencana" },
+    { bidang: "kominfo", nama: "Pengelolaan Website OSIS", waktu: "Sepanjang tahun", desc: "Memperbarui agenda, berita, dan galeri website.", langkah: ["Memperbarui agenda dan berita", "Mengunggah foto kegiatan", "Memeriksa tautan dan tampilan"], sasaran: "Seluruh warga SMKN 1 Sintang", status: "Rencana" },
+    { bidang: "kesekretariatan", nama: "Pengarsipan Surat dan Notulen", waktu: "Sepanjang tahun", desc: "Administrasi dan arsip OSIS yang tertata rapi.", langkah: ["Mencatat surat masuk dan keluar", "Membuat notulen rapat", "Menyimpan arsip digital"], sasaran: "Seluruh warga SMKN 1 Sintang", status: "Rencana" },
+    { bidang: "kesekretariatan", nama: "Inventaris Perlengkapan OSIS", waktu: "Semester 2", desc: "Pendataan barang dan perlengkapan ruang OSIS.", langkah: ["Mendata barang", "Memberi label dan lokasi", "Laporan kondisi barang"], sasaran: "Seluruh warga SMKN 1 Sintang", status: "Rencana" },
+    { bidang: "kwu", nama: "Bazar Siswa", waktu: "Semester 2", desc: "Wadah usaha siswa sekaligus pendukung dana kegiatan.", langkah: ["Pendataan peserta", "Pemilihan produk dan lokasi", "Pelaksanaan dan laporan keuangan"], sasaran: "Seluruh warga SMKN 1 Sintang", status: "Rencana" },
+    { bidang: "kwu", nama: "Penjualan Merchandise OSIS", waktu: "Semester 1", desc: "Produk kreasi siswa bernilai guna dan bernilai jual.", langkah: ["Desain produk", "Pre-order", "Produksi dan distribusi"], sasaran: "Seluruh warga SMKN 1 Sintang", status: "Rencana" },
+    { bidang: "sosma", nama: "Bakti Sosial", waktu: "Semester 1", desc: "Kegiatan peduli sesama bersama masyarakat sekitar.", langkah: ["Survei lokasi", "Penggalangan donasi", "Penyaluran bantuan"], sasaran: "Seluruh warga SMKN 1 Sintang", status: "Rencana" },
+    { bidang: "sosma", nama: "Aksi Bersih Lingkungan", waktu: "Setiap bulan", desc: "Gotong royong menjaga kebersihan sekolah dan sekitarnya.", langkah: ["Pembagian area kelas", "Kerja bakti bersama", "Pengecekan hasil kebersihan"], sasaran: "Seluruh warga SMKN 1 Sintang", status: "Rencana" }
   ],
 
   // Ekstrakurikuler (CONTOH, sesuaikan dengan daftar resmi sekolah).
@@ -143,8 +147,202 @@ window.OSIS = {
       return { nama: 'Nama Anggota ' + (i + 1), jabatan: b.jabatan[i] || 'Anggota', kelas: 'Kelas / Jurusan', foto: null };
     });
   });
-  // contoh satu orang dengan foto (izin sudah ada). Tambah foto lain dengan pola yang sama.
-  O.bidang[0].anggota[0] = { nama: 'Ramadan Rizki Pratama', jabatan: 'Ketua', kelas: 'XI DPIB B', foto: 'assets/img/anggota/ketua-osis.jpg' };
+  // Data pengurus asli (nama, jabatan, kelas, foto) dari poster resmi Instagram OSIS.
+  var ASLI = {
+    "bph": [
+      {
+        "nama": "Ramadan Rizki Pratama",
+        "jabatan": "Ketua",
+        "kelas": "XI DPIB B",
+        "foto": "assets/img/anggota/bph-ramadan-rizki-pratama.jpg"
+      },
+      {
+        "nama": "Venezia Evelindsey",
+        "jabatan": "Wakil Ketua",
+        "kelas": "XI DKV B",
+        "foto": "assets/img/anggota/bph-venezia-evelindsey.jpg"
+      },
+      {
+        "nama": "Vira Putri Apriani",
+        "jabatan": "Sekretaris",
+        "kelas": "XI PSPT",
+        "foto": "assets/img/anggota/bph-vira-putri-apriani.jpg"
+      },
+      {
+        "nama": "Mirna Herlen",
+        "jabatan": "Bendahara",
+        "kelas": "XI DKV B",
+        "foto": "assets/img/anggota/bph-mirna-herlen.jpg"
+      }
+    ],
+    "psdm": [
+      {
+        "nama": "Altruis Christa Agata",
+        "jabatan": "Kepala Bidang",
+        "kelas": "XI TAV",
+        "foto": "assets/img/anggota/psdm-altruis-christa-agata.jpg"
+      },
+      {
+        "nama": "Ainir Rahimma",
+        "jabatan": "Staf",
+        "kelas": "XI DPIB B",
+        "foto": "assets/img/anggota/psdm-ainir-rahimma.jpg"
+      },
+      {
+        "nama": "Murti",
+        "jabatan": "Staf",
+        "kelas": "XI DKV B",
+        "foto": "assets/img/anggota/psdm-murti.jpg"
+      },
+      {
+        "nama": "Nofia Zahira",
+        "jabatan": "Staf",
+        "kelas": "XI DPIB A",
+        "foto": "assets/img/anggota/psdm-nofia-zahira.jpg"
+      },
+      {
+        "nama": "Desi Permata Sari",
+        "jabatan": "Staf",
+        "kelas": "XI DPIB A",
+        "foto": "assets/img/anggota/psdm-desi-permata-sari.jpg"
+      }
+    ],
+    "kominfo": [
+      {
+        "nama": "Firman",
+        "jabatan": "Kepala Bidang",
+        "kelas": "XI DKV A",
+        "foto": "assets/img/anggota/kominfo-firman.jpg"
+      },
+      {
+        "nama": "Aurin Emmanuela Lexvia Kirana",
+        "jabatan": "Staf",
+        "kelas": "XI TAV",
+        "foto": "assets/img/anggota/kominfo-aurin-emmanuela-lexvia-kirana.jpg"
+      },
+      {
+        "nama": "Dea Yuni",
+        "jabatan": "Staf",
+        "kelas": "XI DPIB B",
+        "foto": "assets/img/anggota/kominfo-dea-yuni.jpg"
+      },
+      {
+        "nama": "Dendi",
+        "jabatan": "Staf",
+        "kelas": "XI DKV B",
+        "foto": "assets/img/anggota/kominfo-dendi.jpg"
+      },
+      {
+        "nama": "Opick Tri Okta Saputra",
+        "jabatan": "Staf",
+        "kelas": "XI DKV B",
+        "foto": "assets/img/anggota/kominfo-opick-tri-okta-saputra.jpg"
+      },
+      {
+        "nama": "Selvya Maya Anjani",
+        "jabatan": "Staf",
+        "kelas": "XI TITL A",
+        "foto": "assets/img/anggota/kominfo-selvya-maya-anjani.jpg"
+      },
+      {
+        "nama": "Reva Lina Dwi Rahayu",
+        "jabatan": "Staf",
+        "kelas": "XI TITL C",
+        "foto": "assets/img/anggota/kominfo-reva-lina-dwi-rahayu.jpg"
+      }
+    ],
+    "kesekretariatan": [
+      {
+        "nama": "Risma Safitri Yanti",
+        "jabatan": "Kepala Bidang",
+        "kelas": "XI PSPT",
+        "foto": "assets/img/anggota/kesekretariatan-risma-safitri-yanti.jpg"
+      },
+      {
+        "nama": "Veronika Doria Santi",
+        "jabatan": "Staf",
+        "kelas": "XI DKV A",
+        "foto": "assets/img/anggota/kesekretariatan-veronika-doria-santi.jpg"
+      },
+      {
+        "nama": "Ayu Margareta",
+        "jabatan": "Staf",
+        "kelas": "XI DPIB B",
+        "foto": "assets/img/anggota/kesekretariatan-ayu-margareta.jpg"
+      },
+      {
+        "nama": "Fransiska Meldiani",
+        "jabatan": "Staf",
+        "kelas": "XI DKV B",
+        "foto": "assets/img/anggota/kesekretariatan-fransiska-meldiani.jpg"
+      }
+    ],
+    "kwu": [
+      {
+        "nama": "Alylla Zahara Olivia",
+        "jabatan": "Kepala Bidang",
+        "kelas": "XI DPIB B",
+        "foto": "assets/img/anggota/kwu-alylla-zahara-olivia.jpg"
+      },
+      {
+        "nama": "Rafa Satria",
+        "jabatan": "Staf",
+        "kelas": "XI TAV",
+        "foto": "assets/img/anggota/kwu-rafa-satria.jpg"
+      },
+      {
+        "nama": "Riska Reyana Cristy",
+        "jabatan": "Staf",
+        "kelas": "XI DKV B",
+        "foto": "assets/img/anggota/kwu-riska-reyana-cristy.jpg"
+      },
+      {
+        "nama": "Anggi",
+        "jabatan": "Staf",
+        "kelas": "XI TITL B",
+        "foto": "assets/img/anggota/kwu-anggi.jpg"
+      }
+    ],
+    "sosma": [
+      {
+        "nama": "Arnika Setya Wati",
+        "jabatan": "Kepala Bidang",
+        "kelas": "XI DPIB C",
+        "foto": "assets/img/anggota/sosma-arnika-setya-wati.jpg"
+      },
+      {
+        "nama": "Melin",
+        "jabatan": "Staf",
+        "kelas": "XI TAV",
+        "foto": "assets/img/anggota/sosma-melin.jpg"
+      },
+      {
+        "nama": "Alasya Febiana",
+        "jabatan": "Staf",
+        "kelas": "XI DKV A",
+        "foto": "assets/img/anggota/sosma-alasya-febiana.jpg"
+      },
+      {
+        "nama": "Della Eka Saputri",
+        "jabatan": "Staf",
+        "kelas": "XI DKV A",
+        "foto": "assets/img/anggota/sosma-della-eka-saputri.jpg"
+      },
+      {
+        "nama": "Alvisa Septia Rahmadani",
+        "jabatan": "Staf",
+        "kelas": "XI DKV B",
+        "foto": "assets/img/anggota/sosma-alvisa-septia-rahmadani.jpg"
+      },
+      {
+        "nama": "Audry Shara Vhova",
+        "jabatan": "Staf",
+        "kelas": "XI DKV B",
+        "foto": "assets/img/anggota/sosma-audry-shara-vhova.jpg"
+      }
+    ]
+  };
+  O.bidang.forEach(function (b) { if (ASLI[b.id]) { b.anggota = ASLI[b.id]; b.jumlah = b.anggota.length; } });
   // koleksi foto untuk lightbox (klik foto, geser kanan/kiri)
   O.koleksi = { kabinet: [{ src: O.kabinet.foto, label: 'Kabinet ' + O.kabinet.nama, title: 'Seluruh Pengurus ' + O.masaBakti, desc: O.kabinet.makna }] };
   O.bidang.forEach(function (b) {
