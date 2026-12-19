@@ -351,6 +351,7 @@ window.OSIS = {
   });
 
   // ===== v8: data contoh tambahan (ganti dengan data asli) =====
+  O.supabase = { url: 'https://pwujkopkwbzpsbwswzdv.supabase.co', key: 'sb_publishable_CFDNmt8BkjnNuVV4vHoejg_QMUP7d3h' }; // kunci publik, aman dipasang di web
   O.telepon = '081242393442'; O.teleponTampil = '0812-4239-3442';
   O.jam = 'Senin - Jumat, jam sekolah';
   O.petaEmbed = 'https://maps.google.com/maps?q=SMK+Negeri+1+Sintang&output=embed';

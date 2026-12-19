@@ -14,6 +14,7 @@ Satu repository, banyak versi. Setiap versi = satu **commit** + satu **tag** (v1
 | v7 | Foto asli 30 pengurus (6 bidang), perbaikan tampilan HP, kalender agenda, detail program kerja (bisa diklik), riwayat kegiatan dengan foto |
 | v8 | Kartu pengurus seragam, kalender pilih bulan/tahun, Riwayat/Berita (halaman detail)/Galeri (filter + video)/Ekskul (detail) ala Figma, peta lokasi + telepon di footer dan Kontak, video Instagram |
 | v8.1 | Kartu pengurus seragam (bug kelas .lead), peta footer mini, berita panjang bernarasumber, foto asli: MPLS, Open Recruitment, Hari Anak, futsal Pumas FC |
+| v9 | Supabase: aspirasi, pendaftaran lomba dan pesan tersimpan di database; halaman admin (login, status, catatan, CSV) |
 
 ## A. Persiapan sekali saja
 1. Pasang Git (git-scm.com) dan buat akun GitHub.

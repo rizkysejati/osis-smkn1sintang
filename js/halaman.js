@@ -15,6 +15,16 @@
     m.addEventListener('click', function (e) { if (e.target === m || e.target.closest('.m-x')) close(); });
     document.addEventListener('keydown', key); document.body.style.overflow = 'hidden'; document.body.appendChild(m); return m;
   }
+  function kirim(tabel, row) {
+    var c = D.supabase; if (!c) return Promise.reject();
+    return fetch(c.url + '/rest/v1/' + tabel, { method: 'POST', headers: { apikey: c.key, Authorization: 'Bearer ' + c.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(row) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); });
+  }
+  function kirimForm(form, tabel, row, fallback, okMsg) {
+    var btn = form.querySelector('[type=submit]'), t = btn.textContent; btn.disabled = true; btn.textContent = 'Mengirim...';
+    kirim(tabel, row).then(function () { form.reset(); toastMsg(okMsg); }, function () { toastMsg('Server sibuk, membuka aplikasi email sebagai cadangan'); fallback(); }).then(function () { btn.disabled = false; btn.textContent = t; });
+  }
+  function toastMsg(m) { var d = document.createElement('div'); d.className = 'toast on'; d.textContent = m; d.setAttribute('role', 'status'); d.style.cssText = 'position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:300;background:#0d0d0d;color:#fff;padding:14px 22px;border-radius:14px;font-weight:600;max-width:90vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)'; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 4500); }
   function tgl(t, o) { o.timeZone = 'Asia/Jakarta'; return t.toLocaleDateString('id-ID', o); }
   function jam(t) { return t.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jakarta' }).replace('.', ':') + ' WIB'; }
   function mailto(subject, body) { location.href = 'mailto:' + D.sosial.email.url.replace('mailto:', '') + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body); }
@@ -101,15 +111,17 @@
       $('dgrid').addEventListener('click', function (ev) {
         var b = ev.target.closest('[data-l]'); if (!b || b.disabled) return;
         var l = D.lomba.filter(function (x) { return x.id === b.dataset.l; })[0];
-        var m = modal('<p class="tag">Pendaftaran</p><h3>' + esc(l.nama) + '</h3><p class="m-desc">Hadiah: ' + esc(l.hadiah) + '</p><ul class="syarat">' + l.syarat.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul><form class="mform"><input name="nama" placeholder="Nama lengkap / nama tim" required><input name="kelas" placeholder="Kelas" required><input name="kontak" placeholder="No. WhatsApp" required><button class="btn btn-yellow" type="submit">Kirim pendaftaran lewat Email</button></form><p class="note">Membuka aplikasi email. Pendaftaran online otomatis menyusul.</p>');
-        m.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); var f = e.target; mailto('Pendaftaran ' + l.nama, 'Lomba: ' + l.nama + '\nNama: ' + f.nama.value + '\nKelas: ' + f.kelas.value + '\nKontak: ' + f.kontak.value); });
+        var m = modal('<p class="tag">Pendaftaran</p><h3>' + esc(l.nama) + '</h3><p class="m-desc">Hadiah: ' + esc(l.hadiah) + '</p><ul class="syarat">' + l.syarat.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul><form class="mform"><input name="nama" placeholder="Nama lengkap / nama tim" required><input name="kelas" placeholder="Kelas" required><input name="kontak" placeholder="No. WhatsApp" required><button class="btn btn-yellow" type="submit">Kirim pendaftaran</button></form><p class="note">Data tersimpan di sistem OSIS.</p>');
+        m.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); var f = e.target; kirimForm(f, 'osis_pendaftaran', { lomba_id: l.id, lomba_nama: l.nama, nama: f.nama.value, kelas: f.kelas.value, kontak: f.kontak.value }, function () { mailto('Pendaftaran ' + l.nama, 'Lomba: ' + l.nama + '\nNama: ' + f.nama.value + '\nKelas: ' + f.kelas.value + '\nKontak: ' + f.kontak.value); }, 'Pendaftaran terkirim. Panitia akan menghubungimu.'); });
       });
     },
     aspirasi: function () {
       $('abidang').innerHTML = '<option value="Umum">Umum / OSIS</option>' + D.bidang.map(function (b) { return '<option>' + esc(b.nama) + '</option>'; }).join('');
       $('aform').addEventListener('submit', function (e) {
-        e.preventDefault(); var f = e.target, anon = f.anon.checked;
-        mailto('[Aspirasi] ' + f.kategori.value + ' - ' + f.bidang.value, 'Kategori: ' + f.kategori.value + '\nUntuk: ' + f.bidang.value + '\nPengirim: ' + (anon ? 'Anonim' : (f.nama.value || '-') + ' (' + (f.kelas.value || '-') + ')') + '\n\n' + f.pesan.value);
+        e.preventDefault(); var f = e.target, anon = f.anon.checked; if (f.website && f.website.value) return;
+        kirimForm(f, 'osis_aspirasi', { kategori: f.kategori.value, untuk: f.bidang.value, anonim: anon, nama: anon ? null : (f.nama.value || null), kelas: anon ? null : (f.kelas.value || null), isi: f.pesan.value }, function () {
+          mailto('[Aspirasi] ' + f.kategori.value + ' - ' + f.bidang.value, 'Kategori: ' + f.kategori.value + '\nUntuk: ' + f.bidang.value + '\nPengirim: ' + (anon ? 'Anonim' : (f.nama.value || '-') + ' (' + (f.kelas.value || '-') + ')') + '\n\n' + f.pesan.value);
+        }, 'Terima kasih, aspirasimu sudah terkirim.');
       });
     },
     riwayat: function () {
@@ -181,8 +193,9 @@
       $('kpeta').innerHTML = OSISU.petaCard(); soc('ksoc');
       $('kform').addEventListener('submit', function (e) {
         e.preventDefault(); var f = e.target;
-        var body = 'Nama: ' + f.nama.value + '\nKelas: ' + f.kelas.value + '\n\n' + f.pesan.value;
-        location.href = 'mailto:osissmkn1sintang@gmail.com?subject=' + encodeURIComponent('Pesan dari website OSIS') + '&body=' + encodeURIComponent(body);
+        kirimForm(f, 'osis_pesan', { nama: f.nama.value, kelas: f.kelas.value || null, pesan: f.pesan.value }, function () {
+          location.href = 'mailto:osissmkn1sintang@gmail.com?subject=' + encodeURIComponent('Pesan dari website OSIS') + '&body=' + encodeURIComponent('Nama: ' + f.nama.value + '\nKelas: ' + f.kelas.value + '\n\n' + f.pesan.value);
+        }, 'Pesan terkirim. Terima kasih!');
       });
     }
   };
