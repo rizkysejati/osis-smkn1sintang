@@ -23,7 +23,7 @@ module.exports = async (req, res) => {
   const id = (req.query && req.query.id) || '';
   const b = id ? await cari(id) : null;
   if (b) {
-    const url = BASE + '/pages/berita-detail?id=' + encodeURIComponent(id), desc = (b.ringkas || '').slice(0, 200), title = b.judul + ' | OSIS SMK Negeri 1 Sintang';
+    const url = BASE + '/berita/' + encodeURIComponent(id), desc = (b.ringkas || '').slice(0, 200), title = b.judul + ' | OSIS SMK Negeri 1 Sintang';
     const set = (re, v) => { html = html.replace(re, v); };
     set(/<title>.*?<\/title>/, '<title>' + esc(title) + '</title>');
     set(/(<meta name="description" content=")[^"]*(")/, '$1' + esc(desc) + '$2');
@@ -33,6 +33,7 @@ module.exports = async (req, res) => {
     set(/(<meta property="og:url" content=")[^"]*(")/, '$1' + esc(url) + '$2');
     set(/(<meta property="og:type" content=")[^"]*(")/, '$1article$2');
   }
+  html = html.replace('<base href="../">', '<base href="/">');
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=3600');
   res.status(200).send(html);

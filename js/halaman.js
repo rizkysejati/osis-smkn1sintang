@@ -104,7 +104,7 @@
     },
     daftar: function () {
       var BAWAAN = [{ id: 'nama', kunci: 'nama', label: 'Nama lengkap / nama tim', tipe: 'teks', wajib: 1 }, { id: 'kelas', kunci: 'kelas', label: 'Kelas', tipe: 'teks', wajib: 1 }, { id: 'kontak', kunci: 'kontak', label: 'No. WhatsApp', tipe: 'telepon', wajib: 1 }];
-      var MB5 = 5 * 1024 * 1024, OK = /\.(pdf|jpe?g|png|webp|docx?)$/i;
+      var MB5 = 5 * 1024 * 1024, MBV = 20 * 1024 * 1024, VID = /\.(mp4|mov|webm)$/i, OK = /\.(pdf|jpe?g|png|webp|docx?|mp4|mov|webm)$/i;
       function status(l) { return new Date(l.tutup) > Date.now(); }
       function qs(l) { return l.pertanyaan && l.pertanyaan.length ? l.pertanyaan : BAWAAN; }
       function extra(l) {
@@ -121,8 +121,8 @@
           case 'dropdown': return lab + '<select id="' + id + '" name="' + id + '"' + req + '><option value="">\u2014 pilih \u2014</option>' + o.map(function (t) { return '<option>' + esc(t) + '</option>'; }).join('') + '</select>' + hint;
           case 'pilihan': return '<span class="qlab">' + esc(x.label) + (x.wajib ? ' *' : '') + '</span><div class="qgrp">' + o.map(function (t) { return '<label><input type="radio" name="' + id + '" value="' + esc(t) + '"> ' + esc(t) + '</label>'; }).join('') + '</div>' + hint;
           case 'centang': return '<span class="qlab">' + esc(x.label) + (x.wajib ? ' *' : '') + '</span><div class="qgrp">' + o.map(function (t) { return '<label><input type="checkbox" name="' + id + '" value="' + esc(t) + '"> ' + esc(t) + '</label>'; }).join('') + '</div>' + hint;
-          case 'berkas': return lab + '<input id="' + id + '" name="' + id + '" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx"><small class="qhint">PDF, gambar, atau Word. Maksimal 5 MB.</small>' + hint;
-          case 'berkas_tautan': return '<span class="qlab">' + esc(x.label) + (x.wajib ? ' *' : '') + '</span><div class="qgrp bt" data-bt="' + x.id + '"><label><input type="radio" name="' + id + '_m" value="berkas" checked> Unggah berkas</label><label><input type="radio" name="' + id + '_m" value="tautan"> Tempel tautan</label></div><input id="' + id + '_f" name="' + id + '_f" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx"><input id="' + id + '_t" name="' + id + '_t" type="url" placeholder="https://drive.google.com/..." hidden><small class="qhint">Berkas maksimal 5 MB, atau tempel tautan Google Drive.</small>' + hint;
+          case 'berkas': return lab + '<input id="' + id + '" name="' + id + '" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx,.mp4,.mov,.webm"><small class="qhint">PDF, gambar, atau Word maks 5 MB. Video (MP4/MOV/WebM) maks 20 MB.</small>' + hint;
+          case 'berkas_tautan': return '<span class="qlab">' + esc(x.label) + (x.wajib ? ' *' : '') + '</span><div class="qgrp bt" data-bt="' + x.id + '"><label><input type="radio" name="' + id + '_m" value="berkas" checked> Unggah berkas</label><label><input type="radio" name="' + id + '_m" value="tautan"> Tempel tautan</label></div><input id="' + id + '_f" name="' + id + '_f" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx,.mp4,.mov,.webm"><input id="' + id + '_t" name="' + id + '_t" type="url" placeholder="https://drive.google.com/..." hidden><small class="qhint">Berkas maks 5 MB (video maks 20 MB), atau tempel tautan Google Drive.</small>' + hint;
           default: return lab + '<input id="' + id + '" name="' + id + '" type="text" maxlength="300"' + (x.kunci === 'nama' ? ' minlength="2"' : '') + req + '>' + hint;
         }
       }
@@ -155,8 +155,8 @@
               else {
                 var fl = (x.tipe === 'berkas' ? f.elements[id] : f.elements[id + '_f']).files[0];
                 if (fl) {
-                  if (fl.size > MB5) return OSISUI.gagal('Berkas terlalu besar', '"' + fl.name + '" melebihi 5 MB. Kecilkan ukurannya atau tempel tautan Google Drive.');
-                  if (!OK.test(fl.name)) return OSISUI.gagal('Jenis berkas tidak didukung', 'Gunakan PDF, gambar (JPG/PNG/WebP), atau Word.');
+                  if (fl.size > (VID.test(fl.name) ? MBV : MB5)) return OSISUI.gagal('Berkas terlalu besar', '"' + fl.name + '" melebihi ' + (VID.test(fl.name) ? '20' : '5') + ' MB. Kecilkan ukurannya atau tempel tautan Google Drive.');
+                  if (!OK.test(fl.name)) return OSISUI.gagal('Jenis berkas tidak didukung', 'Gunakan PDF, gambar (JPG/PNG/WebP), Word, atau video (MP4/MOV/WebM).');
                   a = { __file: fl };
                 }
               }
@@ -237,10 +237,10 @@
       soc('bsoc');
     },
     'berita-detail': function () {
-      var id = new URLSearchParams(location.search).get('id'), b = D.berita.filter(function (x) { return x.id === id; })[0] || D.berita[0];
+      var id = new URLSearchParams(location.search).get('id') || decodeURIComponent(location.pathname.split('/').filter(Boolean).pop() || ''), b = D.berita.filter(function (x) { return x.id === id; })[0] || D.berita[0];
       document.title = b.judul + ' | OSIS SMK Negeri 1 Sintang';
       D.koleksi['berita-' + b.id] = (b.galeri || [b.foto]).map(function (f) { return { src: f, label: b.kategori, title: b.judul, desc: b.tanggal }; });
-      var url = location.href, wa = 'https://wa.me/?text=' + encodeURIComponent(b.judul + ' ' + url);
+      var url = (/^https?:$/.test(location.protocol) && !/^(localhost|127\.|192\.168\.)/.test(location.hostname)) ? location.origin + '/berita/' + encodeURIComponent(b.id) : location.href, wa = 'https://wa.me/?text=' + encodeURIComponent(b.judul + ' ' + url);
       $('bdetail').innerHTML = '<p class="crumb"><a href="pages/berita.html">Berita</a> &rsaquo; ' + esc(b.kategori) + '</p><h1>' + esc(b.judul) + '</h1><div class="bmeta"><span>' + esc(b.tanggal) + '</span><span>' + esc(b.kategori) + '</span><span>Oleh ' + esc(b.penulis) + '</span></div>' +
         '<figure class="bfig fit" data-lb="berita-' + b.id + '" data-i="0" style="--img:url(' + OSISU.abs(b.foto) + ')"><img src="' + esc(b.foto) + '" alt="' + esc(b.judul) + '"></figure>' +
         '<div class="bisi">' + b.isi.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>' + (b.galeri && b.galeri.length > 1 ? '<div class="bgal">' + b.galeri.map(function (f, k) { return '<button type="button" data-lb="berita-' + b.id + '" data-i="' + k + '" aria-label="Foto ' + (k + 1) + '"><img src="' + esc(f) + '" alt="" loading="lazy"></button>'; }).join('') + '</div>' : '') +

@@ -3,8 +3,9 @@
   "trailingSlash": false,
   "functions": { "api/berita.js": { "includeFiles": "{pages/berita-detail.html,js/data.js}" } },
   "rewrites": [
+    { "source": "/berita/:id", "destination": "/api/berita?id=:id" },
     { "source": "/pages/berita-detail", "destination": "/api/berita" },
     { "source": "/pages/berita-detail.html", "destination": "/api/berita" },
-    { "source": "/:page(profil|pengurus|proker|agenda|riwayat|galeri|kontak|berita|ekskul|daftar|aspirasi)", "destination": "/pages/:page.html" }
+    { "source": "/:page(profil|pengurus|proker|agenda|riwayat|galeri|kontak|berita|ekskul|daftar|aspirasi|admin)", "destination": "/pages/:page.html" }
   ]
 }

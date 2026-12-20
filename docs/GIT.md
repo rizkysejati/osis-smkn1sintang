@@ -17,6 +17,7 @@ Satu repository, banyak versi. Setiap versi = satu **commit** + satu **tag** (v1
 | v9 | Supabase: aspirasi, pendaftaran lomba dan pesan tersimpan di database; halaman admin (login, status, catatan, CSV) |
 | v10 | Admin: tombol mata, lupa sandi/akun, login Google; popup buatan sendiri; Kelola konten (S3) dengan unggah foto |
 | v11 | Admin: dropdown + "Lainnya", kalender kustom, lokasi, thumbnail, pembuat formulir lomba (berkas/tautan/formulir fisik), edit pengurus/bidang/kontak/hero; pratinjau tautan berita; tombol Admin kecil; perbaikan menu mobile |
+| v11.1 | Kotak masuk ringkas, detail di tengah, pratinjau foto/video/PDF; alamat berbagi /berita/nama agar thumbnail per berita jalan; video di formulir lomba; admin tanpa .html |
 
 ## A. Persiapan sekali saja
 1. Pasang Git (git-scm.com) dan buat akun GitHub.

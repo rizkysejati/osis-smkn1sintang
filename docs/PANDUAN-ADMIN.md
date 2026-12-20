@@ -40,3 +40,8 @@ Selesai? Klik **Keluar**. Data siswa bersifat pribadi; jangan dibagikan di luar 
 - **Lomba**: di form lomba atur *Pertanyaan formulir pendaftaran* (tambah/hapus/urutkan, jenis jawaban, wajib atau tidak, unggah berkas atau tautan). Unggah juga *formulir fisik* (PDF/Word) yang bisa diunduh pengunjung, dan tautan pengumpulan lain.
 - **Kotak masuk > Pendaftaran** menampilkan semua jawaban. Klik nama berkas untuk membukanya.
 - Tab **Pengurus**, **Bidang**, dan **Pengaturan situs** (teks beranda, kontak, peta, media sosial, kabinet). Pertama kali klik "Isi dari data awal".
+
+## v11.1
+- Kotak masuk berupa daftar ringkas. Klik satu item untuk membuka detail di tengah layar (ubah status, catatan, hapus).
+- Berkas dari pendaftar (foto, video, PDF) bisa dilihat langsung lewat klik nama berkas, atau dibuka di tab baru dan diunduh.
+- Bagikan berita lewat tombol **Salin tautan** di halaman berita. Tautannya berbentuk `/berita/nama-berita` supaya muncul thumbnail masing-masing.
