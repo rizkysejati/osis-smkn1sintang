@@ -43,6 +43,9 @@ button{font-family:inherit}
 .brand:hover img{transform:rotate(180deg) scale(1.08)}
 .brand-t{display:flex;flex-direction:column;font-weight:800;font-size:17px;line-height:1.15;letter-spacing:.2px}
 .brand-t small{font-size:11px;font-weight:500;color:var(--soft);letter-spacing:.04em}
+.brand-t .bn{display:block}
+.menu .m-admin{display:none}
+.f-leg{display:flex;gap:6px 18px;flex-wrap:wrap}
 .menu{display:flex;align-items:center;gap:2px}
 .menu>a,.grp-btn{position:relative;padding:10px 14px;font:500 15px 'Poppins',sans-serif;text-decoration:none;white-space:nowrap;border-radius:10px;
   background:none;border:0;color:inherit;cursor:pointer;display:flex;align-items:center;gap:7px}
@@ -76,6 +79,7 @@ button{font-family:inherit}
 .nav.open .burger span::before{top:0;rotate:45deg}.nav.open .burger span::after{top:0;rotate:-45deg}
 @media(max-width:1020px){
   .burger{display:block}.nav .nav-admin{display:none!important}
+  .menu .m-admin{display:flex;margin-top:10px;border-top:1px solid var(--line);border-radius:0 0 10px 10px;padding:14px 12px 4px;font-size:13px;font-weight:600;color:var(--muted)}
   .menu{position:fixed;top:var(--nav-h);left:0;right:0;max-height:calc(100dvh - var(--nav-h));overflow:auto;flex-direction:column;align-items:stretch;gap:0;
     background:var(--surface);padding:10px 16px 20px;border-bottom:1px solid var(--line);translate:0 -12px;opacity:0;pointer-events:none;visibility:hidden;transition:.3s var(--ease)}
   .nav.open .menu{translate:0 0;opacity:1;pointer-events:auto;visibility:visible}
@@ -209,3 +213,22 @@ button.chip:hover{background:var(--yellow);color:#0d0d0d;transform:translateY(-2
 .ui-b.utama{background:#ffcc00;color:#0d0d0d;border-color:transparent}
 .ui-b.bahaya{background:#ef4444;color:#fff}
 .ui-bad{outline:2px solid #ef4444!important;outline-offset:1px;border-color:#ef4444!important}
+
+
+/* v11.2: menu atas di HP — nama tidak tertutup tombol */
+.brand{min-width:0}
+.theme,.burger{flex:none}
+@media(max-width:1020px){
+  .brand{flex:1 1 auto;white-space:normal;margin-right:0}
+  .brand-t{min-width:0}
+  .brand-t small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:520px){
+  .nav{gap:8px;padding:0 12px}
+  .brand{gap:9px}
+  .brand img{width:40px;height:40px}
+  .brand-t{font-size:14px;line-height:1.12}
+  .brand-t small{font-size:10px}
+  .theme,.burger{width:40px;height:40px}
+}
+@media(max-width:400px){.brand-t small{display:none}}

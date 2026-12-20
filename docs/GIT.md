@@ -18,6 +18,7 @@ Satu repository, banyak versi. Setiap versi = satu **commit** + satu **tag** (v1
 | v10 | Admin: tombol mata, lupa sandi/akun, login Google; popup buatan sendiri; Kelola konten (S3) dengan unggah foto |
 | v11 | Admin: dropdown + "Lainnya", kalender kustom, lokasi, thumbnail, pembuat formulir lomba (berkas/tautan/formulir fisik), edit pengurus/bidang/kontak/hero; pratinjau tautan berita; tombol Admin kecil; perbaikan menu mobile |
 | v11.1 | Kotak masuk ringkas, detail di tengah, pratinjau foto/video/PDF; alamat berbagi /berita/nama agar thumbnail per berita jalan; video di formulir lomba; admin tanpa .html |
+| v11.2 | Halaman Kebijakan Privasi (/privacy) dan Syarat (/syarat) + tautan di footer; tag verifikasi Google di index.html; tombol Admin di menu HP; nama di menu HP tidak tertutup; nama file unggahan rapi; template email Indonesia (docs/email) |
 
 ## A. Persiapan sekali saja
 1. Pasang Git (git-scm.com) dan buat akun GitHub.

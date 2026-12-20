@@ -239,16 +239,19 @@
       img.onerror = no; img.src = u;
     });
   }
+  function slugf(t, n) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, n || 40); }
+  function judulForm() { var e = document.querySelector('.kf #f_judul, .kf #f_nama'); return e ? e.value : ''; }
+  function namaBagus(file) { return slugf(judulForm()) || slugf(String(file.name || '').replace(/\.[^.]+$/, '')) || 'foto'; }
   function upload(file) {
     return resize(file).then(function (blob) {
-      var path = jenis + '/' + Date.now() + '-' + Math.random().toString(36).slice(2, 7) + '.jpg';
+      var path = jenis + '/' + namaBagus(file) + '-' + Math.random().toString(36).slice(2, 6) + '.jpg';
       return sb.storage.from('osis-foto').upload(path, blob, { contentType: 'image/jpeg', upsert: false }).then(function (r) { if (r.error) throw r.error; return sb.storage.from('osis-foto').getPublicUrl(path).data.publicUrl; });
     });
   }
   function uploadDoc(file) {
     return new Promise(function (ok, no) {
       if (file.size > 10 * 1024 * 1024) return no({ message: 'Ukuran berkas maksimal 10 MB.' });
-      var ext = (file.name.split('.').pop() || 'pdf').toLowerCase().replace(/[^a-z0-9]/g, ''), path = 'dokumen/' + Date.now() + '-' + Math.random().toString(36).slice(2, 7) + '.' + ext;
+      var ext = (file.name.split('.').pop() || 'pdf').toLowerCase().replace(/[^a-z0-9]/g, ''), path = 'dokumen/' + (slugf(String(file.name || '').replace(/\.[^.]+$/, '')) || 'formulir') + '-' + Math.random().toString(36).slice(2, 6) + '.' + ext;
       sb.storage.from('osis-foto').upload(path, file, { contentType: file.type || 'application/octet-stream' }).then(function (r) { if (r.error) no(r.error); else ok(sb.storage.from('osis-foto').getPublicUrl(path).data.publicUrl); });
     });
   }

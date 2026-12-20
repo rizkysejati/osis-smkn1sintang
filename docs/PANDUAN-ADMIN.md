@@ -45,3 +45,10 @@ Selesai? Klik **Keluar**. Data siswa bersifat pribadi; jangan dibagikan di luar 
 - Kotak masuk berupa daftar ringkas. Klik satu item untuk membuka detail di tengah layar (ubah status, catatan, hapus).
 - Berkas dari pendaftar (foto, video, PDF) bisa dilihat langsung lewat klik nama berkas, atau dibuka di tab baru dan diunduh.
 - Bagikan berita lewat tombol **Salin tautan** di halaman berita. Tautannya berbentuk `/berita/nama-berita` supaya muncul thumbnail masing-masing.
+
+## v11.2
+- Di HP, tombol **Admin** ada di paling bawah menu (ikon tiga garis). Di komputer tetap tombol kecil di pojok kanan atas.
+- Nama file yang diunggah sekarang rapi: foto memakai judul isian (mis. `berita/mpls-day-1-a3f9.jpg`), berkas pendaftar memakai nama peserta dan jenis berkas (mis. `lomba-poster/rizky-dwi-poster-a3f9.jpg`). Berkas lama tidak berubah.
+- Halaman **Kebijakan Privasi** (`/privacy`) dan **Syarat & Ketentuan** (`/syarat`) tersedia dan tertaut di footer. Alamat `/privacy` dipakai di Google Cloud (lihat `docs/GOOGLE-LOGIN.md`).
+- Teks email reset sandi dan lainnya bisa diganti ke bahasa Indonesia (lihat `docs/EMAIL-TEMPLATE.md`).
+- **Jangan hapus** baris `google-site-verification` di `index.html`. Itu bukti kepemilikan situs untuk Google. Kalau terhapus, verifikasi batal.

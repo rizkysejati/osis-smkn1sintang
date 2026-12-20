@@ -126,8 +126,11 @@
           default: return lab + '<input id="' + id + '" name="' + id + '" type="text" maxlength="300"' + (x.kunci === 'nama' ? ' minlength="2"' : '') + req + '>' + hint;
         }
       }
-      function unggah(file, lid) {
-        var c = D.supabase, ext = (file.name.split('.').pop() || 'bin').toLowerCase().replace(/[^a-z0-9]/g, ''), path = String(lid).replace(/[^a-z0-9-]/gi, '') + '/' + Date.now() + '-' + Math.random().toString(36).slice(2, 7) + '.' + ext;
+      function slug(t, n) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, n || 30); }
+      function unggah(file, lid, peserta, label) {
+        var c = D.supabase, ext = (file.name.split('.').pop() || 'bin').toLowerCase().replace(/[^a-z0-9]/g, ''),
+          nm = [slug(peserta, 28), slug(label, 20)].filter(Boolean).join('-') || 'berkas',
+          path = String(lid).replace(/[^a-z0-9-]/gi, '') + '/' + nm + '-' + Math.random().toString(36).slice(2, 6) + '.' + ext;
         return fetch(c.url + '/storage/v1/object/osis-berkas/' + path, { method: 'POST', headers: { apikey: c.key, Authorization: 'Bearer ' + c.key, 'Content-Type': file.type || 'application/octet-stream', 'x-upsert': 'false' }, body: file }).then(function (r) { if (!r.ok) throw new Error(r.status); return { path: path, nama: file.name }; });
       }
       $('dgrid').innerHTML = D.lomba.map(function (l, i) {
@@ -167,7 +170,7 @@
           }
           if (bad.length) return OSISUI.gagal('Data belum lengkap', 'Mohon lengkapi:', '<ul class="ui-list">' + bad.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>');
           var btn = f.querySelector('[type=submit]'), t0 = btn.textContent; btn.disabled = true; btn.textContent = 'Mengunggah...';
-          Promise.all(jaw.map(function (j) { return (j.a && j.a.__file) ? unggah(j.a.__file, l.id).then(function (r) { j.a = r; }) : Promise.resolve(); })).then(function () {
+          Promise.all(jaw.map(function (j) { return (j.a && j.a.__file) ? unggah(j.a.__file, l.id, ((jaw.filter(function (x) { return x.kunci === 'nama'; })[0] || jaw[0]).a), j.q).then(function (r) { j.a = r; }) : Promise.resolve(); })).then(function () {
             jaw.forEach(function (j) { if (j.kunci) base[j.kunci] = j.a; });
             btn.disabled = false; btn.textContent = t0;
             var row = { lomba_id: l.id, lomba_nama: l.nama, nama: String(base.nama || jaw[0].a || '-'), kelas: base.kelas ? String(base.kelas) : null, kontak: base.kontak ? String(base.kontak) : null, jawaban: jaw.map(function (j) { return { q: j.q, a: j.a, tipe: j.tipe }; }) };

@@ -49,8 +49,8 @@
     nav: function (el) {
       el.outerHTML =
         '<header class="nav" id="nav">' +
-        '<a class="brand" href="index.html"><img src="assets/img/logo-osis.png" alt="Logo OSIS"><span class="brand-t">' + esc(D.nama) + '<small>Kabinet ' + esc(D.kabinet.nama) + '</small></span></a>' +
-        '<nav class="menu" aria-label="Menu utama">' + D.menu.map(item).join('') + '</nav>' +
+        '<a class="brand" href="index.html"><img src="assets/img/logo-osis.png" alt="Logo OSIS"><span class="brand-t"><span class="bn">' + esc(D.nama) + '</span><small>Kabinet ' + esc(D.kabinet.nama) + '</small></span></a>' +
+        '<nav class="menu" aria-label="Menu utama">' + D.menu.map(item).join('') + '<a class="m-admin" href="pages/admin.html">Admin</a></nav>' +
         '<button class="theme" aria-label="Ganti mode gelap atau terang" title="Mode gelap / terang">' + SUN + MOON + '</button>' +
         '<a class="nav-admin" href="pages/admin.html">Admin</a>' +
         '<button class="burger" aria-label="Buka menu"><span></span></button></header>';
@@ -79,6 +79,7 @@
         '<div class="f-col f-soc"><h4>TERHUBUNG</h4>' + soc + '</div></div>' +
 
         '<div class="f-bottom"><span>\u00A9 2026 ' + esc(D.namaPanjang) + '</span>' +
+        '<span class="f-leg"><a href="pages/privacy.html">Kebijakan Privasi</a><a href="pages/syarat.html">Syarat &amp; Ketentuan</a></span>' +
         (D.sosial.linktree ? '<a href="' + esc(D.sosial.linktree) + '" target="_blank" rel="noopener">Semua tautan OSIS</a>' : '') +
         '<button class="totop" type="button">Ke atas \u2191</button></div></footer>';
       document.querySelector('.totop').addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
@@ -86,7 +87,7 @@
   };
   D._refresh = function () {
     if (D._rf) return; D._rf = 1;
-    var b = document.querySelector('.brand-t'); if (b) b.innerHTML = esc(D.nama) + '<small>Kabinet ' + esc(D.kabinet.nama) + '</small>';
+    var b = document.querySelector('.brand-t'); if (b) b.innerHTML = '<span class="bn">' + esc(D.nama) + '</span><small>Kabinet ' + esc(D.kabinet.nama) + '</small>';
     var ft = document.querySelector('footer.footer'); if (ft) OSISLayout.footer(ft);
   };
   OSISLayout.nav(document.getElementById('nav'));
