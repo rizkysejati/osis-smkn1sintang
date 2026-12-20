@@ -66,7 +66,8 @@ button{font-family:inherit}
 .theme:hover{transform:rotate(28deg) scale(1.08);background:var(--yellow);color:#0d0d0d}
 .theme svg{width:20px;height:20px}
 .ic-sun{display:none}[data-theme=dark] .ic-sun{display:block}[data-theme=dark] .ic-moon{display:none}
-.nav-admin{padding:11px 22px;font-size:14px}
+.nav .nav-admin{text-decoration:none;padding:6px 13px;font-size:12px;font-weight:600;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);box-shadow:none;transition:.2s}
+.nav .nav-admin:hover{background:var(--yellow);color:#0d0d0d;border-color:var(--yellow);transform:none}
 .burger{display:none;width:44px;height:44px;border:0;border-radius:12px;background:var(--btn-bg);cursor:pointer}
 .burger span,.burger span::before,.burger span::after{display:block;width:20px;height:2px;background:var(--btn-fg);margin:auto;position:relative;transition:.3s}
 .burger span::before,.burger span::after{content:'';position:absolute;left:0}
@@ -76,12 +77,12 @@ button{font-family:inherit}
 @media(max-width:1020px){
   .burger{display:block}.nav .nav-admin{display:none!important}
   .menu{position:fixed;top:var(--nav-h);left:0;right:0;max-height:calc(100dvh - var(--nav-h));overflow:auto;flex-direction:column;align-items:stretch;gap:0;
-    background:var(--surface);padding:10px 16px 20px;border-bottom:1px solid var(--line);translate:0 -12px;opacity:0;pointer-events:none;transition:.3s var(--ease)}
-  .nav.open .menu{translate:0 0;opacity:1;pointer-events:auto}
+    background:var(--surface);padding:10px 16px 20px;border-bottom:1px solid var(--line);translate:0 -12px;opacity:0;pointer-events:none;visibility:hidden;transition:.3s var(--ease)}
+  .nav.open .menu{translate:0 0;opacity:1;pointer-events:auto;visibility:visible}
   .menu>a,.grp-btn{padding:13px 12px;font-size:16px;width:100%}
   .menu>a::after,.grp-btn::after,.grp::after{display:none}
   .grp-btn svg{display:none}.grp-btn{font-weight:700;color:var(--gold);font-size:12px;letter-spacing:.18em;text-transform:uppercase;padding-bottom:4px}
-  .drop{position:static;opacity:1;translate:none;pointer-events:auto;box-shadow:none;border:0;background:none;padding:0 0 6px 8px}
+  .drop{position:static;opacity:1;translate:none;pointer-events:inherit;box-shadow:none;border:0;background:none;padding:0 0 6px 8px}
   .menu a.active{background:var(--yellow);color:#0d0d0d}
 }
 

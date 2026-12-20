@@ -41,3 +41,10 @@ Keamanan memakai RLS di database, bukan hanya tampilan. Kunci di `js/data.js` (`
 1. Authentication > Users > Add user (centang Auto Confirm). Email harus ada di tabel `osis_admins`.
 2. Authentication > URL Configuration: isi Site URL dan tambahkan alamat halaman admin (Vercel dan `http://127.0.0.1:5500/pages/admin.html`) ke Redirect URLs. Wajib agar email reset sandi dan login Google kembali ke website.
 3. Login Google: Authentication > Providers > Google, isi Client ID/Secret dari Google Cloud; callback `https://pwujkopkwbzpsbwswzdv.supabase.co/auth/v1/callback`. Email Google harus sama dengan email admin.
+
+## v11
+- `osis_pendaftaran.jawaban` (jsonb): jawaban formulir lomba yang dibuat dinamis. Kolom `kelas` dan `kontak` kini boleh kosong.
+- Bucket `osis-berkas` (PRIVAT, maks 5 MB): berkas yang diunggah pendaftar. Pengunjung hanya bisa mengunggah; hanya admin yang bisa membuka (lewat tautan sementara) atau menghapus.
+- Bucket `osis-foto` kini juga menerima PDF/Word (maks 10 MB) untuk formulir fisik lomba.
+- Jenis konten baru di `osis_konten`: `pengaturan` (1 baris: hero, kontak, peta, media sosial, kabinet), `bidang`, `pengurus`.
+- Pratinjau tautan berita: fungsi `api/berita.js` (Vercel) menyisipkan judul dan foto berita ke tag Open Graph. Cache WhatsApp bisa membuat tautan lama tetap polos beberapa waktu.

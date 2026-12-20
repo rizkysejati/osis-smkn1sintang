@@ -95,7 +95,7 @@
       drawCal();
       function open(id) {
         var x = all.filter(function (a) { return a.e.id === id; })[0]; if (!x) return; var e = x.e;
-        var m = modal('<p class="tag">' + esc(e.kategori || 'Agenda') + '</p><h3>' + esc(e.nama) + '</h3><div class="info"><div><b>Tanggal</b>' + tgl(x.t, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + '</div><div><b>Waktu</b>' + jam(x.t) + '</div><div><b>Tempat</b>' + esc(e.lokasi || '-') + '</div><div><b>Penanggung jawab</b>' + esc(e.pj || '-') + '</div></div><p class="m-desc">' + esc(e.deskripsi || 'Detail menyusul.') + '</p><button type="button" class="btn btn-yellow" data-ics>Tambah ke kalender</button>');
+        var m = modal('<p class="tag">' + esc(e.kategori || 'Agenda') + '</p><h3>' + esc(e.nama) + '</h3><div class="info"><div><b>Tanggal</b>' + tgl(x.t, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + (e.selesai ? ' s.d. ' + tgl(new Date(e.selesai + 'T12:00:00+07:00'), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : '') + '</div><div><b>Waktu</b>' + jam(x.t) + '</div><div><b>Tempat</b>' + esc(e.lokasi || '-') + (e.peta ? ' · <a href="' + esc(e.peta) + '" target="_blank" rel="noopener">Buka peta</a>' : '') + '</div><div><b>Penanggung jawab</b>' + esc(e.pj || '-') + '</div></div><p class="m-desc">' + esc(e.deskripsi || 'Detail menyusul.') + '</p><button type="button" class="btn btn-yellow" data-ics>Tambah ke kalender</button>');
         m.querySelector('[data-ics]').addEventListener('click', function () { ics(e); });
         history.replaceState(null, '', location.pathname + '#' + id);
       }
@@ -103,16 +103,77 @@
       var h = location.hash.slice(1); if (h) open(h);
     },
     daftar: function () {
+      var BAWAAN = [{ id: 'nama', kunci: 'nama', label: 'Nama lengkap / nama tim', tipe: 'teks', wajib: 1 }, { id: 'kelas', kunci: 'kelas', label: 'Kelas', tipe: 'teks', wajib: 1 }, { id: 'kontak', kunci: 'kontak', label: 'No. WhatsApp', tipe: 'telepon', wajib: 1 }];
+      var MB5 = 5 * 1024 * 1024, OK = /\.(pdf|jpe?g|png|webp|docx?)$/i;
       function status(l) { return new Date(l.tutup) > Date.now(); }
+      function qs(l) { return l.pertanyaan && l.pertanyaan.length ? l.pertanyaan : BAWAAN; }
+      function extra(l) {
+        return (l.formulir ? '<a class="lnk-s" href="' + esc(l.formulir) + '" target="_blank" rel="noopener" download>\u2B07 Unduh formulir fisik</a>' : '') + (l.tautanKumpul ? '<a class="lnk-s" href="' + esc(l.tautanKumpul) + '" target="_blank" rel="noopener">\u2197 Kumpul lewat tautan</a>' : '');
+      }
+      function field(x) {
+        var id = 'q_' + x.id, req = x.wajib ? ' required data-label="' + esc(x.label) + '"' : '', lab = '<label class="qlab" for="' + id + '">' + esc(x.label) + (x.wajib ? ' *' : '') + '</label>', hint = x.hint ? '<small class="qhint">' + esc(x.hint) + '</small>' : '', o = x.opsi || [];
+        switch (x.tipe) {
+          case 'panjang': return lab + '<textarea id="' + id + '" name="' + id + '" rows="3"' + req + '></textarea>' + hint;
+          case 'angka': return lab + '<input id="' + id + '" name="' + id + '" type="number" inputmode="numeric"' + req + '>' + hint;
+          case 'telepon': return lab + '<input id="' + id + '" name="' + id + '" type="tel" inputmode="tel" minlength="5"' + req + '>' + hint;
+          case 'tanggal': return lab + '<input id="' + id + '" name="' + id + '" type="date"' + req + '>' + hint;
+          case 'tautan': return lab + '<input id="' + id + '" name="' + id + '" type="url" placeholder="https://"' + req + '>' + hint;
+          case 'dropdown': return lab + '<select id="' + id + '" name="' + id + '"' + req + '><option value="">\u2014 pilih \u2014</option>' + o.map(function (t) { return '<option>' + esc(t) + '</option>'; }).join('') + '</select>' + hint;
+          case 'pilihan': return '<span class="qlab">' + esc(x.label) + (x.wajib ? ' *' : '') + '</span><div class="qgrp">' + o.map(function (t) { return '<label><input type="radio" name="' + id + '" value="' + esc(t) + '"> ' + esc(t) + '</label>'; }).join('') + '</div>' + hint;
+          case 'centang': return '<span class="qlab">' + esc(x.label) + (x.wajib ? ' *' : '') + '</span><div class="qgrp">' + o.map(function (t) { return '<label><input type="checkbox" name="' + id + '" value="' + esc(t) + '"> ' + esc(t) + '</label>'; }).join('') + '</div>' + hint;
+          case 'berkas': return lab + '<input id="' + id + '" name="' + id + '" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx"><small class="qhint">PDF, gambar, atau Word. Maksimal 5 MB.</small>' + hint;
+          case 'berkas_tautan': return '<span class="qlab">' + esc(x.label) + (x.wajib ? ' *' : '') + '</span><div class="qgrp bt" data-bt="' + x.id + '"><label><input type="radio" name="' + id + '_m" value="berkas" checked> Unggah berkas</label><label><input type="radio" name="' + id + '_m" value="tautan"> Tempel tautan</label></div><input id="' + id + '_f" name="' + id + '_f" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx"><input id="' + id + '_t" name="' + id + '_t" type="url" placeholder="https://drive.google.com/..." hidden><small class="qhint">Berkas maksimal 5 MB, atau tempel tautan Google Drive.</small>' + hint;
+          default: return lab + '<input id="' + id + '" name="' + id + '" type="text" maxlength="300"' + (x.kunci === 'nama' ? ' minlength="2"' : '') + req + '>' + hint;
+        }
+      }
+      function unggah(file, lid) {
+        var c = D.supabase, ext = (file.name.split('.').pop() || 'bin').toLowerCase().replace(/[^a-z0-9]/g, ''), path = String(lid).replace(/[^a-z0-9-]/gi, '') + '/' + Date.now() + '-' + Math.random().toString(36).slice(2, 7) + '.' + ext;
+        return fetch(c.url + '/storage/v1/object/osis-berkas/' + path, { method: 'POST', headers: { apikey: c.key, Authorization: 'Bearer ' + c.key, 'Content-Type': file.type || 'application/octet-stream', 'x-upsert': 'false' }, body: file }).then(function (r) { if (!r.ok) throw new Error(r.status); return { path: path, nama: file.name }; });
+      }
       $('dgrid').innerHTML = D.lomba.map(function (l, i) {
         var on = status(l);
-        return '<article class="card" data-reveal style="--d:' + (i % 3) + '"><span class="meta">' + (on ? 'Dibuka' : 'Ditutup') + ' \u00B7 ' + esc(l.tingkat) + '</span><h3>' + esc(l.nama) + '</h3><p>' + esc(l.desc) + '</p><p style="margin-top:10px;font-size:13px"><b>Tutup:</b> ' + tgl(new Date(l.tutup), { day: 'numeric', month: 'long', year: 'numeric' }) + '</p><button type="button" class="btn ' + (on ? 'btn-yellow' : 'btn-dark') + '" data-l="' + esc(l.id) + '" style="margin-top:14px;padding:10px 20px;font-size:14px"' + (on ? '' : ' disabled') + '>' + (on ? 'Daftar' : 'Pendaftaran ditutup') + '</button></article>';
+        return '<article class="card" data-reveal style="--d:' + (i % 3) + '"><span class="meta">' + (on ? 'Dibuka' : 'Ditutup') + ' \u00B7 ' + esc(l.tingkat) + '</span><h3>' + esc(l.nama) + '</h3><p>' + esc(l.desc) + '</p><p style="margin-top:10px;font-size:13px"><b>Tutup:</b> ' + tgl(new Date(l.tutup), { day: 'numeric', month: 'long', year: 'numeric' }) + '</p><button type="button" class="btn ' + (on ? 'btn-yellow' : 'btn-dark') + '" data-l="' + esc(l.id) + '" style="margin-top:14px;padding:10px 20px;font-size:14px"' + (on ? '' : ' disabled') + '>' + (on ? 'Daftar' : 'Pendaftaran ditutup') + '</button>' + (l.formulir || l.tautanKumpul ? '<div class="lnks">' + extra(l) + '</div>' : '') + '</article>';
       }).join('');
       $('dgrid').addEventListener('click', function (ev) {
         var b = ev.target.closest('[data-l]'); if (!b || b.disabled) return;
-        var l = D.lomba.filter(function (x) { return x.id === b.dataset.l; })[0];
-        var m = modal('<p class="tag">Pendaftaran</p><h3>' + esc(l.nama) + '</h3><p class="m-desc">Hadiah: ' + esc(l.hadiah) + '</p><ul class="syarat">' + l.syarat.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul><form class="mform"><input name="nama" data-label="Nama lengkap / nama tim" placeholder="Nama lengkap / nama tim" minlength="2" required><input name="kelas" placeholder="Kelas" required><input name="kontak" data-label="No. WhatsApp" placeholder="No. WhatsApp" minlength="5" required><button class="btn btn-yellow" type="submit">Kirim pendaftaran</button></form><p class="note">Data tersimpan di sistem OSIS.</p>');
-        m.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); var f = e.target; kirimForm(f, 'osis_pendaftaran', { lomba_id: l.id, lomba_nama: l.nama, nama: f.nama.value, kelas: f.kelas.value, kontak: f.kontak.value }, function () { mailto('Pendaftaran ' + l.nama, 'Lomba: ' + l.nama + '\nNama: ' + f.nama.value + '\nKelas: ' + f.kelas.value + '\nKontak: ' + f.kontak.value); }, 'Pendaftaran terkirim. Panitia akan menghubungimu.'); });
+        var l = D.lomba.filter(function (x) { return x.id === b.dataset.l; })[0], Q = qs(l);
+        var m = modal('<p class="tag">Pendaftaran</p><h3>' + esc(l.nama) + '</h3><p class="m-desc">Hadiah: ' + esc(l.hadiah) + '</p><ul class="syarat">' + (l.syarat || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' + (l.formulir || l.tautanKumpul ? '<div class="lnks">' + extra(l) + '</div>' : '') + '<form class="mform qform" novalidate>' + Q.map(field).join('') + '<button class="btn btn-yellow" type="submit">Kirim pendaftaran</button></form><p class="note">Data tersimpan di sistem OSIS.</p>');
+        var f = m.querySelector('form');
+        f.addEventListener('change', function (e) {
+          var g = e.target.closest('[data-bt]'); if (!g || e.target.type !== 'radio') return; var id = 'q_' + g.dataset.bt, tau = e.target.value === 'tautan';
+          f.elements[id + '_f'].hidden = tau; f.elements[id + '_t'].hidden = !tau;
+        });
+        f.addEventListener('submit', function (e) {
+          e.preventDefault(); var jaw = [], bad = [], base = {};
+          for (var i = 0; i < Q.length; i++) {
+            var x = Q[i], id = 'q_' + x.id, a = '', el;
+            if (x.tipe === 'pilihan') { el = f.querySelector('input[name="' + id + '"]:checked'); a = el ? el.value : ''; }
+            else if (x.tipe === 'centang') { a = Array.prototype.map.call(f.querySelectorAll('input[name="' + id + '"]:checked'), function (c) { return c.value; }); }
+            else if (x.tipe === 'berkas' || x.tipe === 'berkas_tautan') {
+              var tau = x.tipe === 'berkas_tautan' && f.querySelector('input[name="' + id + '_m"]:checked').value === 'tautan';
+              if (tau) a = f.elements[id + '_t'].value.trim();
+              else {
+                var fl = (x.tipe === 'berkas' ? f.elements[id] : f.elements[id + '_f']).files[0];
+                if (fl) {
+                  if (fl.size > MB5) return OSISUI.gagal('Berkas terlalu besar', '"' + fl.name + '" melebihi 5 MB. Kecilkan ukurannya atau tempel tautan Google Drive.');
+                  if (!OK.test(fl.name)) return OSISUI.gagal('Jenis berkas tidak didukung', 'Gunakan PDF, gambar (JPG/PNG/WebP), atau Word.');
+                  a = { __file: fl };
+                }
+              }
+            } else a = (f.elements[id].value || '').trim();
+            var kosong = Array.isArray(a) ? !a.length : (a === '' || a == null);
+            if (x.wajib && kosong) bad.push(x.label);
+            jaw.push({ q: x.label, a: a, tipe: x.tipe, kunci: x.kunci });
+          }
+          if (bad.length) return OSISUI.gagal('Data belum lengkap', 'Mohon lengkapi:', '<ul class="ui-list">' + bad.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>');
+          var btn = f.querySelector('[type=submit]'), t0 = btn.textContent; btn.disabled = true; btn.textContent = 'Mengunggah...';
+          Promise.all(jaw.map(function (j) { return (j.a && j.a.__file) ? unggah(j.a.__file, l.id).then(function (r) { j.a = r; }) : Promise.resolve(); })).then(function () {
+            jaw.forEach(function (j) { if (j.kunci) base[j.kunci] = j.a; });
+            btn.disabled = false; btn.textContent = t0;
+            var row = { lomba_id: l.id, lomba_nama: l.nama, nama: String(base.nama || jaw[0].a || '-'), kelas: base.kelas ? String(base.kelas) : null, kontak: base.kontak ? String(base.kontak) : null, jawaban: jaw.map(function (j) { return { q: j.q, a: j.a, tipe: j.tipe }; }) };
+            kirimForm(f, 'osis_pendaftaran', row, function () { mailto('Pendaftaran ' + l.nama, 'Lomba: ' + l.nama + '\n' + jaw.map(function (j) { return j.q + ': ' + (j.a && j.a.nama ? j.a.nama + ' (berkas, kirim terpisah)' : Array.isArray(j.a) ? j.a.join(', ') : j.a); }).join('\n')); }, 'Pendaftaran terkirim. Panitia akan menghubungimu.');
+          }, function () { btn.disabled = false; btn.textContent = t0; OSISUI.gagal('Berkas gagal diunggah', 'Periksa koneksi internet lalu coba lagi, atau tempel tautan Google Drive sebagai gantinya.'); });
+        });
       });
     },
     aspirasi: function () {

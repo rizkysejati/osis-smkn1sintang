@@ -31,3 +31,12 @@ Selesai? Klik **Keluar**. Data siswa bersifat pribadi; jangan dibagikan di luar 
 2. Pertama kali: klik **Isi dari data awal** agar isi website sekarang bisa diubah.
 3. **+ Tambah** untuk konten baru, **Ubah** untuk mengedit, **Sembunyikan** untuk menyembunyikan tanpa hapus, ▲▼ untuk urutan.
 4. Foto diunggah langsung dari form (otomatis dikecilkan). Perubahan langsung tampil di website.
+
+## Fitur v11
+- **Dropdown**: pilih dari daftar, atau "Lainnya (isi sendiri)". Isian manual yang pernah dipakai muncul lagi di daftar.
+- **Tanggal**: klik kolom tanggal untuk kalender; ada tombol Hari ini, Besok, +1 minggu. Agenda punya tanggal selesai opsional.
+- **Lokasi**: pilih lokasi umum atau ketik sendiri, plus tautan Google Maps opsional.
+- **Daftar konten**: ada foto kecil, kolom cari, dan tampilan kotak.
+- **Lomba**: di form lomba atur *Pertanyaan formulir pendaftaran* (tambah/hapus/urutkan, jenis jawaban, wajib atau tidak, unggah berkas atau tautan). Unggah juga *formulir fisik* (PDF/Word) yang bisa diunduh pengunjung, dan tautan pengumpulan lain.
+- **Kotak masuk > Pendaftaran** menampilkan semua jawaban. Klik nama berkas untuk membukanya.
+- Tab **Pengurus**, **Bidang**, dan **Pengaturan situs** (teks beranda, kontak, peta, media sosial, kabinet). Pertama kali klik "Isi dari data awal".

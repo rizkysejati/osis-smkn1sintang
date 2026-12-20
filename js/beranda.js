@@ -5,6 +5,9 @@
   function $(id) { return document.getElementById(id); }
   function tz(t, o) { o.timeZone = 'Asia/Jakarta'; return t.toLocaleDateString('id-ID', o); }
 
+  var hs = document.querySelectorAll('.hero h1 .w'), H = D.hero;
+  if (hs.length === 3) { hs[0].textContent = H.j1; hs[1].textContent = H.j2; hs[2].textContent = H.j3; }
+  var hl = document.querySelector('.hero .lead'); if (hl) hl.textContent = H.lead;
   $('masaBakti').textContent = 'KABINET ' + D.kabinet.nama.toUpperCase() + ' \u00B7 ' + D.masaBakti;
 
   // motif pixel kiri-kanan hero

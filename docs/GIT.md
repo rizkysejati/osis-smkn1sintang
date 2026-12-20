@@ -16,6 +16,7 @@ Satu repository, banyak versi. Setiap versi = satu **commit** + satu **tag** (v1
 | v8.1 | Kartu pengurus seragam (bug kelas .lead), peta footer mini, berita panjang bernarasumber, foto asli: MPLS, Open Recruitment, Hari Anak, futsal Pumas FC |
 | v9 | Supabase: aspirasi, pendaftaran lomba dan pesan tersimpan di database; halaman admin (login, status, catatan, CSV) |
 | v10 | Admin: tombol mata, lupa sandi/akun, login Google; popup buatan sendiri; Kelola konten (S3) dengan unggah foto |
+| v11 | Admin: dropdown + "Lainnya", kalender kustom, lokasi, thumbnail, pembuat formulir lomba (berkas/tautan/formulir fisik), edit pengurus/bidang/kontak/hero; pratinjau tautan berita; tombol Admin kecil; perbaikan menu mobile |
 
 ## A. Persiapan sekali saja
 1. Pasang Git (git-scm.com) dan buat akun GitHub.

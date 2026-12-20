@@ -52,7 +52,7 @@
         '<a class="brand" href="index.html"><img src="assets/img/logo-osis.png" alt="Logo OSIS"><span class="brand-t">' + esc(D.nama) + '<small>Kabinet ' + esc(D.kabinet.nama) + '</small></span></a>' +
         '<nav class="menu" aria-label="Menu utama">' + D.menu.map(item).join('') + '</nav>' +
         '<button class="theme" aria-label="Ganti mode gelap atau terang" title="Mode gelap / terang">' + SUN + MOON + '</button>' +
-        '<a class="btn btn-dark nav-admin" href="pages/admin.html">Admin</a>' +
+        '<a class="nav-admin" href="pages/admin.html">Admin</a>' +
         '<button class="burger" aria-label="Buka menu"><span></span></button></header>';
       var nav = document.getElementById('nav');
       nav.querySelector('.burger').addEventListener('click', function () { nav.classList.toggle('open'); });
@@ -83,6 +83,11 @@
         '<button class="totop" type="button">Ke atas \u2191</button></div></footer>';
       document.querySelector('.totop').addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
     }
+  };
+  D._refresh = function () {
+    if (D._rf) return; D._rf = 1;
+    var b = document.querySelector('.brand-t'); if (b) b.innerHTML = esc(D.nama) + '<small>Kabinet ' + esc(D.kabinet.nama) + '</small>';
+    var ft = document.querySelector('footer.footer'); if (ft) OSISLayout.footer(ft);
   };
   OSISLayout.nav(document.getElementById('nav'));
   var f = document.getElementById('footer'); if (f) OSISLayout.footer(f);

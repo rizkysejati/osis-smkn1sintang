@@ -1,5 +1,6 @@
 /* Pengurus: tab (Semua + tiap bidang), kartu foto, penjelasan peran. Data dari data.js */
 (function () {
+  window.OSIS.siap(function () {
   var D = window.OSIS, B = D.bidang, esc = OSISU.esc, cur = 0;
   var TABS = [{ id: 'semua', tab: 'Semua' }].concat(B);
   var total = B.reduce(function (n, b) { return n + b.anggota.length; }, 0);
@@ -71,4 +72,5 @@
   pill.style.transition = 'none'; select(start, true);
   requestAnimationFrame(function () { requestAnimationFrame(function () { pill.style.transition = ''; }); });
   OSISFX.scan();
+  });
 })();

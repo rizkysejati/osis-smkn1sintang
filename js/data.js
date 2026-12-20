@@ -344,14 +344,18 @@ window.OSIS = {
   };
   O.bidang.forEach(function (b) { if (ASLI[b.id]) { b.anggota = ASLI[b.id]; b.jumlah = b.anggota.length; } });
   // koleksi foto untuk lightbox (klik foto, geser kanan/kiri)
-  O.koleksi = { kabinet: [{ src: O.kabinet.foto, label: 'Kabinet ' + O.kabinet.nama, title: 'Seluruh Pengurus ' + O.masaBakti, desc: O.kabinet.makna }] };
-  O.bidang.forEach(function (b) {
-    if (b.foto) { b.fi = O.koleksi.kabinet.length; O.koleksi.kabinet.push({ src: b.foto, label: 'Foto tim', title: b.nama, desc: b.deskripsi }); }
-    else b.fi = -1;
-  });
+  O._koleksi = function () {
+    O.koleksi = { kabinet: [{ src: O.kabinet.foto, label: 'Kabinet ' + O.kabinet.nama, title: 'Seluruh Pengurus ' + O.masaBakti, desc: O.kabinet.makna }] };
+    O.bidang.forEach(function (b) {
+      if (b.foto) { b.fi = O.koleksi.kabinet.length; O.koleksi.kabinet.push({ src: b.foto, label: 'Foto tim', title: b.nama, desc: b.deskripsi }); }
+      else b.fi = -1;
+    });
+  };
+  O._koleksi();
 
   // ===== v8: data contoh tambahan (ganti dengan data asli) =====
   O.supabase = { url: 'https://pwujkopkwbzpsbwswzdv.supabase.co', key: 'sb_publishable_CFDNmt8BkjnNuVV4vHoejg_QMUP7d3h' }; // kunci publik, aman dipasang di web
+  O.hero = { j1: 'Bersama OSIS,', j2: 'Berkarya, Berani,', j3: 'dan Berprestasi', lead: 'Wadah siswa SMK Negeri 1 Sintang untuk berkreasi, berorganisasi, dan menyuarakan aspirasi.' };
   O.telepon = '081242393442'; O.teleponTampil = '0812-4239-3442';
   O.jam = 'Senin - Jumat, jam sekolah';
   O.petaEmbed = 'https://maps.google.com/maps?q=SMK+Negeri+1+Sintang&output=embed';
@@ -427,13 +431,47 @@ window.OSIS = {
   O.galeriItems.push({ src: K + 'hari-anak.jpg', kategori: 'Sosial', title: 'Hari Anak Nasional', desc: '23 Juli 2026' }, { src: K + 'futsal.jpg', kategori: 'Prestasi', title: 'Pumas FC Juara 1 Futsal', desc: 'Galaticos Futsal Series V 2026' });
 
   // ===== S3: konten dari database (jika ada), cadangan = data di file ini =====
-  O._asli = { events: O.events, berita: O.berita, riwayat: O.riwayat, galeriItems: O.galeriItems, ekskul: O.ekskul, proker: O.proker, lomba: O.lomba };
-  O.JENIS = { agenda: 'events', berita: 'berita', riwayat: 'riwayat', galeri: 'galeriItems', ekskul: 'ekskul', proker: 'proker', lomba: 'lomba' };
+  function dasarPengaturan() {
+    var so = O.sosial;
+    return { telepon: O.teleponTampil, jam: O.jam, alamat: O.alamat, lokasiPeta: 'SMK Negeri 1 Sintang',
+      email: 'osissmkn1sintang@gmail.com', instagram: 'osissmkn1sintang', tiktok: 'osissmkn1sintang', youtube: so.youtube.url, linktree: so.linktree,
+      namaKabinet: O.kabinet.nama, masaBakti: O.masaBakti, makna: O.kabinet.makna, komitmen: O.kabinet.komitmen,
+      heroJ1: O.hero.j1, heroJ2: O.hero.j2, heroJ3: O.hero.j3, heroLead: O.hero.lead };
+  }
+  function dasarPengurus() {
+    var o = []; O.bidang.forEach(function (b) { b.anggota.forEach(function (a) { o.push({ bidang: b.id, nama: a.nama, jabatan: a.jabatan, kelas: a.kelas, foto: a.foto || '' }); }); }); return o;
+  }
+  function dasarBidang() { return O.bidang.map(function (b) { return { id: b.id, tab: b.tab, nama: b.nama, deskripsi: b.deskripsi, foto: b.foto || '' }; }); }
+  O._asli = { events: O.events, berita: O.berita, riwayat: O.riwayat, galeriItems: O.galeriItems, ekskul: O.ekskul, proker: O.proker, lomba: O.lomba, pengaturan: [dasarPengaturan()], bidang: dasarBidang(), pengurus: dasarPengurus() };
+  O.JENIS = { agenda: 'events', berita: 'berita', riwayat: 'riwayat', galeri: 'galeriItems', ekskul: 'ekskul', proker: 'proker', lomba: 'lomba', pengaturan: 'pengaturan', bidang: 'bidang', pengurus: 'pengurus' };
+  function terapkan(g) {
+    var p = g.pengaturan && g.pengaturan[0];
+    if (p) {
+      if (p.telepon) { O.teleponTampil = p.telepon; O.telepon = String(p.telepon).replace(/[^0-9+]/g, ''); }
+      if (p.jam) O.jam = p.jam; if (p.alamat) O.alamat = p.alamat;
+      if (p.lokasiPeta) { var q = encodeURIComponent(p.lokasiPeta); O.petaEmbed = 'https://maps.google.com/maps?q=' + q + '&output=embed'; O.petaArah = 'https://www.google.com/maps/dir/?api=1&destination=' + q; O.peta = 'https://www.google.com/maps/search/?api=1&query=' + q; }
+      if (p.email) O.sosial.email = { url: 'mailto:' + p.email, handle: p.email };
+      if (p.instagram) { var ig = p.instagram.replace(/^@/, ''); O.sosial.instagram = { url: 'https://www.instagram.com/' + ig + '/', handle: '@' + ig }; }
+      if (p.tiktok) { var tk = p.tiktok.replace(/^@/, ''); O.sosial.tiktok = { url: 'https://www.tiktok.com/@' + tk, handle: '@' + tk }; }
+      if (p.youtube) O.sosial.youtube = { url: p.youtube, handle: O.sosial.youtube.handle };
+      if (p.linktree) O.sosial.linktree = p.linktree;
+      if (p.namaKabinet) O.kabinet.nama = p.namaKabinet; if (p.masaBakti) O.masaBakti = p.masaBakti;
+      if (p.makna) O.kabinet.makna = p.makna; if (p.komitmen) O.kabinet.komitmen = p.komitmen;
+      O.hero = { j1: p.heroJ1 || O.hero.j1, j2: p.heroJ2 || O.hero.j2, j3: p.heroJ3 || O.hero.j3, lead: p.heroLead || O.hero.lead };
+    }
+    (g.bidang || []).forEach(function (r) { var b = O.bidang.filter(function (x) { return x.id === r.id; })[0]; if (b) { ['tab', 'nama', 'deskripsi'].forEach(function (k) { if (r[k]) b[k] = r[k]; }); b.foto = r.foto || null; } });
+    if (g.pengurus && g.pengurus.length) {
+      var per = {}; g.pengurus.forEach(function (r) { (per[r.bidang] = per[r.bidang] || []).push({ nama: r.nama, jabatan: r.jabatan, kelas: r.kelas || '', foto: r.foto || null }); });
+      O.bidang.forEach(function (b) { if (per[b.id]) { b.anggota = per[b.id]; b.jumlah = b.anggota.length; } });
+    }
+    O._koleksi();
+  }
   var tarik = (window.fetch && O.supabase) ? fetch(O.supabase.url + '/rest/v1/osis_konten?select=jenis,data&aktif=eq.true&order=jenis,urut', { headers: { apikey: O.supabase.key, Authorization: 'Bearer ' + O.supabase.key } })
     .then(function (r) { return r.ok ? r.json() : []; })
     .then(function (rows) {
       var g = {}; rows.forEach(function (r) { (g[r.jenis] = g[r.jenis] || []).push(r.data); });
-      Object.keys(g).forEach(function (j) { if (O.JENIS[j]) O[O.JENIS[j]] = g[j]; });
+      ['agenda', 'berita', 'riwayat', 'galeri', 'ekskul', 'proker', 'lomba'].forEach(function (j) { if (g[j]) O[O.JENIS[j]] = g[j]; });
+      terapkan(g);
     }).catch(function () {}) : Promise.resolve();
-  O.siap = function (fn) { var t = new Promise(function (r) { setTimeout(r, 2500); }); return Promise.race([tarik, t]).then(fn); };
+  O.siap = function (fn) { var t = new Promise(function (r) { setTimeout(r, 2500); }); return Promise.race([tarik, t]).then(function () { if (O._refresh) O._refresh(); fn(); }); };
 })(window.OSIS);
