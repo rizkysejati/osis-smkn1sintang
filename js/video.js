@@ -3,6 +3,7 @@
   var esc = OSISU.esc;
   function parse(v) {
     var u = String(v.url || ''), m;
+    if (/\.mp4(\?|$)/i.test(u)) return { t: 'mp4', src: u, link: u };
     if (/youtu\.?be/i.test(u) || /^youtube$/i.test(v.tipe)) {
       m = /(?:youtu\.be\/|\/live\/|\/shorts\/|\/embed\/|[?&]v=)([A-Za-z0-9_-]{11})/.exec(u);
       if (m) return { t: 'yt', id: m[1], link: 'https://www.youtube.com/watch?v=' + m[1] };
@@ -14,6 +15,7 @@
   var PLAY = '<svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
   function card(v, i) {
     var p = parse(v); if (!p) return '';
+    if (p.t === 'mp4') return '<article class="vc mp4" data-reveal style="--d:' + (i % 3) + '"><video controls preload="metadata" playsinline src="' + esc(OSISU.abs(p.src)) + '"></video><div class="vt"><h3>' + esc(v.judul) + '</h3></div></article>';
     var th = p.t === 'yt'
       ? '<button type="button" class="vp yt" data-i="' + i + '" style="--img:url(https://i.ytimg.com/vi/' + p.id + '/hqdefault.jpg)" aria-label="Putar ' + esc(v.judul) + '"><span class="vplay">' + PLAY + '</span><em>YouTube</em></button>'
       : '<button type="button" class="vp ig" data-i="' + i + '" aria-label="Putar ' + esc(v.judul) + '"><span class="vplay">' + PLAY + '</span><em>Instagram</em></button>';

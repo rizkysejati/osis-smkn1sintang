@@ -272,6 +272,7 @@
     },
     berita: function () {
       var l = D.berita, a = l[0];
+      if (!a) { $('bfeat').innerHTML = '<p class="empty" style="text-align:center;padding:40px 0">Belum ada berita untuk kabinet ini. Kunjungi lagi nanti, ya.</p>'; soc('bsoc'); return; }
       function img(b) { return '<div class="nph fit" style="--img:url(' + OSISU.abs(b.foto) + ')"><img src="' + esc(b.foto) + '" alt="' + esc(b.judul) + '" loading="lazy"></div>'; }
       $('bfeat').innerHTML = '<a class="nfeat" href="pages/berita-detail.html?id=' + a.id + '">' + img(a) + '<div class="nb"><span class="meta">' + esc(a.kategori) + ' \u00B7 ' + esc(a.tanggal) + '</span><h2>' + esc(a.judul) + '</h2><p>' + esc(a.ringkas) + '</p><span class="btn btn-dark">Baca selengkapnya</span></div></a>' +
         '<div class="nside">' + l.slice(1, 5).map(function (b) { return '<a class="nitem" href="pages/berita-detail.html?id=' + b.id + '">' + img(b) + '<div><h4>' + esc(b.judul) + '</h4><span>' + esc(b.tanggal) + ' \u00B7 Baca &rarr;</span></div></a>'; }).join('') + '</div>';
@@ -279,6 +280,7 @@
     },
     'berita-detail': function () {
       var id = new URLSearchParams(location.search).get('id') || decodeURIComponent(location.pathname.split('/').filter(Boolean).pop() || ''), b = D.berita.filter(function (x) { return x.id === id; })[0] || D.berita[0];
+      if (!b) { $('bdetail').innerHTML = '<p class="empty" style="text-align:center;padding:60px 0">Berita tidak ditemukan. <a href="pages/berita.html">Kembali ke daftar berita</a></p>'; return; }
       document.title = b.judul + ' | OSIS SMK Negeri 1 Sintang';
       D.koleksi['berita-' + b.id] = (b.galeri || [b.foto]).map(function (f) { return { src: f, label: b.kategori, title: b.judul, desc: b.tanggal }; });
       var url = (/^https?:$/.test(location.protocol) && !/^(localhost|127\.|192\.168\.)/.test(location.hostname)) ? location.origin + '/berita/' + encodeURIComponent(b.id) : location.href, wa = 'https://wa.me/?text=' + encodeURIComponent(b.judul + ' ' + url);

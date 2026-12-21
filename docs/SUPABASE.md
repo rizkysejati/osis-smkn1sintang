@@ -57,3 +57,6 @@ Keamanan memakai RLS di database, bukan hanya tampilan. Kunci di `js/data.js` (`
 
 ## v13
 - `osis_konten.jenis` kini juga boleh `video` dan `arsip` (migrasi `osis_v13_jenis_video_arsip`, sudah diterapkan).
+
+## v13.1
+- `osis_konten.kabinet` (teks, kosong = kabinet aktif). Berisi id arsip untuk konten kabinet lama (migrasi `osis_v13_konten_kabinet`, sudah diterapkan).

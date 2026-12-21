@@ -200,21 +200,74 @@
     pengurus: { nama: 'Pengurus', judul: 'nama', f: [['bidang', 'Bidang', 'select', 1], ['nama', 'Nama lengkap', 'text', 1], ['jabatan', 'Jabatan', 'combo', 1, ['Ketua', 'Wakil Ketua', 'Sekretaris', 'Bendahara', 'Koordinator', 'Anggota']], ['kelas', 'Kelas / jurusan', 'text'], ['foto', 'Foto', 'image']] },
     bidang: { nama: 'Bidang', judul: 'nama', noAdd: 1, noDel: 1, f: [['tab', 'Nama pendek (untuk tab)', 'text', 1], ['nama', 'Nama lengkap bidang', 'text', 1], ['deskripsi', 'Deskripsi bidang', 'area', 1], ['foto', 'Foto tim bidang', 'image']] },
     video: { nama: 'Video', judul: 'judul', atas: 1, f: [['judul', 'Judul video', 'text', 1], ['tipe', 'Platform', 'combo', 1, ['YouTube', 'Instagram']], ['url', 'Tautan video (tempel dari YouTube atau Instagram)', 'text', 1], ['ket', 'Keterangan singkat', 'text']] },
-    arsip: { nama: 'Arsip Kabinet', judul: 'nama', atas: 1, f: [['nama', 'Nama kabinet', 'text', 1], ['masa', 'Masa bakti (contoh: 2025/2026)', 'text', 1], ['slogan', 'Slogan / tema', 'text'], ['ketua', 'Ketua OSIS', 'text', 1], ['wakil', 'Wakil Ketua', 'text'], ['foto', 'Foto sampul / seluruh pengurus', 'image', 1], ['deskripsi', 'Cerita singkat kabinet', 'area'], ['pencapaian', 'Pencapaian (satu per baris)', 'lines'], ['unggulan', 'Program unggulan (satu per baris)', 'lines'], ['inti', 'Pengurus inti (satu per baris, contoh: Sekretaris: Nama)', 'lines'], ['galeri', 'Galeri foto kegiatan', 'images'], ['tautan', 'Tautan dokumentasi (opsional)', 'text']] },
+    arsip: { nama: 'Arsip Kabinet', judul: 'nama', atas: 1, f: [['nama', 'Nama kabinet', 'text', 1], ['masa', 'Masa bakti (contoh: 2025/2026)', 'text', 1], ['slogan', 'Slogan / tema', 'text'], ['ketua', 'Ketua OSIS', 'text', 1], ['wakil', 'Wakil Ketua', 'text'], ['foto', 'Foto sampul / seluruh pengurus', 'image', 1], ['deskripsi', 'Cerita singkat kabinet', 'area'], ['pencapaian', 'Pencapaian (satu per baris)', 'lines'], ['unggulan', 'Program unggulan (satu per baris)', 'lines'], ['inti', 'Pengurus inti (satu per baris, contoh: Sekretaris: Nama)', 'lines'], ['galeri', 'Galeri foto kegiatan', 'images'], ['video', 'Video (tautan YouTube atau Instagram, satu per baris)', 'lines'], ['tautan', 'Tautan dokumentasi (opsional)', 'text']] },
     pengaturan: { nama: 'Pengaturan situs', judul: 'namaKabinet', tunggal: 1, f: [['heroJ1', 'Beranda: judul baris 1', 'text'], ['heroJ2', 'Beranda: judul baris 2 (berwarna emas)', 'text'], ['heroJ3', 'Beranda: judul baris 3', 'text'], ['heroLead', 'Beranda: kalimat pengantar', 'area'], ['namaKabinet', 'Nama kabinet', 'text', 1], ['masaBakti', 'Masa bakti', 'text', 1], ['makna', 'Makna kabinet', 'area'], ['komitmen', 'Komitmen kabinet', 'area'], ['telepon', 'Telepon / WhatsApp', 'text'], ['jam', 'Jam layanan', 'text'], ['alamat', 'Alamat', 'area'], ['lokasiPeta', 'Nama tempat di Google Maps (untuk peta)', 'text'], ['email', 'Email OSIS', 'text'], ['instagram', 'Instagram (username)', 'text'], ['tiktok', 'TikTok (username)', 'text'], ['youtube', 'Tautan YouTube', 'text'], ['linktree', 'Tautan Linktree / kumpulan tautan', 'text']] }
   };
-  var jenis = 'agenda', rows = [], cari = '', grid = false;
+  var jenis = 'agenda', rows = [], cari = '', grid = false, kab = null, arsipList = [];
+  var KAB_JENIS = ['agenda', 'berita', 'riwayat', 'galeri', 'proker', 'pengurus'], BAWA = ['agenda', 'berita', 'riwayat', 'galeri', 'proker'];
+  function kf(q) { return kab ? q.eq('kabinet', kab) : q.is('kabinet', null); }
   function bidangDari(id) { var b = (D.bidang || []).filter(function (x) { return x.id === id; })[0]; return b ? b.tab : id || ''; }
   function sub(r) { var d = r.data; if (jenis === 'pengurus') return bidangDari(d.bidang) + ' \u00B7 ' + (d.jabatan || ''); if (jenis === 'bidang') return d.tab || ''; if (jenis === 'pengaturan') return 'Beranda, kontak, kabinet, media sosial'; var tg = parseTgl(d.tanggal) && /^\d{4}-/.test(d.tanggal) ? fmtTgl(parseTgl(d.tanggal)) : d.tanggal; return [d.kategori, tg].filter(Boolean).join(' \u00B7 ') || d.hari || d.waktu || ''; }
   function thumb(d) { var u = d.foto || d.src || (d.fotos && d.fotos[0]) || (d.galeri && d.galeri[0]) || ''; return u ? '<span class="kth"><img src="' + esc(OSISU.abs(u)) + '" alt="" loading="lazy"></span>' : '<span class="kth no">' + (jenis === 'pengaturan' ? '\u2699' : 'Tanpa foto') + '</span>'; }
   function konten() {
     var pane = document.getElementById('pane');
-    pane.innerHTML = '<div class="tabs" id="jt">' + Object.keys(SK).map(function (j) { return '<button type="button" data-j="' + j + '" class="' + (j === jenis ? 'on' : '') + '">' + SK[j].nama + '</button>'; }).join('') + '</div><div id="kl"><p class="empty">Memuat...</p></div>';
-    pane.querySelector('#jt').addEventListener('click', function (e) { var b = e.target.closest('[data-j]'); if (b) { jenis = b.dataset.j; cari = ''; konten(); } });
-    sb.from('osis_konten').select('*').eq('jenis', jenis).order('urut').then(function (r) { rows = r.data || []; daftar(); });
+    if (kab && KAB_JENIS.indexOf(jenis) < 0) jenis = 'agenda';
+    sb.from('osis_konten').select('id,urut,data').is('kabinet', null).eq('jenis', 'arsip').order('urut').then(function (ar) {
+      arsipList = (ar.data || []);
+      if (kab && !arsipList.some(function (a) { return a.data.id === kab; })) kab = null;
+      var tabs = Object.keys(SK).filter(function (j) { return !kab || KAB_JENIS.indexOf(j) > -1; });
+      var ak = arsipList.filter(function (a) { return a.data.id; });
+      pane.innerHTML = '<div class="kabbar"><label>Kelola konten kabinet<select id="kb"><option value="">Kabinet aktif: ' + esc((D.kabinet && D.kabinet.nama) || '') + ' ' + esc(D.masaBakti || '') + '</option>' + ak.map(function (a) { return '<option value="' + esc(a.data.id) + '"' + (a.data.id === kab ? ' selected' : '') + '>Arsip: ' + esc(a.data.nama) + ' (' + esc(a.data.masa || '') + ')</option>'; }).join('') + '</select></label>' +
+        (kab ? '<button type="button" id="kbe">Ubah data kabinet ini</button><span class="meta2">Isi di sini tampil di halaman Arsip Kabinet, bukan di beranda.</span>' : '<button type="button" id="kba" class="pri">Jadikan arsip</button><span class="meta2">Kabinet sudah selesai? Simpan semuanya ke arsip dan mulai kabinet baru.</span>') + '</div>' +
+        '<div class="tabs" id="jt">' + tabs.map(function (j) { return '<button type="button" data-j="' + j + '" class="' + (j === jenis ? 'on' : '') + '">' + SK[j].nama + '</button>'; }).join('') + '</div><div id="kl"><p class="empty">Memuat...</p></div>';
+      pane.querySelector('#jt').addEventListener('click', function (e) { var b = e.target.closest('[data-j]'); if (b) { jenis = b.dataset.j; cari = ''; konten(); } });
+      pane.querySelector('#kb').addEventListener('change', function (e) { kab = e.target.value || null; cari = ''; if (kab && KAB_JENIS.indexOf(jenis) < 0) jenis = 'agenda'; konten(); });
+      var be = pane.querySelector('#kbe'); if (be) be.addEventListener('click', function () { var a = arsipList.filter(function (x) { return x.data.id === kab; })[0]; if (a) { var j0 = jenis; jenis = 'arsip'; var kb0 = kab; kab = null; sb.from('osis_konten').select('*').eq('id', a.id).then(function (r) { rows = r.data || []; form(rows[0], function () { jenis = j0; kab = kb0; konten(); }); }); } });
+      var ba = pane.querySelector('#kba'); if (ba) ba.addEventListener('click', arsipkan);
+      kf(sb.from('osis_konten').select('*').eq('jenis', jenis)).order('urut').then(function (r) { rows = r.data || []; daftar(); });
+    });
+  }
+  /* jadikan arsip: simpan kabinet yang sedang berjalan sebagai arsip, lalu mulai kabinet baru */
+  function arsipkan() {
+    var bph = (D.bidang || [])[0], ang = (bph && bph.anggota) || [], ket = '', wak = '';
+    ang.forEach(function (a) { if (/^ketua$/i.test(a.jabatan)) ket = a.nama; if (/^wakil/i.test(a.jabatan)) wak = a.nama; });
+    var nm = (D.kabinet && D.kabinet.nama) || '', ms = String(D.masaBakti || '').replace(/^Masa bakti\s*/i, '');
+    var m = overlay('idet arsipk', '<h3>Jadikan arsip</h3><p class="meta2">Agenda, berita, riwayat, galeri, dan program kerja kabinet ini dipindah ke arsip. Daftar pengurus disalin (tetap tampil sampai kamu menggantinya). Periksa data berikut:</p>' +
+      '<div class="ctl"><input data-a="nama" value="' + esc(nm) + '" placeholder="Nama kabinet" maxlength="80"><input data-a="masa" value="' + esc(ms) + '" placeholder="Masa bakti, contoh 2026/2027" maxlength="20"><input data-a="slogan" placeholder="Slogan / tema (opsional)" maxlength="120"><input data-a="ketua" value="' + esc(ket) + '" placeholder="Ketua OSIS" maxlength="80"><input data-a="wakil" value="' + esc(wak) + '" placeholder="Wakil Ketua (opsional)" maxlength="80"></div>' +
+      '<div class="ui-btn"><button type="button" class="ui-b" data-x>Batal</button><button type="button" class="ui-b utama" data-go>Jadikan arsip</button></div>');
+    m.querySelector('[data-x]').addEventListener('click', function () { m.close(); });
+    m.querySelector('[data-go]').addEventListener('click', function () {
+      var v = {}; m.querySelectorAll('[data-a]').forEach(function (i) { v[i.dataset.a] = i.value.trim(); });
+      if (!v.nama || !v.masa || !v.ketua) return UI.gagal('Data belum lengkap', 'Nama kabinet, masa bakti, dan ketua wajib diisi.');
+      var id = slugf(v.nama + ' ' + v.masa.replace('/', '-'), 60);
+      if (arsipList.some(function (a) { return a.data.id === id; })) return UI.gagal('Arsip sudah ada', 'Sudah ada arsip dengan nama dan masa bakti yang sama. Ubah salah satunya.');
+      UI.konfirmasi('Yakin menjadikan arsip?', 'Beranda dan halaman agenda, berita, riwayat, galeri, serta program kerja akan kosong sampai kamu mengisi yang baru. Tindakan ini tidak mudah dibatalkan.', { ya: 'Ya, jadikan arsip', bahaya: true }).then(function (y) {
+        if (!y) return; var go = m.querySelector('[data-go]'); go.disabled = true; go.textContent = 'Memproses...';
+        var inti = ang.map(function (a) { return a.jabatan + ': ' + a.nama; });
+        var data = { id: id, nama: v.nama, masa: v.masa, slogan: v.slogan, ketua: v.ketua, wakil: v.wakil, foto: (D.kabinet && D.kabinet.foto) || '', deskripsi: (D.kabinet && D.kabinet.makna) || '', pencapaian: [], unggulan: (D.proker || []).slice(0, 8).map(function (p) { return p.nama; }), inti: inti, galeri: [], tautan: '' };
+        var gagal = function (e) { go.disabled = false; go.textContent = 'Jadikan arsip'; UI.gagal('Gagal mengarsipkan', (e && e.message) || 'Coba lagi.'); };
+        var u0 = arsipList.length ? Math.min.apply(null, arsipList.map(function (a) { return a.urut || 10; })) : 20;
+        sb.from('osis_konten').insert({ jenis: 'arsip', urut: u0 - 10, data: data }).then(function (r1) {
+          if (r1.error) return gagal(r1.error);
+          return sb.from('osis_konten').update({ kabinet: id }).is('kabinet', null).in('jenis', BAWA).then(function (r2) {
+            if (r2.error) return gagal(r2.error);
+            return sb.from('osis_konten').select('jenis,urut,data,aktif').is('kabinet', null).eq('jenis', 'pengurus').then(function (r3) {
+              var cp = (r3.data || []).map(function (x) { return { jenis: 'pengurus', urut: x.urut, data: x.data, aktif: x.aktif, kabinet: id }; });
+              return (cp.length ? sb.from('osis_konten').insert(cp) : Promise.resolve({})).then(function () {
+                return sb.from('osis_konten').select('id,data').is('kabinet', null).eq('jenis', 'pengaturan').then(function (r4) {
+                  var p = (r4.data || [])[0], kos = BAWA.slice();
+                  var q = p ? sb.from('osis_konten').update({ data: Object.assign({}, p.data, { kosong: kos }) }).eq('id', p.id) : sb.from('osis_konten').insert({ jenis: 'pengaturan', urut: 10, data: { kosong: kos } });
+                  return q.then(function () { m.close(); kab = null; UI.sukses('Kabinet diarsipkan', 'Sekarang buka Pengaturan situs dan ganti nama kabinet serta masa bakti, lalu isi pengurus dan agenda kabinet baru. Muat ulang halaman admin untuk melihat perubahan.').then(function () { jenis = 'pengaturan'; konten(); }); });
+                });
+              });
+            });
+          });
+        });
+      });
+    });
   }
   function daftar() {
-    var S = SK[jenis], kl = document.getElementById('kl'), asli = (D._asli && D._asli[D.JENIS[jenis]]) || [];
+    var S = SK[jenis], kl = document.getElementById('kl'), asli = kab ? [] : ((D._asli && D._asli[D.JENIS[jenis]]) || []);
     if (S.tunggal) {
       kl.innerHTML = '<div class="bar"><p class="meta2">Teks beranda, kontak, peta, media sosial, dan kabinet. ' + (rows.length ? 'Sudah tersimpan di database.' : 'Masih memakai isi bawaan, simpan sekali untuk mulai mengubahnya.') + '</p><div class="act"><button type="button" id="tb" class="pri">Ubah pengaturan</button></div></div>';
       document.getElementById('tb').addEventListener('click', function () { form(rows[0] || { data: asli[0] || {} }); }); return;
@@ -272,7 +325,7 @@
 
   /* formulir tambah/ubah */
   function seenVals(k) { var o = []; rows.forEach(function (r) { var v = r.data[k]; if (v && o.indexOf(v) < 0) o.push(v); }); return o; }
-  function form(row) {
+  function form(row, after) {
     var S = SK[jenis], d = row ? row.data : {}, st = {}, has = !!(row && row.id);
     var m = document.createElement('div'); m.className = 'ui-ov on kf';
     var inner = S.f.map(function (f) {
@@ -404,8 +457,8 @@
       if (['agenda', 'berita', 'riwayat', 'lomba', 'arsip'].indexOf(jenis) > -1 && !out.id) out.id = slug(out[S.judul]);
       var btn = fm.querySelector('[type=submit]'); btn.disabled = true; btn.textContent = 'Menyimpan...';
       var urut = has ? row.urut : (S.atas ? ((rows[0] ? rows[0].urut : 10) - 10) : ((rows.length ? rows[rows.length - 1].urut : 0) + 10));
-      var qy = has ? sb.from('osis_konten').update({ data: out }).eq('id', row.id) : sb.from('osis_konten').insert({ jenis: jenis, urut: urut, data: out });
-      qy.then(function (r) { btn.disabled = false; btn.textContent = 'Simpan'; if (r.error) UI.gagal('Gagal menyimpan', r.error.message); else { tutup(); UI.sukses('Tersimpan', 'Perubahan sudah tampil di website.'); konten(); } });
+      var qy = has ? sb.from('osis_konten').update({ data: out }).eq('id', row.id) : sb.from('osis_konten').insert({ jenis: jenis, urut: urut, data: out, kabinet: kab });
+      qy.then(function (r) { btn.disabled = false; btn.textContent = 'Simpan'; if (r.error) UI.gagal('Gagal menyimpan', r.error.message); else { tutup(); UI.sukses('Tersimpan', 'Perubahan sudah tampil di website.'); (after || konten)(); } });
     });
   }
 

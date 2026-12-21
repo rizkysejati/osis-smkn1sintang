@@ -126,3 +126,7 @@
 .pfoto{display:grid;gap:8px;padding:12px;border:1px dashed var(--line);border-radius:12px}
 .pfoto .chk{display:flex;flex-direction:row;gap:8px;align-items:center;font-weight:500}.pfoto .chk input{width:auto}
 .pup{font-weight:500!important}.pup input{padding:8px!important}
+.kabbar{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin:6px 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.kabbar label{display:grid;gap:4px;font-size:13px;font-weight:700;flex:1 1 260px}.kabbar select{font:inherit;font-weight:500;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);width:100%}
+.kabbar .meta2{flex:1 1 220px}
+.arsipk .ctl{display:grid;gap:8px;margin:12px 0}.arsipk .ctl input{font:inherit;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:transparent;color:inherit;width:100%;box-sizing:border-box}

@@ -22,6 +22,7 @@ Satu repository, banyak versi. Setiap versi = satu **commit** + satu **tag** (v1
 | v11.2.1 | Perbaikan vercel.json: alamat pendek (/privacy, /syarat, /pengurus, dst.) 404 karena cleanUrls tidak boleh memakai .html di tujuan rewrite; sitemap memakai alamat /pages/... |
 | v12 | Pencarian cepat (Ctrl+K), lacak aspirasi dengan nomor tiket + tanggapan admin, poster otomatis Instagram, tab Statistik admin |
 | v13 | Arsip Kabinet (halaman + kelola di admin), daftar video YouTube/Instagram, PWA (pasang sebagai aplikasi, offline), poster: anti-nabrak + foto dari perangkat |
+| v13.1 | Arsip 3 periode (2023/24, 2024/25, 2025/26) berisi foto dan video, tombol Jadikan arsip, kelola konten per kabinet, video IG baru |
 
 ## A. Persiapan sekali saja
 1. Pasang Git (git-scm.com) dan buat akun GitHub.

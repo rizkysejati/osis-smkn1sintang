@@ -64,3 +64,9 @@ Selesai? Klik **Keluar**. Data siswa bersifat pribadi; jangan dibagikan di luar 
 - **Arsip Kabinet** (menu Profil > Arsip Kabinet): Kelola konten > Arsip Kabinet > Tambah. Isi nama, masa bakti, ketua, foto, cerita, pencapaian, program unggulan, pengurus inti (satu per baris, contoh `Sekretaris: Nama`), dan galeri. Kabinet yang berjalan otomatis muncul di urutan pertama. Dua isian awal adalah contoh, ganti atau hapus.
 - **Poster**: teks panjang tidak lagi bertabrakan (otomatis diperkecil/dipotong). Kini ada pilihan tampilkan/sembunyikan foto dan logo, pilih foto dari perangkat, dan ubah hashtag.
 - **Aplikasi (PWA)**: pengunjung bisa memasang situs ke layar utama lewat tombol "Pasang aplikasi" di footer (Chrome Android/komputer) atau menu Bagikan > Tambah ke Layar Utama (iPhone). Halaman yang pernah dibuka tetap tampil saat offline.
+
+## v13.1: Arsip kabinet lengkap
+- **Pilih kabinet yang dikelola**: Kelola konten, bagian atas ada pilihan "Kelola konten kabinet". Pilih kabinet aktif atau salah satu arsip. Di arsip kamu bisa menambah agenda, berita, riwayat, galeri, program kerja, dan pengurus periode itu. Isinya tampil di halaman Arsip Kabinet, bukan di beranda.
+- **Jadikan arsip**: saat kabinet selesai, klik tombol itu (pilihan kabinet aktif). Periksa nama, masa bakti, dan ketua. Agenda, berita, riwayat, galeri, dan program kerja pindah ke arsip, daftar pengurus disalin. Setelah itu ubah **Pengaturan situs** (nama kabinet, masa bakti) dan isi konten kabinet baru.
+- **Video di arsip**: isi kolom Video dengan tautan YouTube atau Instagram, satu per baris.
+- Isi awal arsip 2025/2026, 2024/2025, dan 2023/2024 diambil dari foto Instagram OSIS. Nama pengurus (terutama ketua dan wakil) perlu dilengkapi lewat Kelola konten > Arsip Kabinet > Ubah.
