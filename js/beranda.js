@@ -68,6 +68,6 @@
     return '<a class="soc" data-reveal style="--d:' + i + '" href="' + esc(s.url) + '" target="_blank" rel="noopener"><span class="si">' + s.icon + '</span><span><b>' + s.label + '</b><small>' + esc(s.handle) + '</small></span></a>';
   }).join('');
   OSISFX.scan();
-  var vb = document.getElementById('vbox'); if (vb && D.video) vb.innerHTML = '<iframe src="https://www.instagram.com/p/' + D.video.id + '/embed" title="' + D.video.judul + '" loading="lazy" allowfullscreen scrolling="no"></iframe><a class="vlink" href="' + D.video.url + '" target="_blank" rel="noopener">Buka di Instagram &rarr;</a>';
+  if (window.OSISVid) OSISVid.render(document.getElementById('vbox'), D.videos);
   });
 })();

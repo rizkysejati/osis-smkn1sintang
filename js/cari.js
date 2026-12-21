@@ -14,7 +14,9 @@
       o.push({ g: 'Bidang', t: b.nama, s: b.jumlah ? b.jumlah + ' anggota' : '', k: [b.nama, b.tab, b.deskripsi], h: 'pages/pengurus.html' });
       (b.anggota || []).forEach(function (a) { o.push({ g: 'Pengurus', t: a.nama, s: [a.jabatan, a.kelas, b.tab].filter(Boolean).join(' \u00B7 '), k: [a.nama, a.jabatan, a.kelas], h: 'pages/pengurus.html' }); });
     });
-    [['Kotak Aspirasi', 'Kirim saran atau lacak tanggapan', 'pages/aspirasi.html', 'aspirasi saran kritik lacak tiket'], ['Pendaftaran Lomba', 'Daftar lomba', 'pages/daftar.html', 'daftar lomba pendaftaran'], ['Kontak', 'Alamat, telepon, media sosial', 'pages/kontak.html', 'kontak alamat telepon email instagram'], ['Galeri', 'Foto kegiatan', 'pages/galeri.html', 'galeri foto dokumentasi'], ['Profil dan Kabinet', 'Visi, misi, makna kabinet', 'pages/profil.html', 'profil visi misi kabinet']].forEach(function (p) { o.push({ g: 'Halaman', t: p[0], s: p[1], k: [p[0], p[3]], h: p[2] }); });
+    (D.arsip || []).forEach(function (a) { o.push({ g: 'Arsip kabinet', t: a.nama, s: a.masa || '', k: [a.nama, a.masa, a.ketua, a.slogan, a.deskripsi], h: 'pages/arsip.html?k=' + encodeURIComponent(a.id || '') }); });
+    (D.videos || []).forEach(function (v) { o.push({ g: 'Video', t: v.judul, s: v.tipe || '', k: [v.judul, v.ket], h: 'index.html#video' }); });
+    [['Arsip Kabinet', 'Kabinet periode sebelumnya', 'pages/arsip.html', 'arsip kabinet periode sejarah ketua'], ['Kotak Aspirasi', 'Kirim saran atau lacak tanggapan', 'pages/aspirasi.html', 'aspirasi saran kritik lacak tiket'], ['Pendaftaran Lomba', 'Daftar lomba', 'pages/daftar.html', 'daftar lomba pendaftaran'], ['Kontak', 'Alamat, telepon, media sosial', 'pages/kontak.html', 'kontak alamat telepon email instagram'], ['Galeri', 'Foto kegiatan', 'pages/galeri.html', 'galeri foto dokumentasi'], ['Profil dan Kabinet', 'Visi, misi, makna kabinet', 'pages/profil.html', 'profil visi misi kabinet']].forEach(function (p) { o.push({ g: 'Halaman', t: p[0], s: p[1], k: [p[0], p[3]], h: p[2] }); });
     o.forEach(function (x) { x.n = norm(x.k.join(' ')); x.nt = norm(x.t); });
     return o;
   }

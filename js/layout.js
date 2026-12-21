@@ -82,7 +82,9 @@
         '<div class="f-bottom"><span>\u00A9 2026 ' + esc(D.namaPanjang) + '</span>' +
         '<span class="f-leg"><a href="pages/privacy.html">Kebijakan Privasi</a><a href="pages/syarat.html">Syarat &amp; Ketentuan</a></span>' +
         (D.sosial.linktree ? '<a href="' + esc(D.sosial.linktree) + '" target="_blank" rel="noopener">Semua tautan OSIS</a>' : '') +
+        '<button class="pasang" type="button" hidden>Pasang aplikasi</button>' +
         '<button class="totop" type="button">Ke atas \u2191</button></div></footer>';
+      if (window.OSISPwa) OSISPwa.sync();
       document.querySelector('.totop').addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
     }
   };
@@ -91,6 +93,25 @@
     var b = document.querySelector('.brand-t'); if (b) b.innerHTML = '<span class="bn">' + esc(D.nama) + '</span><small>Kabinet ' + esc(D.kabinet.nama) + '</small>';
     var ft = document.querySelector('footer.footer'); if (ft) OSISLayout.footer(ft);
   };
+
+  /* PWA: pasang sebagai aplikasi + service worker */
+  (function () {
+    var ev = null, standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+    var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+    function sync() { var b = document.querySelector('.pasang'); if (b) b.hidden = standalone || !(ev || ios); }
+    window.OSISPwa = { sync: sync };
+    window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); ev = e; sync(); });
+    window.addEventListener('appinstalled', function () { ev = null; standalone = true; sync(); });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.pasang')) return;
+      if (ev) { ev.prompt(); ev.userChoice.then(function () { ev = null; sync(); }); }
+      else if (window.OSISUI) OSISUI.info('Pasang di iPhone / iPad', 'Buka lewat Safari, ketuk tombol Bagikan, lalu pilih "Tambah ke Layar Utama".');
+    });
+    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !/^(localhost|127\.|192\.168\.)/.test(location.hostname)) {
+      window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
+    }
+    sync();
+  })();
   OSISLayout.nav(document.getElementById('nav'));
   if (document.body.dataset.page !== 'admin') { var cs = document.createElement('script'); cs.src = 'js/cari.js'; document.body.appendChild(cs); }
   var f = document.getElementById('footer'); if (f) OSISLayout.footer(f);

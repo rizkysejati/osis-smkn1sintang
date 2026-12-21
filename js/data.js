@@ -31,7 +31,8 @@ window.OSIS = {
     { label: 'Beranda', href: 'index.html', ready: true },
     { label: 'Profil', children: [
       { label: 'Tentang & Kabinet', href: 'pages/profil.html', ready: true },
-      { label: 'Pengurus', href: 'pages/pengurus.html', ready: true }
+      { label: 'Pengurus', href: 'pages/pengurus.html', ready: true },
+      { label: 'Arsip Kabinet', href: 'pages/arsip.html', ready: true }
     ] },
     { label: 'Kegiatan', children: [
       { label: 'Program Kerja', href: 'pages/proker.html', ready: true },
@@ -442,8 +443,22 @@ window.OSIS = {
     var o = []; O.bidang.forEach(function (b) { b.anggota.forEach(function (a) { o.push({ bidang: b.id, nama: a.nama, jabatan: a.jabatan, kelas: a.kelas, foto: a.foto || '' }); }); }); return o;
   }
   function dasarBidang() { return O.bidang.map(function (b) { return { id: b.id, tab: b.tab, nama: b.nama, deskripsi: b.deskripsi, foto: b.foto || '' }; }); }
-  O._asli = { events: O.events, berita: O.berita, riwayat: O.riwayat, galeriItems: O.galeriItems, ekskul: O.ekskul, proker: O.proker, lomba: O.lomba, pengaturan: [dasarPengaturan()], bidang: dasarBidang(), pengurus: dasarPengurus() };
-  O.JENIS = { agenda: 'events', berita: 'berita', riwayat: 'riwayat', galeri: 'galeriItems', ekskul: 'ekskul', proker: 'proker', lomba: 'lomba', pengaturan: 'pengaturan', bidang: 'bidang', pengurus: 'pengurus' };
+  // ===== v13: video (YouTube/Instagram) dan arsip kabinet =====
+  O.videos = [
+    { judul: 'Live streaming OSIS', tipe: 'YouTube', url: 'https://www.youtube.com/live/AXH4FHKF11I?si=fxQU7AkGaiOD5WWt', ket: 'Siaran langsung kegiatan OSIS SMK Negeri 1 Sintang.' },
+    { judul: 'Video terbaru OSIS', tipe: 'Instagram', url: 'https://www.instagram.com/p/Dcs-LC8TgBS/', ket: 'Cuplikan terbaru dari Instagram resmi OSIS.' }
+  ];
+  O.arsip = [
+    { id: 'kabinet-contoh-2025', nama: 'Kabinet Contoh Satu', masa: '2025/2026', slogan: 'Tulis slogan kabinet di sini', ketua: 'Nama Ketua (contoh)', wakil: 'Nama Wakil (contoh)', foto: 'assets/img/seluruh-pengurus.jpg',
+      deskripsi: 'Ini data contoh. Ganti lewat Admin, Kelola konten, Arsip Kabinet: isi nama kabinet, masa bakti, ketua, foto, pencapaian, dan galeri.',
+      pencapaian: ['Contoh: Juara 1 Lomba Futsal tingkat kabupaten', 'Contoh: 12 program kerja terlaksana', 'Contoh: Bakti sosial bersama warga sekitar sekolah'],
+      unggulan: ['MPLS Ceria', 'Pekan Olahraga', 'Bakti Sosial'], inti: ['Ketua: Nama Ketua (contoh)', 'Wakil Ketua: Nama Wakil (contoh)', 'Sekretaris: Nama Sekretaris (contoh)', 'Bendahara: Nama Bendahara (contoh)'],
+      galeri: ['assets/img/kegiatan/futsal.jpg', 'assets/img/kegiatan/mpls-1.jpg', 'assets/img/kegiatan/hari-anak.jpg'], tautan: '' },
+    { id: 'kabinet-contoh-2024', nama: 'Kabinet Contoh Dua', masa: '2024/2025', slogan: 'Tulis slogan kabinet di sini', ketua: 'Nama Ketua (contoh)', wakil: '', foto: 'assets/img/bidang/bph.jpg',
+      deskripsi: 'Contoh arsip periode sebelumnya. Hapus atau ganti dengan data asli.', pencapaian: ['Contoh: Penghargaan OSIS terbaik'], unggulan: ['Seminar Kepemimpinan'], inti: ['Ketua: Nama Ketua (contoh)'], galeri: ['assets/img/kegiatan/mpls-2.jpg'], tautan: '' }
+  ];
+  O._asli = { events: O.events, berita: O.berita, riwayat: O.riwayat, galeriItems: O.galeriItems, ekskul: O.ekskul, proker: O.proker, lomba: O.lomba, pengaturan: [dasarPengaturan()], bidang: dasarBidang(), pengurus: dasarPengurus(), videos: O.videos, arsip: O.arsip };
+  O.JENIS = { agenda: 'events', berita: 'berita', riwayat: 'riwayat', galeri: 'galeriItems', ekskul: 'ekskul', proker: 'proker', lomba: 'lomba', pengaturan: 'pengaturan', bidang: 'bidang', pengurus: 'pengurus', video: 'videos', arsip: 'arsip' };
   function terapkan(g) {
     var p = g.pengaturan && g.pengaturan[0];
     if (p) {
@@ -470,7 +485,7 @@ window.OSIS = {
     .then(function (r) { return r.ok ? r.json() : []; })
     .then(function (rows) {
       var g = {}; rows.forEach(function (r) { (g[r.jenis] = g[r.jenis] || []).push(r.data); });
-      ['agenda', 'berita', 'riwayat', 'galeri', 'ekskul', 'proker', 'lomba'].forEach(function (j) { if (g[j]) O[O.JENIS[j]] = g[j]; });
+      ['agenda', 'berita', 'riwayat', 'galeri', 'ekskul', 'proker', 'lomba', 'video', 'arsip'].forEach(function (j) { if (g[j]) O[O.JENIS[j]] = g[j]; });
       terapkan(g);
     }).catch(function () {}) : Promise.resolve();
   O.siap = function (fn) { var t = new Promise(function (r) { setTimeout(r, 2500); }); return Promise.race([tarik, t]).then(function () { if (O._refresh) O._refresh(); fn(); }); };

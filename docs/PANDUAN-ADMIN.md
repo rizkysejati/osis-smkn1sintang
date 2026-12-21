@@ -58,3 +58,9 @@ Selesai? Klik **Keluar**. Data siswa bersifat pribadi; jangan dibagikan di luar 
 - **Lacak aspirasi**: setiap aspirasi baru mendapat nomor tiket (contoh `ASP-K7M2QX9P`). Pengirim bisa mengecek status di halaman Aspirasi. Di admin, buka aspirasi, tulis **Tanggapan**, klik *Simpan tanggapan*. Tanggapan tampil publik, jangan tulis data pribadi. Aspirasi lama (sebelum v12) tidak punya tiket.
 - **Poster**: Kelola konten > Agenda atau Berita > tombol **Poster**. Pilih Feed 4:5 atau Story 9:16, tema, ubah teks, lalu *Unduh PNG*. Foto tidak pernah dipotong.
 - **Statistik**: tab baru berisi jumlah aspirasi, pendaftar, pesan, grafik kategori/status, dan kiriman 30 hari terakhir. Jumlah pengunjung ada di Vercel (Analytics) bila diaktifkan.
+
+## v13
+- **Video**: Kelola konten > Video > Tambah. Pilih YouTube atau Instagram, tempel tautannya (tautan live YouTube juga bisa). Tampil di beranda; pengunjung klik poster untuk memutar.
+- **Arsip Kabinet** (menu Profil > Arsip Kabinet): Kelola konten > Arsip Kabinet > Tambah. Isi nama, masa bakti, ketua, foto, cerita, pencapaian, program unggulan, pengurus inti (satu per baris, contoh `Sekretaris: Nama`), dan galeri. Kabinet yang berjalan otomatis muncul di urutan pertama. Dua isian awal adalah contoh, ganti atau hapus.
+- **Poster**: teks panjang tidak lagi bertabrakan (otomatis diperkecil/dipotong). Kini ada pilihan tampilkan/sembunyikan foto dan logo, pilih foto dari perangkat, dan ubah hashtag.
+- **Aplikasi (PWA)**: pengunjung bisa memasang situs ke layar utama lewat tombol "Pasang aplikasi" di footer (Chrome Android/komputer) atau menu Bagikan > Tambah ke Layar Utama (iPhone). Halaman yang pernah dibuka tetap tampil saat offline.

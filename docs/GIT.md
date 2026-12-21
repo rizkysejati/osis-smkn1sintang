@@ -21,6 +21,7 @@ Satu repository, banyak versi. Setiap versi = satu **commit** + satu **tag** (v1
 | v11.2 | Halaman Kebijakan Privasi (/privacy) dan Syarat (/syarat) + tautan di footer; tag verifikasi Google di index.html; tombol Admin di menu HP; nama di menu HP tidak tertutup; nama file unggahan rapi; template email Indonesia (docs/email); sitemap.xml dan robots.txt |
 | v11.2.1 | Perbaikan vercel.json: alamat pendek (/privacy, /syarat, /pengurus, dst.) 404 karena cleanUrls tidak boleh memakai .html di tujuan rewrite; sitemap memakai alamat /pages/... |
 | v12 | Pencarian cepat (Ctrl+K), lacak aspirasi dengan nomor tiket + tanggapan admin, poster otomatis Instagram, tab Statistik admin |
+| v13 | Arsip Kabinet (halaman + kelola di admin), daftar video YouTube/Instagram, PWA (pasang sebagai aplikasi, offline), poster: anti-nabrak + foto dari perangkat |
 
 ## A. Persiapan sekali saja
 1. Pasang Git (git-scm.com) dan buat akun GitHub.

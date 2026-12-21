@@ -199,6 +199,8 @@
     lomba: { nama: 'Lomba', judul: 'nama', f: [['nama', 'Nama lomba', 'text', 1], ['tingkat', 'Tingkat', 'combo', 0, ['Sekolah', 'Kabupaten', 'Provinsi', 'Nasional']], ['tutup', 'Pendaftaran ditutup (WIB)', 'datetime', 1], ['hadiah', 'Hadiah', 'text'], ['desc', 'Deskripsi', 'area'], ['syarat', 'Persyaratan (satu per baris)', 'lines'], ['formulir', 'Formulir fisik untuk diunduh (PDF atau Word, maks 10 MB)', 'doc'], ['tautanKumpul', 'Tautan pengumpulan lain (Google Drive / Form, opsional)', 'text'], ['pertanyaan', 'Pertanyaan formulir pendaftaran', 'qb']] },
     pengurus: { nama: 'Pengurus', judul: 'nama', f: [['bidang', 'Bidang', 'select', 1], ['nama', 'Nama lengkap', 'text', 1], ['jabatan', 'Jabatan', 'combo', 1, ['Ketua', 'Wakil Ketua', 'Sekretaris', 'Bendahara', 'Koordinator', 'Anggota']], ['kelas', 'Kelas / jurusan', 'text'], ['foto', 'Foto', 'image']] },
     bidang: { nama: 'Bidang', judul: 'nama', noAdd: 1, noDel: 1, f: [['tab', 'Nama pendek (untuk tab)', 'text', 1], ['nama', 'Nama lengkap bidang', 'text', 1], ['deskripsi', 'Deskripsi bidang', 'area', 1], ['foto', 'Foto tim bidang', 'image']] },
+    video: { nama: 'Video', judul: 'judul', atas: 1, f: [['judul', 'Judul video', 'text', 1], ['tipe', 'Platform', 'combo', 1, ['YouTube', 'Instagram']], ['url', 'Tautan video (tempel dari YouTube atau Instagram)', 'text', 1], ['ket', 'Keterangan singkat', 'text']] },
+    arsip: { nama: 'Arsip Kabinet', judul: 'nama', atas: 1, f: [['nama', 'Nama kabinet', 'text', 1], ['masa', 'Masa bakti (contoh: 2025/2026)', 'text', 1], ['slogan', 'Slogan / tema', 'text'], ['ketua', 'Ketua OSIS', 'text', 1], ['wakil', 'Wakil Ketua', 'text'], ['foto', 'Foto sampul / seluruh pengurus', 'image', 1], ['deskripsi', 'Cerita singkat kabinet', 'area'], ['pencapaian', 'Pencapaian (satu per baris)', 'lines'], ['unggulan', 'Program unggulan (satu per baris)', 'lines'], ['inti', 'Pengurus inti (satu per baris, contoh: Sekretaris: Nama)', 'lines'], ['galeri', 'Galeri foto kegiatan', 'images'], ['tautan', 'Tautan dokumentasi (opsional)', 'text']] },
     pengaturan: { nama: 'Pengaturan situs', judul: 'namaKabinet', tunggal: 1, f: [['heroJ1', 'Beranda: judul baris 1', 'text'], ['heroJ2', 'Beranda: judul baris 2 (berwarna emas)', 'text'], ['heroJ3', 'Beranda: judul baris 3', 'text'], ['heroLead', 'Beranda: kalimat pengantar', 'area'], ['namaKabinet', 'Nama kabinet', 'text', 1], ['masaBakti', 'Masa bakti', 'text', 1], ['makna', 'Makna kabinet', 'area'], ['komitmen', 'Komitmen kabinet', 'area'], ['telepon', 'Telepon / WhatsApp', 'text'], ['jam', 'Jam layanan', 'text'], ['alamat', 'Alamat', 'area'], ['lokasiPeta', 'Nama tempat di Google Maps (untuk peta)', 'text'], ['email', 'Email OSIS', 'text'], ['instagram', 'Instagram (username)', 'text'], ['tiktok', 'TikTok (username)', 'text'], ['youtube', 'Tautan YouTube', 'text'], ['linktree', 'Tautan Linktree / kumpulan tautan', 'text']] }
   };
   var jenis = 'agenda', rows = [], cari = '', grid = false;
@@ -399,7 +401,7 @@
       if (jenis === 'galeri' && out.src) delete out.foto;
       if (jenis === 'riwayat' && (!out.fotos || !out.fotos.length)) out.fotos = [out.foto];
       if (jenis === 'berita' && (!out.galeri || !out.galeri.length)) out.galeri = [out.foto];
-      if (['agenda', 'berita', 'riwayat', 'lomba'].indexOf(jenis) > -1 && !out.id) out.id = slug(out[S.judul]);
+      if (['agenda', 'berita', 'riwayat', 'lomba', 'arsip'].indexOf(jenis) > -1 && !out.id) out.id = slug(out[S.judul]);
       var btn = fm.querySelector('[type=submit]'); btn.disabled = true; btn.textContent = 'Menyimpan...';
       var urut = has ? row.urut : (S.atas ? ((rows[0] ? rows[0].urut : 10) - 10) : ((rows.length ? rows[rows.length - 1].urut : 0) + 10));
       var qy = has ? sb.from('osis_konten').update({ data: out }).eq('id', row.id) : sb.from('osis_konten').insert({ jenis: jenis, urut: urut, data: out });
@@ -454,48 +456,74 @@
     return y + lines.length * lh;
   }
   function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+  function pecah(c, text, maxW, maxLines) {
+    var w = String(text || '').split(/\s+/).filter(Boolean), ln = '', lines = [], i;
+    for (i = 0; i < w.length; i++) { var t = ln ? ln + ' ' + w[i] : w[i]; if (c.measureText(t).width > maxW && ln) { lines.push(ln); ln = w[i]; } else ln = t; }
+    if (ln) lines.push(ln);
+    if (lines.length > maxLines) { lines = lines.slice(0, maxLines); var l = lines[maxLines - 1]; while (c.measureText(l + '\u2026').width > maxW && l.length) l = l.slice(0, -1); lines[maxLines - 1] = l.replace(/\s+$/, '') + '\u2026'; }
+    return lines;
+  }
   function gambarPoster(cv, o) {
-    var W = 1080, H = o.story ? 1920 : 1350, T = TEMA[o.tema], c = cv.getContext('2d'), F = '"Poppins","Segoe UI",Roboto,Arial,sans-serif', P = 80;
+    var W = 1080, H = o.story ? 1920 : 1350, T = TEMA[o.tema], c = cv.getContext('2d'), F = '"Poppins","Segoe UI",Roboto,Arial,sans-serif', P = 80, TW = W - 2 * P;
     cv.width = W; cv.height = H;
     c.fillStyle = T.bg; c.fillRect(0, 0, W, H);
     c.fillStyle = T.ac; c.globalAlpha = o.tema === 'putih' ? 1 : .14; c.beginPath(); c.arc(W - 120, 140, 360, 0, 7); c.fill(); c.globalAlpha = 1;
     c.fillStyle = T.ac; c.fillRect(0, 0, W, 18);
+    c.textBaseline = 'alphabetic';
+    /* kepala */
     var y = o.story ? 150 : 96;
-    if (o.logo) { c.drawImage(o.logo, P, y - 20, 86, 86); }
-    c.textBaseline = 'alphabetic'; c.fillStyle = T.tx; c.font = '800 34px ' + F; c.fillText(D.nama || 'OSIS', P + 106, y + 22);
+    if (o.logo && o.tampilLogo !== false) c.drawImage(o.logo, P, y - 20, 86, 86);
+    c.fillStyle = T.tx; c.font = '800 34px ' + F; c.fillText(D.nama || 'OSIS', P + 106, y + 22);
     c.fillStyle = T.sub; c.font = '500 25px ' + F; c.fillText('Kabinet ' + ((D.kabinet && D.kabinet.nama) || ''), P + 106, y + 56);
     y += 130;
     var chip = String(o.label || '').toUpperCase();
-    if (chip) { c.font = '800 26px ' + F; var cw = c.measureText(chip).width + 52; c.fillStyle = T.ac; rr(c, P, y, cw, 54, 27); c.fill(); c.fillStyle = T.ink; c.fillText(chip, P + 26, y + 37); y += 54 + 40; }
-    var fh = o.story ? 760 : 470;
-    if (o.foto) {
-      var bx = P, bw = W - 2 * P, im = o.foto;
-      c.save(); rr(c, bx, y, bw, fh, 36); c.clip();
-      var sc = Math.max(bw / im.width, fh / im.height); c.filter = 'blur(26px)'; c.drawImage(im, bx + bw / 2 - im.width * sc / 2, y + fh / 2 - im.height * sc / 2, im.width * sc, im.height * sc); c.filter = 'none';
-      c.fillStyle = 'rgba(0,0,0,.28)'; c.fillRect(bx, y, bw, fh);
-      var f2 = Math.min(bw / im.width, fh / im.height); c.drawImage(im, bx + (bw - im.width * f2) / 2, y + (fh - im.height * f2) / 2, im.width * f2, im.height * f2);
-      c.restore(); y += fh + 50;
+    if (chip) { c.font = '800 26px ' + F; var cw = c.measureText(chip).width + 52; c.fillStyle = T.ac; rr(c, P, y, cw, 54, 27); c.fill(); c.fillStyle = T.ink; c.fillText(chip, P + 26, y + 37); y += 54 + 36; }
+    /* kaki (tetap di bawah) */
+    var fy = H - 150, batas = fy - 60;
+    /* anggaran tinggi: judul, baris info, keterangan, lalu sisa untuk foto */
+    var foto = o.foto && o.tampilFoto !== false ? o.foto : null, ts = foto ? 64 : 84, kets = !!String(o.ket || '').trim(), pilih = null, tries = 0;
+    var infos = [o.tanggal, o.lokasi].filter(function (x) { return x && String(x).trim(); });
+    while (tries++ < 30) {
+      c.font = '800 ' + ts + 'px ' + F; var tl = pecah(c, o.judul, TW, foto ? 3 : 5), th = tl.length * Math.round(ts * 1.2);
+      c.font = '600 32px ' + F; var il = infos.map(function (x) { return pecah(c, x, TW - 32, 2); }), ih = il.reduce(function (a, l) { return a + Math.max(l.length * 42, 44) + 22; }, 0);
+      c.font = '500 30px ' + F; var kl = kets ? pecah(c, o.ket, TW, o.story ? 6 : 3) : [], kh = kl.length ? kl.length * 42 + 18 : 0;
+      var teks = th + 24 + ih + kh, sisa = batas - y - teks - (foto ? 40 : 0), fhMax = o.story ? 760 : 470;
+      if (!foto || sisa >= 230) { pilih = { tl: tl, th: th, il: il, kl: kl, fh: foto ? Math.min(fhMax, sisa) : 0 }; break; }
+      if (kets) { kets = false; continue; }
+      if (ts > 46) { ts -= 4; continue; }
+      foto = null; ts = 84; kets = !!String(o.ket || '').trim();
     }
-    c.fillStyle = T.tx; c.font = '800 ' + (o.foto ? 64 : 84) + 'px ' + F;
-    y = wrap(c, o.judul, P, y + 60, W - 2 * P, o.foto ? 78 : 100, o.foto ? 3 : 5) + 20;
-    function baris(ic, t) { if (!t) return; c.fillStyle = T.ac; rr(c, P, y, 10, 44, 5); c.fill(); c.fillStyle = T.tx; c.font = '600 32px ' + F; y = wrap(c, t, P + 32, y + 33, W - 2 * P - 32, 42, 2) + 22; }
-    baris('', o.tanggal); baris('', o.lokasi);
-    if (o.ket) { c.fillStyle = T.sub; c.font = '500 30px ' + F; y = wrap(c, o.ket, P, y + 18, W - 2 * P, 42, o.story ? 6 : 3); }
-    var fy = H - 150; c.fillStyle = T.ac; c.fillRect(P, fy - 28, W - 2 * P, 4);
-    c.fillStyle = T.tx; c.font = '800 28px ' + F; c.fillText('#LangkahBerdampak  #CakrawalaAkselerasi', P, fy + 24);
+    if (!pilih) pilih = { tl: [String(o.judul || '')], th: 90, il: [], kl: [], fh: 0 };
+    if (foto) {
+      var fh = pilih.fh, bx = P, bw = TW;
+      c.save(); rr(c, bx, y, bw, fh, 36); c.clip();
+      var sc = Math.max(bw / foto.width, fh / foto.height); c.filter = 'blur(26px)'; c.drawImage(foto, bx + bw / 2 - foto.width * sc / 2, y + fh / 2 - foto.height * sc / 2, foto.width * sc, foto.height * sc); c.filter = 'none';
+      c.fillStyle = 'rgba(0,0,0,.28)'; c.fillRect(bx, y, bw, fh);
+      var f2 = Math.min(bw / foto.width, fh / foto.height); c.drawImage(foto, bx + (bw - foto.width * f2) / 2, y + (fh - foto.height * f2) / 2, foto.width * f2, foto.height * f2);
+      c.restore(); y += fh + 40;
+    }
+    var lh = Math.round(ts * 1.2); c.fillStyle = T.tx; c.font = '800 ' + ts + 'px ' + F;
+    pilih.tl.forEach(function (l, i) { c.fillText(l, P, y + ts + i * lh - 8); }); y += pilih.th + 24;
+    c.font = '600 32px ' + F;
+    pilih.il.forEach(function (ls) { var hh = Math.max(ls.length * 42, 44); c.fillStyle = T.ac; rr(c, P, y, 10, hh, 5); c.fill(); c.fillStyle = T.tx; ls.forEach(function (l, i) { c.fillText(l, P + 32, y + 33 + i * 42); }); y += hh + 22; });
+    if (pilih.kl.length) { c.fillStyle = T.sub; c.font = '500 30px ' + F; pilih.kl.forEach(function (l, i) { c.fillText(l, P, y + 30 + i * 42); }); }
+    c.fillStyle = T.ac; c.fillRect(P, fy - 28, TW, 4);
+    c.fillStyle = T.tx; c.font = '800 28px ' + F; c.fillText(o.hashtag || '', P, fy + 24);
     c.fillStyle = T.sub; c.font = '500 25px ' + F; c.fillText((D.namaPanjang || 'OSIS SMK Negeri 1 Sintang') + (D.sosial && D.sosial.instagram ? '  \u00b7  ' + D.sosial.instagram.handle : ''), P, fy + 66);
   }
   function poster(r) {
     var d = r.data, ag = jenis === 'agenda';
-    var st = { tema: 'hitam', story: false, judul: d[ag ? 'nama' : 'judul'] || '', label: ag ? 'Agenda OSIS' : (d.kategori || 'Berita'), tanggal: ag ? (tglPanjang(d.tanggal) + (jamDari(d.tanggal) ? ' \u00b7 ' + jamDari(d.tanggal) : '')) : (d.tanggal || ''), lokasi: ag ? (d.lokasi || '') : '', ket: ag ? (d.deskripsi || '') : (d.ringkas || '') };
-    if (ag) { st.ket = String(st.ket).slice(0, 160); } else st.ket = String(st.ket).slice(0, 160);
-    var m = overlay('pos', '<h3>Buat poster</h3><p class="meta2">Untuk Instagram. Isi bisa diubah dulu sebelum diunduh.</p><div class="pbody"><div class="pcv"><canvas id="pcv"></canvas><p class="pwarn" hidden></p></div><div class="pctl"><label>Ukuran<select data-p="story"><option value="">Feed 4:5 (1080x1350)</option><option value="1">Story 9:16 (1080x1920)</option></select></label><label>Tema<select data-p="tema">' + Object.keys(TEMA).map(function (k) { return '<option value="' + k + '">' + TEMA[k].n + '</option>'; }).join('') + '</select></label><label>Label<input data-p="label" maxlength="30"></label><label>Judul<textarea data-p="judul" rows="2" maxlength="120"></textarea></label><label>Tanggal / jam<input data-p="tanggal" maxlength="80"></label>' + (ag ? '<label>Lokasi<input data-p="lokasi" maxlength="80"></label>' : '') + '<label>Keterangan singkat<textarea data-p="ket" rows="3" maxlength="200"></textarea></label></div></div><div class="ui-btn"><button type="button" class="ui-b" data-x>Tutup</button><button type="button" class="ui-b utama" data-dl>Unduh PNG</button></div>');
-    m.querySelectorAll('[data-p]').forEach(function (el) { el.value = st[el.dataset.p] === true ? '1' : (st[el.dataset.p] || ''); });
+    var st = { tema: 'hitam', story: false, judul: d[ag ? 'nama' : 'judul'] || '', label: ag ? 'Agenda OSIS' : (d.kategori || 'Berita'), tanggal: ag ? (tglPanjang(d.tanggal) + (jamDari(d.tanggal) ? ' \u00b7 ' + jamDari(d.tanggal) : '')) : (d.tanggal || ''), lokasi: ag ? (d.lokasi || '') : '', ket: ag ? (d.deskripsi || '') : (d.ringkas || ''), hashtag: '#LangkahBerdampak  #CakrawalaAkselerasi', tampilFoto: true, tampilLogo: true };
+    if (st.ket.length > 160) st.ket = st.ket.slice(0, 160).replace(/\s+\S*$/, '') + '\u2026';
+    var m = overlay('pos', '<h3>Buat poster</h3><p class="meta2">Untuk Instagram. Isi bisa diubah dulu sebelum diunduh.</p><div class="pbody"><div class="pcv"><canvas id="pcv"></canvas><p class="pwarn" hidden></p></div><div class="pctl"><label>Ukuran<select data-p="story"><option value="">Feed 4:5 (1080x1350)</option><option value="1">Story 9:16 (1080x1920)</option></select></label><label>Tema<select data-p="tema">' + Object.keys(TEMA).map(function (k) { return '<option value="' + k + '">' + TEMA[k].n + '</option>'; }).join('') + '</select></label><label>Label<input data-p="label" maxlength="30"></label><label>Judul<textarea data-p="judul" rows="2" maxlength="120"></textarea></label><label>Tanggal / jam<input data-p="tanggal" maxlength="80"></label>' + (ag ? '<label>Lokasi<input data-p="lokasi" maxlength="80"></label>' : '') + '<label>Keterangan singkat<textarea data-p="ket" rows="3" maxlength="200"></textarea></label><label>Hashtag / teks bawah<input data-p="hashtag" maxlength="70"></label><div class="pfoto"><b>Foto</b><label class="chk"><input type="checkbox" data-p="tampilFoto"> Tampilkan foto</label><label class="chk"><input type="checkbox" data-p="tampilLogo"> Tampilkan logo OSIS</label><label class="pup">Pilih foto dari perangkat<input type="file" accept="image/*" data-pfile></label></div></div></div><div class="ui-btn"><button type="button" class="ui-b" data-x>Tutup</button><button type="button" class="ui-b utama" data-dl>Unduh PNG</button></div>');
+    m.querySelectorAll('[data-p]').forEach(function (el) { if (el.type === 'checkbox') el.checked = !!st[el.dataset.p]; else el.value = st[el.dataset.p] === true ? '1' : (st[el.dataset.p] || ''); });
     var cv = m.querySelector('#pcv'), warn = m.querySelector('.pwarn'), assets = { logo: null, foto: null }, siap = false;
     function gb() { if (!siap) return; var o = Object.assign({}, st, assets); try { (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { gambarPoster(cv, o); }); } catch (e) { gambarPoster(cv, o); } }
     Promise.all([fotoMuat('assets/img/logo-osis.png'), ag ? null : fotoMuat(d.foto)]).then(function (a) { assets.logo = a[0]; assets.foto = a[1]; siap = true; gb(); });
-    m.addEventListener('input', function (e) { var k = e.target.dataset && e.target.dataset.p; if (!k) return; st[k] = k === 'story' ? !!e.target.value : e.target.value; gb(); });
-    m.addEventListener('change', function (e) { var k = e.target.dataset && e.target.dataset.p; if (k === 'story' || k === 'tema') { st[k] = k === 'story' ? !!e.target.value : e.target.value; gb(); } });
+    m.addEventListener('input', function (e) { var k = e.target.dataset && e.target.dataset.p; if (!k || e.target.type === 'checkbox') return; st[k] = k === 'story' ? !!e.target.value : e.target.value; gb(); });
+    m.addEventListener('change', function (e) { var k = e.target.dataset && e.target.dataset.p; if (k === 'story' || k === 'tema') { st[k] = k === 'story' ? !!e.target.value : e.target.value; gb(); }
+      else if (k && e.target.type === 'checkbox') { st[k] = e.target.checked; gb(); }
+      else if (e.target.dataset.pfile !== undefined && e.target.files[0]) { var u = URL.createObjectURL(e.target.files[0]), im = new Image(); im.onload = function () { assets.foto = im; st.tampilFoto = true; var cb = m.querySelector('[data-p=tampilFoto]'); if (cb) cb.checked = true; gb(); }; im.onerror = function () { UI.gagal('Foto tidak terbaca', 'Pakai file JPG, PNG, atau WebP.'); }; im.src = u; } });
     m.querySelector('[data-x]').addEventListener('click', function () { m.close(); });
     m.querySelector('[data-dl]').addEventListener('click', function () {
       try {

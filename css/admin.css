@@ -123,3 +123,6 @@
 .pctl{display:grid;gap:10px;align-content:start}.pctl label{display:grid;gap:4px;font-size:13px;font-weight:600}
 .pctl input,.pctl select,.pctl textarea{font:inherit;font-weight:400;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);width:100%;box-sizing:border-box}
 @media(max-width:640px){.pbody{grid-template-columns:1fr}.pcv{max-width:240px;margin:0 auto}}
+.pfoto{display:grid;gap:8px;padding:12px;border:1px dashed var(--line);border-radius:12px}
+.pfoto .chk{display:flex;flex-direction:row;gap:8px;align-items:center;font-weight:500}.pfoto .chk input{width:auto}
+.pup{font-weight:500!important}.pup input{padding:8px!important}

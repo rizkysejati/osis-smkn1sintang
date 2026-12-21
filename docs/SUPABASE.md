@@ -54,3 +54,6 @@ Keamanan memakai RLS di database, bukan hanya tampilan. Kunci di `js/data.js` (`
 - Pengunjung hanya boleh menambah aspirasi dengan `status='baru'` dan tanpa catatan/tanggapan.
 - Fungsi `osis_lacak_aspirasi(kode)`: mengembalikan hanya kategori, tujuan, tanggal, status, dan tanggapan. Isi aspirasi dan identitas pengirim tidak pernah keluar.
 - Migrasi ini sudah diterapkan di proyek osis-smkn1sintang.
+
+## v13
+- `osis_konten.jenis` kini juga boleh `video` dan `arsip` (migrasi `osis_v13_jenis_video_arsip`, sudah diterapkan).
