@@ -153,3 +153,22 @@ a.card{color:inherit;text-decoration:none;display:block}a.card *{text-decoration
 .legal-card p,.legal-card li{line-height:1.8;color:var(--muted);overflow-wrap:anywhere}
 .legal-card ul{padding-left:20px;display:grid;gap:6px;margin:8px 0}
 .legal-card a{color:var(--gold);font-weight:600}
+
+/* v12: lacak aspirasi */
+.tiket{margin:14px auto 0;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:12px;border:1px dashed var(--gold,#c9a100);border-radius:14px;background:rgba(255,203,5,.1)}
+.tiket b{font:700 20px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;color:var(--text)}
+.ltrack form{display:flex;gap:10px;flex-wrap:wrap}
+.ltrack input{flex:1 1 160px;min-width:0;font:600 16px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;padding:13px 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+.lcard{margin-top:18px;padding:18px;border-radius:16px;background:var(--bg);border:1px solid var(--line)}
+.lcard h3{margin:2px 0 4px}.lk{font:700 13px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;color:var(--muted);margin:0}
+.lsteps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:16px 0;padding:0}
+.lsteps li{display:grid;gap:6px;justify-items:center;text-align:center;font-size:11px;color:var(--muted);position:relative}
+.lsteps i{width:14px;height:14px;border-radius:50%;background:var(--line);display:block;position:relative;z-index:1}
+.lsteps li:not(:last-child)::after{content:"";position:absolute;top:6px;left:50%;width:100%;height:2px;background:var(--line)}
+.lsteps li.done i,.lsteps li.now i{background:var(--yellow)}.lsteps li.done::after{background:var(--yellow)}
+.lsteps li.now{color:var(--text);font-weight:700}.lsteps li.now i{box-shadow:0 0 0 4px rgba(255,203,5,.3)}
+.lmeta,.lmiss{font-size:13px;color:var(--muted);margin:8px 0 0}.lmiss{margin-top:14px;color:#c0392b}
+.ltang{margin-top:12px;padding:12px 14px;border-left:4px solid var(--yellow);background:rgba(255,203,5,.1);border-radius:10px}
+.ltang p{margin:6px 0 0;word-break:break-word}
+.ltrack .btn{flex:none;border:0;cursor:pointer;background:var(--yellow);color:#0d0d0d;font:700 15px inherit;padding:13px 24px;border-radius:14px}
+.ltrack .btn:disabled{opacity:.6}

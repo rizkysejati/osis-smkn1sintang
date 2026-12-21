@@ -232,3 +232,25 @@ button.chip:hover{background:var(--yellow);color:#0d0d0d;transform:translateY(-2
   .theme,.burger{width:40px;height:40px}
 }
 @media(max-width:400px){.brand-t small{display:none}}
+
+/* v12: pencarian cepat */
+.srch{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;display:grid;place-items:center;transition:background .3s,transform .3s}
+.srch:hover{background:var(--yellow);color:#0d0d0d;transform:scale(1.08)}.srch svg{width:20px;height:20px}
+@media(max-width:520px){.srch{width:40px;height:40px}}
+.cr-ov{position:fixed;inset:0;z-index:1100;display:flex;justify-content:center;align-items:flex-start;padding:max(14px,8vh) 14px 14px;background:rgba(10,10,10,.55);backdrop-filter:blur(4px)}
+.cr-box{width:min(620px,100%);max-height:84vh;display:flex;flex-direction:column;background:var(--surface,#fff);color:var(--text,#0d0d0d);border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:hidden}
+.cr-in{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.cr-in svg{width:20px;height:20px;flex:none;color:var(--muted)}
+.cr-in input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:inherit;font:inherit;font-size:17px;padding:6px 0}
+.cr-x{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:8px;font:600 12px inherit;padding:5px 9px;cursor:pointer}
+.cr-res{overflow:auto;padding:6px 8px 10px;flex:1}
+.cr-g{margin:12px 10px 4px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cr-it{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;text-decoration:none;color:inherit}
+.cr-it small{color:var(--muted);font-size:12.5px}
+.cr-it:hover,.cr-it.on{background:var(--yellow);color:#0d0d0d}.cr-it:hover small,.cr-it.on small{color:#333}
+.cr-it mark{background:rgba(255,203,5,.55);color:inherit;border-radius:3px;padding:0 1px}.cr-it.on mark,.cr-it:hover mark{background:#0d0d0d;color:var(--yellow)}
+.cr-empty{padding:26px 14px;text-align:center;color:var(--muted)}
+.cr-hint{margin:0;padding:10px 16px;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
+.cr-hint kbd{font:600 11px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:5px;padding:1px 5px;background:var(--bg)}
+@media(max-width:520px){.cr-hint{display:none}.cr-ov{padding-top:10px}}
+.cr-in input::-webkit-search-cancel-button,.cr-in input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}

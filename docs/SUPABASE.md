@@ -48,3 +48,9 @@ Keamanan memakai RLS di database, bukan hanya tampilan. Kunci di `js/data.js` (`
 - Bucket `osis-foto` kini juga menerima PDF/Word (maks 10 MB) untuk formulir fisik lomba.
 - Jenis konten baru di `osis_konten`: `pengaturan` (1 baris: hero, kontak, peta, media sosial, kabinet), `bidang`, `pengurus`.
 - Pratinjau tautan berita: fungsi `api/berita.js` (Vercel) menyisipkan judul dan foto berita ke tag Open Graph. Cache WhatsApp bisa membuat tautan lama tetap polos beberapa waktu.
+
+## v12
+- `osis_aspirasi` bertambah kolom `tiket` (unik, format `ASP-` + 8 huruf/angka), `tanggapan` (maks 1000 huruf), `ditanggapi_at`.
+- Pengunjung hanya boleh menambah aspirasi dengan `status='baru'` dan tanpa catatan/tanggapan.
+- Fungsi `osis_lacak_aspirasi(kode)`: mengembalikan hanya kategori, tujuan, tanggal, status, dan tanggapan. Isi aspirasi dan identitas pengirim tidak pernah keluar.
+- Migrasi ini sudah diterapkan di proyek osis-smkn1sintang.

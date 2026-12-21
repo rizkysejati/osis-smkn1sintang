@@ -51,6 +51,7 @@
         '<header class="nav" id="nav">' +
         '<a class="brand" href="index.html"><img src="assets/img/logo-osis.png" alt="Logo OSIS"><span class="brand-t"><span class="bn">' + esc(D.nama) + '</span><small>Kabinet ' + esc(D.kabinet.nama) + '</small></span></a>' +
         '<nav class="menu" aria-label="Menu utama">' + D.menu.map(item).join('') + '<a class="m-admin" href="pages/admin.html">Admin</a></nav>' +
+        '<button class="srch" type="button" aria-label="Cari di situs (Ctrl+K)" title="Cari (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>' +
         '<button class="theme" aria-label="Ganti mode gelap atau terang" title="Mode gelap / terang">' + SUN + MOON + '</button>' +
         '<a class="nav-admin" href="pages/admin.html">Admin</a>' +
         '<button class="burger" aria-label="Buka menu"><span></span></button></header>';
@@ -91,5 +92,6 @@
     var ft = document.querySelector('footer.footer'); if (ft) OSISLayout.footer(ft);
   };
   OSISLayout.nav(document.getElementById('nav'));
+  if (document.body.dataset.page !== 'admin') { var cs = document.createElement('script'); cs.src = 'js/cari.js'; document.body.appendChild(cs); }
   var f = document.getElementById('footer'); if (f) OSISLayout.footer(f);
 })();

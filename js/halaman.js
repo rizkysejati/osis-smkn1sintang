@@ -22,7 +22,7 @@
   }
   function kirimForm(form, tabel, row, fallback, okMsg) {
     var btn = form.querySelector('[type=submit]'), t = btn.textContent; btn.disabled = true; btn.textContent = 'Mengirim...';
-    kirim(tabel, row).then(function () { form.reset(); var x = document.querySelector('.modal .m-x'); if (x) x.click(); toastMsg(okMsg); }, function () { OSISUI.konfirmasi('Server sedang sibuk', 'Pesanmu belum tersimpan. Kirim lewat aplikasi email sebagai cadangan?', { ya: 'Buka email' }).then(function (y) { if (y) fallback(); }); }).then(function () { btn.disabled = false; btn.textContent = t; });
+    kirim(tabel, row).then(function () { form.reset(); var x = document.querySelector('.modal .m-x'); if (x) x.click(); if (typeof okMsg === 'function') okMsg(); else toastMsg(okMsg); }, function () { OSISUI.konfirmasi('Server sedang sibuk', 'Pesanmu belum tersimpan. Kirim lewat aplikasi email sebagai cadangan?', { ya: 'Buka email' }).then(function (y) { if (y) fallback(); }); }).then(function () { btn.disabled = false; btn.textContent = t; });
   }
   function toastMsg(m, gagal) { return gagal ? OSISUI.gagal('Terjadi kendala', m) : OSISUI.sukses('Berhasil terkirim', m); }
   function tgl(t, o) { o.timeZone = 'Asia/Jakarta'; return t.toLocaleDateString('id-ID', o); }
@@ -181,11 +181,49 @@
     },
     aspirasi: function () {
       $('abidang').innerHTML = '<option value="Umum">Umum / OSIS</option>' + D.bidang.map(function (b) { return '<option>' + esc(b.nama) + '</option>'; }).join('');
+      function tiketBaru() {
+        var abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', a = new Uint8Array(8), k = 'ASP-', i;
+        (window.crypto || window.msCrypto).getRandomValues(a);
+        for (i = 0; i < 8; i++) k += abc[a[i] % abc.length];
+        return k;
+      }
+      function salin(t, btn) {
+        function ok() { btn.textContent = 'Tersalin \u2713'; setTimeout(function () { btn.textContent = 'Salin nomor'; }, 1800); }
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, function () {});
+        else { var x = document.createElement('textarea'); x.value = t; document.body.appendChild(x); x.select(); try { document.execCommand('copy'); ok(); } catch (e) {} x.remove(); }
+      }
+      function tunjukTiket(k) {
+        OSISUI.sukses('Aspirasi terkirim', 'Terima kasih, suaramu sudah masuk. Simpan nomor tiket ini untuk melacak tanggapan pengurus.').then(function () {});
+        var box = document.querySelector('.ui-ov .ui-box .ui-p'); if (!box) return;
+        var w = document.createElement('div'); w.className = 'tiket'; w.innerHTML = '<b>' + k + '</b><button type="button" class="ui-b">Salin nomor</button>';
+        box.appendChild(w); w.querySelector('button').addEventListener('click', function (e) { salin(k, e.target); });
+        var inp = $('lkode'); if (inp) inp.value = k;
+      }
       $('aform').addEventListener('submit', function (e) {
         e.preventDefault(); var f = e.target, anon = f.anon.checked; if (f.website && f.website.value) return;
-        kirimForm(f, 'osis_aspirasi', { kategori: f.kategori.value, untuk: f.bidang.value, anonim: anon, nama: anon ? null : (f.nama.value || null), kelas: anon ? null : (f.kelas.value || null), isi: f.pesan.value }, function () {
+        var kode = tiketBaru();
+        kirimForm(f, 'osis_aspirasi', { tiket: kode, kategori: f.kategori.value, untuk: f.bidang.value, anonim: anon, nama: anon ? null : (f.nama.value || null), kelas: anon ? null : (f.kelas.value || null), isi: f.pesan.value }, function () {
           mailto('[Aspirasi] ' + f.kategori.value + ' - ' + f.bidang.value, 'Kategori: ' + f.kategori.value + '\nUntuk: ' + f.bidang.value + '\nPengirim: ' + (anon ? 'Anonim' : (f.nama.value || '-') + ' (' + (f.kelas.value || '-') + ')') + '\n\n' + f.pesan.value);
-        }, 'Terima kasih, aspirasimu sudah terkirim.');
+        }, function () { tunjukTiket(kode); });
+      });
+      var LAB = { baru: ['Diterima', 'Aspirasimu sudah masuk dan menunggu dibaca pengurus.'], dibaca: ['Sudah dibaca', 'Pengurus sudah membaca aspirasimu.'], ditindak: ['Sedang ditindaklanjuti', 'Pengurus sedang memproses aspirasimu.'], selesai: ['Selesai', 'Aspirasimu sudah ditangani.'] };
+      var lf = $('lform'); if (!lf) return;
+      lf.addEventListener('submit', function (e) {
+        e.preventDefault(); var kode = $('lkode').value.trim().toUpperCase(), out = $('lhasil'), c = D.supabase, btn = lf.querySelector('[type=submit]');
+        if (!/^ASP-[A-Z2-9]{8}$/.test(kode)) { out.innerHTML = ''; OSISUI.gagal('Nomor tiket tidak valid', 'Format nomor tiket: ASP- lalu 8 huruf/angka, contoh ASP-K7M2QX9P.'); return; }
+        if (!c) { OSISUI.gagal('Belum tersambung', 'Layanan pelacakan belum aktif.'); return; }
+        btn.disabled = true; btn.textContent = 'Mencari...';
+        fetch(c.url + '/rest/v1/rpc/osis_lacak_aspirasi', { method: 'POST', headers: { apikey: c.key, Authorization: 'Bearer ' + c.key, 'Content-Type': 'application/json' }, body: JSON.stringify({ kode: kode }) })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+          .then(function (j) {
+            if (!j) { out.innerHTML = '<p class="lmiss">Nomor tiket tidak ditemukan. Periksa lagi penulisannya.</p>'; return; }
+            var st = LAB[j.status] || LAB.baru, urut = ['baru', 'dibaca', 'ditindak', 'selesai'], at = Math.max(0, urut.indexOf(j.status));
+            var langkah = urut.map(function (u, i) { return '<li class="' + (i < at ? 'done' : i === at ? 'now' : '') + '"><i></i><span>' + LAB[u][0] + '</span></li>'; }).join('');
+            var d = function (t) { return t ? new Date(t).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' }) : ''; };
+            out.innerHTML = '<div class="lcard"><p class="lk">' + esc(kode) + '</p><h3>' + esc(st[0]) + '</h3><p>' + esc(st[1]) + '</p><ol class="lsteps">' + langkah + '</ol><p class="lmeta">' + esc(j.kategori) + ' \u00b7 untuk ' + esc(j.untuk) + ' \u00b7 dikirim ' + d(j.dikirim) + '</p>' + (j.tanggapan ? '<div class="ltang"><b>Tanggapan pengurus' + (j.ditanggapi ? ' (' + d(j.ditanggapi) + ')' : '') + '</b><p>' + esc(j.tanggapan).replace(/\n/g, '<br>') + '</p></div>' : '<p class="lmeta">Belum ada tanggapan tertulis.</p>') + '</div>';
+          })
+          .catch(function () { OSISUI.gagal('Gagal memeriksa', 'Server sedang sibuk. Coba lagi sebentar lagi.'); })
+          .then(function () { btn.disabled = false; btn.textContent = 'Lacak'; });
       });
     },
     riwayat: function () {

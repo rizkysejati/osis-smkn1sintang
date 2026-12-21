@@ -52,3 +52,9 @@ Selesai? Klik **Keluar**. Data siswa bersifat pribadi; jangan dibagikan di luar 
 - Halaman **Kebijakan Privasi** (`/privacy`) dan **Syarat & Ketentuan** (`/syarat`) tersedia dan tertaut di footer. Alamat `/privacy` dipakai di Google Cloud (lihat `docs/GOOGLE-LOGIN.md`).
 - Teks email reset sandi dan lainnya bisa diganti ke bahasa Indonesia (lihat `docs/EMAIL-TEMPLATE.md`).
 - **Jangan hapus** baris `google-site-verification` di `index.html`. Itu bukti kepemilikan situs untuk Google. Kalau terhapus, verifikasi batal.
+
+## v12
+- **Cari cepat**: ikon kaca pembesar di menu atas, atau tekan `Ctrl`+`K` (atau `/`). Mencari berita, agenda, lomba, ekskul, proker, riwayat, dan nama pengurus.
+- **Lacak aspirasi**: setiap aspirasi baru mendapat nomor tiket (contoh `ASP-K7M2QX9P`). Pengirim bisa mengecek status di halaman Aspirasi. Di admin, buka aspirasi, tulis **Tanggapan**, klik *Simpan tanggapan*. Tanggapan tampil publik, jangan tulis data pribadi. Aspirasi lama (sebelum v12) tidak punya tiket.
+- **Poster**: Kelola konten > Agenda atau Berita > tombol **Poster**. Pilih Feed 4:5 atau Story 9:16, tema, ubah teks, lalu *Unduh PNG*. Foto tidak pernah dipotong.
+- **Statistik**: tab baru berisi jumlah aspirasi, pendaftar, pesan, grafik kategori/status, dan kiriman 30 hari terakhir. Jumlah pengunjung ada di Vercel (Analytics) bila diaktifkan.

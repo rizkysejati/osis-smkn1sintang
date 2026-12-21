@@ -103,3 +103,23 @@
 .prev .pmed img,.prev .pmed video{max-width:100%;max-height:62vh;object-fit:contain}.prev .pmed iframe{width:100%;height:62vh;border:0;background:#fff}.prev .pmed .isi{color:#ddd;padding:24px;text-align:center}
 .prev .ui-btn{flex-wrap:wrap}.prev .ui-btn a{text-decoration:none;text-align:center}
 .prev .ui-btn a{display:flex;align-items:center;justify-content:center}
+
+/* v12 */
+.tkt{font:700 13px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em}
+.tgn{margin:12px 0;display:grid;gap:8px}.tgn textarea{font:inherit;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);width:100%;box-sizing:border-box;resize:vertical}
+.tgl{font-weight:700;font-size:14px}.tgl small{font-weight:400;color:var(--muted)}.tgb{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.stk{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+.sk{padding:16px;border-radius:18px;background:var(--surface);border:1px solid var(--line);display:grid;gap:2px}
+.sk small{color:var(--muted);font-size:12px}.sk b{font-size:34px;line-height:1.1}.sk span{font-size:12px;color:var(--muted)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.sgrid .card,.card .trn{min-width:0}.sgrid h3{margin:0 0 12px;font-size:16px}
+.bars{display:grid;gap:8px}.br{display:grid;grid-template-columns:minmax(80px,38%) 1fr 34px;gap:8px;align-items:center;font-size:13px}
+.br span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.br i{height:12px;border-radius:6px;background:var(--line);position:relative;overflow:hidden}
+.br i::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--yellow);border-radius:6px}.br b{text-align:right}
+.trn{width:100%;height:auto;color:var(--text)}
+.ui-box.pos{width:min(920px,100%);text-align:left}
+.pbody{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;margin:12px 0}
+.pcv canvas{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block;background:#222}
+.pctl{display:grid;gap:10px;align-content:start}.pctl label{display:grid;gap:4px;font-size:13px;font-weight:600}
+.pctl input,.pctl select,.pctl textarea{font:inherit;font-weight:400;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);width:100%;box-sizing:border-box}
+@media(max-width:640px){.pbody{grid-template-columns:1fr}.pcv{max-width:240px;margin:0 auto}}
