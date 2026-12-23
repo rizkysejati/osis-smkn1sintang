@@ -27,6 +27,7 @@ Satu repository, banyak versi. Setiap versi = satu **commit** + satu **tag** (v1
 | v13.2.1 | Perbaikan arsip: data lama di database tidak lagi menimpa data baru, program semua periode berisi bidang, sasaran, status, langkah, foto struktur 2023/24 |
 | v13.3 | Tab struktur tanpa scrollbar dan bergeser ke tengah, tutup foto besar ikut menutup album, foto kembar dibuang, nama contoh jadi Belum diisi, kartu program berfoto sampul |
 | v13.3.1 | Perbaikan: foto besar sekarang tampil di atas jendela album (sebelumnya tertutup) |
+| v13.3.2 | Album The Final Chapter jadi satu foto panorama besar |
 
 ## A. Persiapan sekali saja
 1. Pasang Git (git-scm.com) dan buat akun GitHub.

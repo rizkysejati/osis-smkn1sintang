@@ -66,7 +66,7 @@
   }
   function fotoGrid(key, list, k, judul) {
     D.koleksi[key] = list.map(function (f, n) { return { src: f, label: judul, title: k.nama, desc: (n + 1) + ' dari ' + list.length }; });
-    return '<div class="ak-gal">' + list.map(function (f, n) { return '<button type="button" class="ak-g fit" data-lb="' + esc(key) + '" data-i="' + n + '" style="--img:url(' + OSISU.abs(f) + ')" aria-label="Perbesar foto ' + (n + 1) + '"><img src="' + esc(f) + '" alt="" loading="lazy"></button>'; }).join('') + '</div>';
+    return '<div class="ak-gal">' + list.map(function (f, n) { return '<button type="button" class="ak-g fit" data-lb="' + esc(key) + '" data-i="' + n + '" style="--img:url(' + OSISU.abs(f) + ')" aria-label="Perbesar foto ' + (n + 1) + '"><img src="' + esc(f) + '" alt="" loading="lazy"' + (list.length === 1 ? ' onload="this.parentNode.style.aspectRatio=this.naturalWidth+\'/\'+this.naturalHeight"' : '') + '></button>'; }).join('') + '</div>';
   }
   function bukaAlbum(k, a) {
     var foto = (a.foto || []).filter(Boolean), vids = (a.video || []).map(function (v) { return video(v, k); });

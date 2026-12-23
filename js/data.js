@@ -509,7 +509,7 @@ window.OSIS = {
         { id: 'kartini', judul: 'Fashion show Hari Kartini', ket: 'Galeri foto peragaan busana dan juara.', foto: R(A4, 13, 37) },
         { id: 'pemilihan', judul: 'Pemilihan Ketua dan Wakil Ketua OSIS', tanggal: '10 dan 11 April 2025', ket: 'Pengumuman, pemungutan suara, dan hasil.', foto: R(A4, 38, 47) },
         { id: 'struktur-2526', judul: 'Struktur pengurus 2025/2026', ket: 'Pengumuman daftar nama pengurus OSIS periode berikutnya.', foto: [A4 + 'foto-48.jpg'] },
-        { id: 'penutup', judul: 'The Final Chapter', ket: 'Penutupan kabinet dan foto bersama.', foto: R(A4, 49, 53) },
+        { id: 'penutup', judul: 'The Final Chapter', ket: 'Penutupan kabinet dan foto bersama.', foto: [A4 + 'penutup-panorama.jpg'] },
         { id: 'oprec', judul: 'Open Recruitment pengurus', ket: 'Informasi dan tahapan pendaftaran anggota OSIS periode 2024/2025.', foto: N(A3, [10, 11, 12, 13, 14], 'foto-') }
       ],
       video: [], tautan: 'https://www.instagram.com/osissmkn1sintang/' },
@@ -568,7 +568,7 @@ window.OSIS = {
   };
   O.arsip.forEach(function (k) { (k.program || []).forEach(function (p) { var x = PX[p.nama]; if (!x) return; if (!p.bidang) p.bidang = x[0]; if (!p.sasaran) p.sasaran = x[1]; if (!p.status) p.status = 'Terlaksana'; if (!p.langkah) p.langkah = x[2]; if (p.ket && p.ket.length < 140) p.ket += ' Kegiatan ini dikelola OSIS bersama pembina dan pihak sekolah; dokumentasinya ada pada album terkait.'; }); });
   /* foto kembar dibuang per album */
-  var DUP = {"osis-smeksa-2025-2026/pemilu-paslon": ["galeri-47.jpg"], "osis-transformasi-2024-2025/pemilihan": ["foto-47.jpg"], "osis-transformasi-2024-2025/penutup": ["foto-52.jpg", "foto-53.jpg"], "osis-transformasi-2024-2025/oprec": ["foto-14.jpg"], "osis-2023-2024/pengurus": ["foto-05.jpg", "foto-06.jpg"], "osis-2023-2024/jobfair": ["foto-59.jpg", "foto-61.jpg"], "osis-2023-2024/mpls": ["foto-55.jpg", "foto-56.jpg", "foto-57.jpg"]};
+  var DUP = {"osis-smeksa-2025-2026/pemilu-paslon": ["galeri-47.jpg"], "osis-transformasi-2024-2025/pemilihan": ["foto-47.jpg"], "osis-transformasi-2024-2025/oprec": ["foto-14.jpg"], "osis-2023-2024/pengurus": ["foto-05.jpg", "foto-06.jpg"], "osis-2023-2024/jobfair": ["foto-59.jpg", "foto-61.jpg"], "osis-2023-2024/mpls": ["foto-55.jpg", "foto-56.jpg", "foto-57.jpg"]};
   O.arsip.forEach(function (k) { (k.album || []).forEach(function (a) { var d = DUP[k.id + '/' + a.id]; if (d) a.foto = a.foto.filter(function (f) { return d.indexOf(f.split('/').pop()) < 0; }); }); });
   O._asli = { events: O.events, berita: O.berita, riwayat: O.riwayat, galeriItems: O.galeriItems, ekskul: O.ekskul, proker: O.proker, lomba: O.lomba, pengaturan: [dasarPengaturan()], bidang: dasarBidang(), pengurus: dasarPengurus(), videos: O.videos, arsip: O.arsip };
   O.JENIS = { agenda: 'events', berita: 'berita', riwayat: 'riwayat', galeri: 'galeriItems', ekskul: 'ekskul', proker: 'proker', lomba: 'lomba', pengaturan: 'pengaturan', bidang: 'bidang', pengurus: 'pengurus', video: 'videos', arsip: 'arsip' };
