@@ -25,6 +25,7 @@ Satu repository, banyak versi. Setiap versi = satu **commit** + satu **tag** (v1
 | v13.1 | Arsip 3 periode (2023/24, 2024/25, 2025/26) berisi foto dan video, tombol Jadikan arsip, kelola konten per kabinet, video IG baru |
 | v13.2 | Arsip: program unggulan dan pengurus bisa diklik, galeri kenangan per kegiatan (album), struktur per bidang, thumbnail video, upload file video dari admin, tombol Jadikan arsip lebih detail, konfirmasi simpan |
 | v13.2.1 | Perbaikan arsip: data lama di database tidak lagi menimpa data baru, program semua periode berisi bidang, sasaran, status, langkah, foto struktur 2023/24 |
+| v13.3 | Tab struktur tanpa scrollbar dan bergeser ke tengah, tutup foto besar ikut menutup album, foto kembar dibuang, nama contoh jadi Belum diisi, kartu program berfoto sampul |
 
 ## A. Persiapan sekali saja
 1. Pasang Git (git-scm.com) dan buat akun GitHub.

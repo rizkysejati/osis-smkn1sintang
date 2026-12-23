@@ -58,10 +58,11 @@
   function modal(html, wide) {
     var m = document.createElement('div'); m.className = 'modal';
     m.innerHTML = '<div class="m-box' + (wide ? ' wide' : '') + '" role="dialog" aria-modal="true"><button type="button" class="m-x" aria-label="Tutup">&times;</button>' + html + '</div>';
-    function close() { m.remove(); if (!document.querySelector('.modal')) document.body.style.overflow = ''; document.removeEventListener('keydown', key); }
+    function close() { m.remove(); if (!document.querySelector('.modal')) document.body.style.overflow = ''; document.removeEventListener('keydown', key); document.removeEventListener('lbclose', lbc); }
+    function lbc() { if (m.querySelector('[data-lb]')) close(); }
     function key(e) { if (e.key === 'Escape' && !document.documentElement.classList.contains('lb-open')) close(); }
     m.addEventListener('click', function (e) { if (e.target === m || e.target.closest('.m-x')) close(); });
-    document.addEventListener('keydown', key); document.body.style.overflow = 'hidden'; document.body.appendChild(m); m.close = close; return m;
+    document.addEventListener('keydown', key); document.addEventListener('lbclose', lbc); document.body.style.overflow = 'hidden'; document.body.appendChild(m); m.close = close; return m;
   }
   function fotoGrid(key, list, k, judul) {
     D.koleksi[key] = list.map(function (f, n) { return { src: f, label: judul, title: k.nama, desc: (n + 1) + ' dari ' + list.length }; });
@@ -90,14 +91,22 @@
     tl.innerHTML = L.map(function (k, j) { return '<button type="button" role="tab" aria-selected="' + (j === i) + '" class="at' + (j === i ? ' on' : '') + '" data-j="' + j + '"><small>' + (k.sekarang ? 'Saat ini' : 'Periode') + '</small><b>' + esc(k.masa || '-') + '</b><span>' + esc(k.nama) + '</span></button>'; }).join('');
     var on = tl.querySelector('.on'); if (on && on.scrollIntoView) { var x = on.offsetLeft - 16; tl.scrollTo ? tl.scrollTo({ left: x, behavior: 'smooth' }) : (tl.scrollLeft = x); }
   }
+  var PH = /\(contoh\)|^slogan contoh$|^pencapaian contoh/i;
+  function kosong(t) { return PH.test(t || ''); }
   function cover(a) { var f = (a.foto || [])[0] || ((a.video || [])[0] && a.video[0].thumb) || ''; return f ? '<span class="alc-c fit" style="--img:url(' + OSISU.abs(f) + ')"><img src="' + esc(f) + '" alt="" loading="lazy"></span>' : '<span class="alc-c no">Belum ada foto</span>'; }
+  function tengah(x0) {
+    var t = det.querySelector('.as-tabs'), on = t && t.querySelector('.on'); if (!on) return;
+    t.scrollLeft = x0 || 0;
+    var x = on.offsetLeft - (t.clientWidth - on.offsetWidth) / 2;
+    if (t.scrollTo) t.scrollTo({ left: Math.max(0, x), behavior: 'smooth' }); else t.scrollLeft = x;
+  }
   function strukturHtml(m) {
     var S = m.struktur; if (!S.length) return '';
     var gi = Math.min(sg[m.id] || 0, S.length - 1), g = S[gi], key = 'arsip-m-' + m.id + '-' + gi, list = [];
     var cards = g.anggota.map(function (a, n) {
       var lead = /^(ketua|kepala)/i.test(a.jabatan || ''), at = '';
       if (a.foto) { at = ' data-lb="' + esc(key) + '" data-i="' + list.length + '" role="button" tabindex="0"'; list.push({ src: a.foto, label: a.jabatan + ' \u00b7 ' + g.nama, title: a.nama, desc: a.kelas || '' }); }
-      return '<article class="as-c' + (lead ? ' kep' : '') + '"' + at + '><div class="as-p' + (a.foto ? ' fit' : '') + '"' + (a.foto ? ' style="--img:url(' + OSISU.abs(a.foto) + ')"><img src="' + esc(a.foto) + '" alt="' + esc(a.nama) + '" loading="lazy">' : '>' + SIL) + '<span class="badge">' + esc(a.jabatan || '') + '</span></div><div class="as-i"><b>' + esc(a.nama) + '</b>' + (a.kelas ? '<small>' + esc(a.kelas) + '</small>' : '') + '</div></article>';
+      var ks = kosong(a.nama); return '<article class="as-c' + (lead ? ' kep' : '') + (ks ? ' ks' : '') + '"' + at + '><div class="as-p' + (a.foto ? ' fit' : '') + '"' + (a.foto ? ' style="--img:url(' + OSISU.abs(a.foto) + ')"><img src="' + esc(a.foto) + '" alt="' + esc(a.nama) + '" loading="lazy">' : '>' + SIL) + '<span class="badge">' + esc(a.jabatan || '') + '</span></div><div class="as-i"><b>' + esc(a.nama) + '</b>' + (a.kelas ? '<small>' + esc(a.kelas) + '</small>' : '') + '</div></article>';
     }).join('');
     D.koleksi[key] = list;
     var pos = g.foto ? '<button type="button" class="as-poster fit" data-lb="' + esc(key + 'p') + '" data-i="0" style="--img:url(' + OSISU.abs(g.foto) + ')" aria-label="Perbesar foto ' + esc(g.nama) + '"><img src="' + esc(g.foto) + '" alt="Foto ' + esc(g.nama) + '" loading="lazy"><span>' + g.anggota.length + ' orang</span></button>' : '';
@@ -130,22 +139,22 @@
     var y = window.pageYOffset;
     det.innerHTML = '<article class="ak">' +
       '<div class="ak-top"><div class="ak-ph fit" style="--img:url(' + OSISU.abs(m.foto || '') + ')"><img src="' + esc(m.foto || '') + '" alt="Foto ' + esc(m.nama) + '" loading="lazy"><em>' + (m.sekarang ? 'Kabinet saat ini' : 'Arsip') + '</em></div>' +
-      '<div class="ak-info"><p class="tag">Masa bakti ' + esc(m.masa || '') + '</p><h2>' + esc(m.nama) + '</h2>' + (m.slogan ? '<p class="ak-slg">&ldquo;' + esc(m.slogan) + '&rdquo;</p>' : '') +
-      '<div class="ak-lead">' + (m.ketua ? '<span><small>Ketua OSIS</small><b>' + esc(m.ketua) + '</b></span>' : '') + (m.wakil ? '<span><small>Wakil Ketua</small><b>' + esc(m.wakil) + '</b></span>' : '') + '</div>' +
+      '<div class="ak-info"><p class="tag">Masa bakti ' + esc(m.masa || '') + '</p><h2>' + esc(m.nama) + '</h2>' + (m.slogan && !kosong(m.slogan) ? '<p class="ak-slg">&ldquo;' + esc(m.slogan) + '&rdquo;</p>' : '') +
+      '<div class="ak-lead">' + (m.ketua && !kosong(m.ketua) ? '<span><small>Ketua OSIS</small><b>' + esc(m.ketua) + '</b></span>' : '') + (m.wakil && !kosong(m.wakil) ? '<span><small>Wakil Ketua</small><b>' + esc(m.wakil) + '</b></span>' : '') + '</div>' +
       (m.deskripsi ? '<p class="ak-desc">' + esc(m.deskripsi) + '</p>' : '') +
       (stat.length ? '<div class="ak-stat">' + stat.map(function (s) { return '<div><b>' + s[0] + '</b><small>' + s[1] + '</small></div>'; }).join('') + '</div>' : '') +
       (m.tautan ? '<a class="btn btn-dark" href="' + esc(m.tautan) + '" target="_blank" rel="noopener">Lihat dokumentasi</a>' : (m.sekarang ? '<a class="btn btn-dark" href="pages/pengurus.html">Kenali pengurus</a>' : '')) + '</div></div>' +
-      ((m.pencapaian || []).length ? '<div class="ak-sec"><h3>Pencapaian</h3><ol class="ak-cap">' + m.pencapaian.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ol></div>' : '') +
-      (m.program.length ? '<div class="ak-sec"><h3>Program unggulan</h3><div class="pg-grid">' + m.program.map(function (p, n) { return '<button type="button" class="pg" data-pg="' + n + '"><b>' + esc(p.nama) + '</b>' + (p.waktu ? '<small>' + esc(p.waktu) + '</small>' : '') + '<span>Lihat detail &rarr;</span></button>'; }).join('') + '</div></div>' : '') +
+      ((m.pencapaian || []).filter(function (c) { return !kosong(c); }).length ? '<div class="ak-sec"><h3>Pencapaian</h3><ol class="ak-cap">' + m.pencapaian.filter(function (c) { return !kosong(c); }).map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ol></div>' : '') +
+      (m.program.length ? '<div class="ak-sec"><h3>Program unggulan</h3><div class="pg-grid">' + m.program.map(function (p, n) { var pa = p.album && m.album.filter(function (a) { return a.id === p.album || a.judul === p.album; })[0], pf = p.foto || (pa && (pa.foto || [])[0]) || ''; return '<button type="button" class="pg" data-pg="' + n + '">' + (pf ? '<span class="pg-c fit" style="--img:url(' + OSISU.abs(pf) + ')"><img src="' + esc(pf) + '" alt="" loading="lazy"></span>' : '') + '<b>' + esc(p.nama) + '</b>' + (p.waktu ? '<small>' + esc(p.waktu) + '</small>' : '') + '<span>Lihat detail &rarr;</span></button>'; }).join('') + '</div></div>' : '') +
       strukturHtml(m) +
       (m.album.length ? '<div class="ak-sec"><h3>Galeri kenangan</h3><p class="note" style="margin:-6px 0 14px">Pilih kegiatan untuk melihat foto dan videonya.</p><div class="alc-grid">' + m.album.map(function (a, n) { var fc = (a.foto || []).length, vc = (a.video || []).length; return '<button type="button" class="alc" data-al="' + n + '">' + cover(a) + '<span class="alc-t"><b>' + esc(a.judul) + '</b><small>' + [fc ? fc + ' foto' : '', vc ? vc + ' video' : '', a.tanggal || ''].filter(Boolean).join(' \u00b7 ') + '</small></span></button>'; }).join('') + '</div></div>' : '') +
       (allVid.length ? '<div class="ak-sec"><h3>Video</h3><div id="akv"></div></div>' : '') + (m._extra || '') + '</article>';
     var v = det.querySelector('#akv'); if (v && window.OSISVid) OSISVid.render(v, allVid);
-    OSISFX.scan(); if (m._db) window.scrollTo(0, y);
+    OSISFX.scan(); tengah(0); if (m._db) window.scrollTo(0, y);
     det.onclick = function (e) {
       var a = e.target.closest('[data-al]'); if (a) return bukaAlbum(m, m.album[+a.dataset.al]);
       var p = e.target.closest('[data-pg]'); if (p) return bukaProgram(m, m.program[+p.dataset.pg]);
-      var g = e.target.closest('[data-g]'); if (g) { sg[m.id] = +g.dataset.g; var s = det.querySelector('#ast'); if (s) { s.outerHTML = strukturHtml(m); OSISFX.scan(); } }
+      var g = e.target.closest('[data-g]'); if (g) { sg[m.id] = +g.dataset.g; var s = det.querySelector('#ast'); if (s) { var t0 = s.querySelector('.as-tabs'), x0 = t0 ? t0.scrollLeft : 0; s.outerHTML = strukturHtml(m); OSISFX.scan(); tengah(x0); } }
     };
   }
   tl.addEventListener('click', function (e) { var b = e.target.closest('[data-j]'); if (b) show(+b.dataset.j); });

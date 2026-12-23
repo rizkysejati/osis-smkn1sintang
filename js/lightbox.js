@@ -45,7 +45,7 @@
     requestAnimationFrame(function () { el.classList.add('on'); q('.lb-x').focus(); });
   }
   function close() {
-    el.classList.remove('on'); document.documentElement.classList.remove('lb-open');
+    el.classList.remove('on'); document.documentElement.classList.remove('lb-open'); document.dispatchEvent(new CustomEvent('lbclose'));
     setTimeout(function () { el.hidden = true; }, 260); if (last && last.focus) last.focus();
   }
   function trigger(t) {
