@@ -70,3 +70,11 @@ Selesai? Klik **Keluar**. Data siswa bersifat pribadi; jangan dibagikan di luar 
 - **Jadikan arsip**: saat kabinet selesai, klik tombol itu (pilihan kabinet aktif). Periksa nama, masa bakti, dan ketua. Agenda, berita, riwayat, galeri, dan program kerja pindah ke arsip, daftar pengurus disalin. Setelah itu ubah **Pengaturan situs** (nama kabinet, masa bakti) dan isi konten kabinet baru.
 - **Video di arsip**: isi kolom Video dengan tautan YouTube atau Instagram, satu per baris.
 - Isi awal arsip 2025/2026, 2024/2025, dan 2023/2024 diambil dari foto Instagram OSIS. Nama pengurus (terutama ketua dan wakil) perlu dilengkapi lewat Kelola konten > Arsip Kabinet > Ubah.
+
+## v13.2: Arsip per kegiatan
+- **Salin dulu**: arsip bawaan (2023/24, 2024/25, 2025/26) tampil dari file. Untuk mengubahnya, di Kelola konten pilih "Arsip bawaan: ... salin dulu" lalu klik Ya, salin. Setelah itu album, program, dan pengurusnya bisa diubah, ditambah, atau dihapus.
+- **Album kegiatan**: di tab Galeri, isi kolom "Album / kegiatan". Foto dengan nama album yang sama dikelompokkan. Program kerja bisa ditautkan ke album lewat kolom Album.
+- **Pengurus per bidang**: isi nama bidang, jabatan (Kepala, Staf, dst.), kelas, dan foto. Foto poster tim bisa diisi di kolom foto tim.
+- **Video**: tab Video bisa memakai tautan YouTube/Instagram atau unggah file (maks 45 MB, thumbnail dibuat otomatis, bisa diganti).
+- **Konfirmasi**: menyimpan perubahan, menghapus, dan Jadikan arsip (harus mengetik ARSIPKAN) selalu meminta konfirmasi.
+- Nama bertanda "(contoh)" adalah data sementara, ganti dengan data asli.

@@ -261,6 +261,7 @@ button.chip:hover{background:var(--yellow);color:#0d0d0d;transform:translateY(-2
 .vc{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:grid}
 .vp,.vp-on{position:relative;width:100%;border:0;padding:0;cursor:pointer;display:grid;place-items:center;color:#fff;aspect-ratio:16/9;background:#111 var(--img) center/cover}
 .vc.ig .vp,.vc.ig .vp-on{aspect-ratio:4/5;background:linear-gradient(135deg,#f9ce34,#ee2a7b 55%,#6228d7)}
+.vc.ig .vp.has{background:#111 var(--img) center/cover}.vc.ig .vp.has::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.35))}.vc.ig .vp.has .vplay,.vc.ig .vp.has em{z-index:1}
 .vc.ig .vp-on{aspect-ratio:auto;height:480px;background:#fff}
 .vp-on iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vplay{width:68px;height:68px;border-radius:50%;background:rgba(0,0,0,.62);display:grid;place-items:center;transition:transform .25s,background .25s}

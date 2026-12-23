@@ -193,18 +193,18 @@
     agenda: { nama: 'Agenda', judul: 'nama', f: [['nama', 'Nama kegiatan', 'text', 1], ['tanggal', 'Tanggal dan jam mulai (WIB)', 'datetime', 1], ['selesai', 'Tanggal selesai (opsional, untuk kegiatan beberapa hari)', 'dateopt'], ['lokasi', 'Lokasi', 'combo', 0, LOK], ['peta', 'Tautan Google Maps lokasi (opsional)', 'text'], ['kategori', 'Kategori', 'combo', 0, ['Olahraga', 'Seni', 'Rapat', 'Lomba', 'Sosial', 'Internal', 'MPLS', 'Rekrutmen']], ['pj', 'Penanggung jawab', 'combo', 0, bidangNama], ['deskripsi', 'Deskripsi', 'area']] },
     berita: { nama: 'Berita', judul: 'judul', atas: 1, f: [['judul', 'Judul berita', 'text', 1], ['tanggal', 'Tanggal', 'date', 1], ['kategori', 'Kategori', 'combo', 0, ['Pengumuman', 'Kegiatan', 'Prestasi', 'Lomba', 'Informasi', 'Sosial', 'Internal']], ['penulis', 'Penulis', 'combo', 0, bidangNama], ['foto', 'Foto utama', 'image', 1], ['galeri', 'Foto tambahan (galeri berita)', 'images'], ['ringkas', 'Ringkasan singkat (tampil juga di pratinjau tautan)', 'area', 1], ['isi', 'Isi berita (pisahkan paragraf dengan baris kosong)', 'paras', 1]] },
     riwayat: { nama: 'Riwayat', judul: 'nama', atas: 1, f: [['nama', 'Nama kegiatan', 'text', 1], ['tanggal', 'Tanggal', 'date'], ['kategori', 'Kategori', 'combo', 1, ['Internal', 'Lomba', 'Sosial', 'Prestasi']], ['foto', 'Foto sampul', 'image', 1], ['fotos', 'Semua foto dokumentasi', 'images'], ['desc', 'Keterangan', 'area']] },
-    galeri: { nama: 'Galeri', judul: 'title', atas: 1, f: [['title', 'Judul foto', 'text', 1], ['kategori', 'Kategori', 'combo', 1, ['Pengurus', 'MPLS', 'Rekrutmen', 'Sosial', 'Prestasi', 'Kegiatan', 'Lomba']], ['src', 'Foto', 'image', 1], ['desc', 'Keterangan', 'text']] },
+    galeri: { nama: 'Galeri', judul: 'title', atas: 1, f: [['title', 'Judul foto', 'text', 1], ['kategori', 'Album / kegiatan (pilih, atau tulis nama kegiatan baru)', 'combo', 1, ['Pengurus', 'MPLS', 'Rekrutmen', 'Sosial', 'Prestasi', 'Kegiatan', 'Lomba']], ['src', 'Foto', 'image', 1], ['desc', 'Keterangan', 'text']] },
     ekskul: { nama: 'Ekskul', judul: 'nama', f: [['nama', 'Nama ekskul', 'text', 1], ['kategori', 'Kategori', 'combo', 0, ['Kepramukaan', 'Sosial', 'Kedisiplinan', 'Olahraga', 'Seni', 'Teknologi dan Kreatif', 'Keagamaan']], ['desc', 'Deskripsi singkat', 'area'], ['pembina', 'Pembina', 'text'], ['hari', 'Hari latihan', 'days'], ['jam', 'Jam', 'combo', 0, JAMP], ['tempat', 'Tempat', 'combo', 0, LOK], ['kegiatan', 'Kegiatan (satu per baris)', 'lines']] },
-    proker: { nama: 'Program kerja', judul: 'nama', f: [['nama', 'Nama program', 'text', 1], ['bidang', 'Bidang', 'select'], ['waktu', 'Waktu pelaksanaan', 'combo', 0, ['Semester 1', 'Semester 2', 'Setiap bulan', 'Sepanjang tahun', 'Akhir semester']], ['desc', 'Deskripsi', 'area'], ['sasaran', 'Sasaran', 'combo', 0, ['Seluruh warga SMKN 1 Sintang', 'Pengurus OSIS', 'Siswa kelas X', 'Siswa kelas XI', 'Siswa kelas XII']], ['status', 'Status', 'combo', 0, ['Rencana', 'Berjalan', 'Selesai']], ['langkah', 'Langkah pelaksanaan (satu per baris)', 'lines']] },
+    proker: { nama: 'Program kerja', judul: 'nama', f: [['nama', 'Nama program', 'text', 1], ['bidang', 'Bidang', 'select'], ['waktu', 'Waktu pelaksanaan', 'combo', 0, ['Semester 1', 'Semester 2', 'Setiap bulan', 'Sepanjang tahun', 'Akhir semester']], ['desc', 'Deskripsi', 'area'], ['sasaran', 'Sasaran', 'combo', 0, ['Seluruh warga SMKN 1 Sintang', 'Pengurus OSIS', 'Siswa kelas X', 'Siswa kelas XI', 'Siswa kelas XII']], ['status', 'Status', 'combo', 0, ['Rencana', 'Berjalan', 'Selesai']], ['langkah', 'Langkah pelaksanaan (satu per baris)', 'lines'], ['foto', 'Foto utama kegiatan', 'image'], ['galeri', 'Foto kegiatan lainnya', 'images'], ['album', 'Terhubung ke album foto (tulis nama album, opsional)', 'text']] },
     lomba: { nama: 'Lomba', judul: 'nama', f: [['nama', 'Nama lomba', 'text', 1], ['tingkat', 'Tingkat', 'combo', 0, ['Sekolah', 'Kabupaten', 'Provinsi', 'Nasional']], ['tutup', 'Pendaftaran ditutup (WIB)', 'datetime', 1], ['hadiah', 'Hadiah', 'text'], ['desc', 'Deskripsi', 'area'], ['syarat', 'Persyaratan (satu per baris)', 'lines'], ['formulir', 'Formulir fisik untuk diunduh (PDF atau Word, maks 10 MB)', 'doc'], ['tautanKumpul', 'Tautan pengumpulan lain (Google Drive / Form, opsional)', 'text'], ['pertanyaan', 'Pertanyaan formulir pendaftaran', 'qb']] },
-    pengurus: { nama: 'Pengurus', judul: 'nama', f: [['bidang', 'Bidang', 'select', 1], ['nama', 'Nama lengkap', 'text', 1], ['jabatan', 'Jabatan', 'combo', 1, ['Ketua', 'Wakil Ketua', 'Sekretaris', 'Bendahara', 'Koordinator', 'Anggota']], ['kelas', 'Kelas / jurusan', 'text'], ['foto', 'Foto', 'image']] },
+    pengurus: { nama: 'Pengurus', judul: 'nama', f: [['bidang', 'Bidang', 'select', 1], ['nama', 'Nama lengkap', 'text', 1], ['jabatan', 'Jabatan', 'combo', 1, ['Ketua', 'Wakil Ketua', 'Sekretaris', 'Bendahara', 'Koordinator', 'Anggota']], ['kelas', 'Kelas / jurusan', 'text'], ['foto', 'Foto', 'image'], ['fotoTim', 'Foto tim bidang (opsional, cukup isi di satu anggota)', 'image']] },
     bidang: { nama: 'Bidang', judul: 'nama', noAdd: 1, noDel: 1, f: [['tab', 'Nama pendek (untuk tab)', 'text', 1], ['nama', 'Nama lengkap bidang', 'text', 1], ['deskripsi', 'Deskripsi bidang', 'area', 1], ['foto', 'Foto tim bidang', 'image']] },
-    video: { nama: 'Video', judul: 'judul', atas: 1, f: [['judul', 'Judul video', 'text', 1], ['tipe', 'Platform', 'combo', 1, ['YouTube', 'Instagram']], ['url', 'Tautan video (tempel dari YouTube atau Instagram)', 'text', 1], ['ket', 'Keterangan singkat', 'text']] },
-    arsip: { nama: 'Arsip Kabinet', judul: 'nama', atas: 1, f: [['nama', 'Nama kabinet', 'text', 1], ['masa', 'Masa bakti (contoh: 2025/2026)', 'text', 1], ['slogan', 'Slogan / tema', 'text'], ['ketua', 'Ketua OSIS', 'text', 1], ['wakil', 'Wakil Ketua', 'text'], ['foto', 'Foto sampul / seluruh pengurus', 'image', 1], ['deskripsi', 'Cerita singkat kabinet', 'area'], ['pencapaian', 'Pencapaian (satu per baris)', 'lines'], ['unggulan', 'Program unggulan (satu per baris)', 'lines'], ['inti', 'Pengurus inti (satu per baris, contoh: Sekretaris: Nama)', 'lines'], ['galeri', 'Galeri foto kegiatan', 'images'], ['video', 'Video (tautan YouTube atau Instagram, satu per baris)', 'lines'], ['tautan', 'Tautan dokumentasi (opsional)', 'text']] },
+    video: { nama: 'Video', judul: 'judul', atas: 1, f: [['judul', 'Judul video', 'text', 1], ['ket', 'Keterangan singkat', 'text'], ['url', 'Tautan video (YouTube atau Instagram). Kosongkan jika mengunggah file.', 'text'], ['file', 'Atau unggah file video dari perangkat (MP4, maksimal 45 MB)', 'vid'], ['thumb', 'Thumbnail / gambar sampul (dibuat otomatis dari file video; untuk Instagram sebaiknya unggah sendiri)', 'image'], ['album', 'Masuk ke album kegiatan (khusus arsip kabinet, opsional)', 'text']] },
+    arsip: { nama: 'Arsip Kabinet', judul: 'nama', atas: 1, f: [['nama', 'Nama kabinet', 'text', 1], ['masa', 'Masa bakti (contoh: 2025/2026)', 'text', 1], ['slogan', 'Slogan / tema', 'text'], ['ketua', 'Ketua OSIS', 'text', 1], ['wakil', 'Wakil Ketua', 'text'], ['foto', 'Foto sampul / seluruh pengurus', 'image', 1], ['deskripsi', 'Cerita singkat kabinet', 'area'], ['pencapaian', 'Pencapaian (satu per baris)', 'lines'], ['tautan', 'Tautan dokumentasi (opsional)', 'text']] },
     pengaturan: { nama: 'Pengaturan situs', judul: 'namaKabinet', tunggal: 1, f: [['heroJ1', 'Beranda: judul baris 1', 'text'], ['heroJ2', 'Beranda: judul baris 2 (berwarna emas)', 'text'], ['heroJ3', 'Beranda: judul baris 3', 'text'], ['heroLead', 'Beranda: kalimat pengantar', 'area'], ['namaKabinet', 'Nama kabinet', 'text', 1], ['masaBakti', 'Masa bakti', 'text', 1], ['makna', 'Makna kabinet', 'area'], ['komitmen', 'Komitmen kabinet', 'area'], ['telepon', 'Telepon / WhatsApp', 'text'], ['jam', 'Jam layanan', 'text'], ['alamat', 'Alamat', 'area'], ['lokasiPeta', 'Nama tempat di Google Maps (untuk peta)', 'text'], ['email', 'Email OSIS', 'text'], ['instagram', 'Instagram (username)', 'text'], ['tiktok', 'TikTok (username)', 'text'], ['youtube', 'Tautan YouTube', 'text'], ['linktree', 'Tautan Linktree / kumpulan tautan', 'text']] }
   };
   var jenis = 'agenda', rows = [], cari = '', grid = false, kab = null, arsipList = [];
-  var KAB_JENIS = ['agenda', 'berita', 'riwayat', 'galeri', 'proker', 'pengurus'], BAWA = ['agenda', 'berita', 'riwayat', 'galeri', 'proker'];
+  var KAB_JENIS = ['agenda', 'berita', 'riwayat', 'galeri', 'proker', 'pengurus', 'video'], BAWA = ['agenda', 'berita', 'riwayat', 'galeri', 'proker'];
   function kf(q) { return kab ? q.eq('kabinet', kab) : q.is('kabinet', null); }
   function bidangDari(id) { var b = (D.bidang || []).filter(function (x) { return x.id === id; })[0]; return b ? b.tab : id || ''; }
   function sub(r) { var d = r.data; if (jenis === 'pengurus') return bidangDari(d.bidang) + ' \u00B7 ' + (d.jabatan || ''); if (jenis === 'bidang') return d.tab || ''; if (jenis === 'pengaturan') return 'Beranda, kontak, kabinet, media sosial'; var tg = parseTgl(d.tanggal) && /^\d{4}-/.test(d.tanggal) ? fmtTgl(parseTgl(d.tanggal)) : d.tanggal; return [d.kategori, tg].filter(Boolean).join(' \u00B7 ') || d.hari || d.waktu || ''; }
@@ -216,15 +216,43 @@
       arsipList = (ar.data || []);
       if (kab && !arsipList.some(function (a) { return a.data.id === kab; })) kab = null;
       var tabs = Object.keys(SK).filter(function (j) { return !kab || KAB_JENIS.indexOf(j) > -1; });
-      var ak = arsipList.filter(function (a) { return a.data.id; });
-      pane.innerHTML = '<div class="kabbar"><label>Kelola konten kabinet<select id="kb"><option value="">Kabinet aktif: ' + esc((D.kabinet && D.kabinet.nama) || '') + ' ' + esc(D.masaBakti || '') + '</option>' + ak.map(function (a) { return '<option value="' + esc(a.data.id) + '"' + (a.data.id === kab ? ' selected' : '') + '>Arsip: ' + esc(a.data.nama) + ' (' + esc(a.data.masa || '') + ')</option>'; }).join('') + '</select></label>' +
-        (kab ? '<button type="button" id="kbe">Ubah data kabinet ini</button><span class="meta2">Isi di sini tampil di halaman Arsip Kabinet, bukan di beranda.</span>' : '<button type="button" id="kba" class="pri">Jadikan arsip</button><span class="meta2">Kabinet sudah selesai? Simpan semuanya ke arsip dan mulai kabinet baru.</span>') + '</div>' +
+      var ak = arsipList.filter(function (a) { return a.data.id; }), statik = ((D._asli && D._asli.arsip) || []).filter(function (a) { return !arsipList.some(function (x) { return x.data.id === a.id; }); });
+      pane.innerHTML = '<div class="kabbar"><label>Kelola konten kabinet<select id="kb"><option value="">Kabinet aktif: ' + esc((D.kabinet && D.kabinet.nama) || '') + ' ' + esc(D.masaBakti || '') + '</option>' + ak.map(function (a) { return '<option value="' + esc(a.data.id) + '"' + (a.data.id === kab ? ' selected' : '') + '>Arsip: ' + esc(a.data.nama) + ' (' + esc(a.data.masa || '') + ')</option>'; }).join('') + statik.map(function (a) { return '<option value="~' + esc(a.id) + '">Arsip bawaan: ' + esc(a.nama) + ' (' + esc(a.masa || '') + ') \u2014 salin dulu</option>'; }).join('') + '</select></label>' +
+        (kab ? '<button type="button" id="kbe" class="kbtn">' + IKON_EDIT + 'Ubah data kabinet ini</button><span class="meta2">Isi di sini tampil di halaman Arsip Kabinet, bukan di beranda.</span>' : '<button type="button" id="kba" class="kbtn pri">' + IKON_ARSIP + 'Jadikan arsip</button><span class="meta2">Kabinet sudah selesai? Simpan semuanya ke arsip dan mulai kabinet baru.</span>') + '</div>' +
         '<div class="tabs" id="jt">' + tabs.map(function (j) { return '<button type="button" data-j="' + j + '" class="' + (j === jenis ? 'on' : '') + '">' + SK[j].nama + '</button>'; }).join('') + '</div><div id="kl"><p class="empty">Memuat...</p></div>';
       pane.querySelector('#jt').addEventListener('click', function (e) { var b = e.target.closest('[data-j]'); if (b) { jenis = b.dataset.j; cari = ''; konten(); } });
-      pane.querySelector('#kb').addEventListener('change', function (e) { kab = e.target.value || null; cari = ''; if (kab && KAB_JENIS.indexOf(jenis) < 0) jenis = 'agenda'; konten(); });
+      pane.querySelector('#kb').addEventListener('change', function (e) { if (/^~/.test(e.target.value)) return salinArsip(e.target.value.slice(1)); kab = e.target.value || null; cari = ''; if (kab && KAB_JENIS.indexOf(jenis) < 0) jenis = 'agenda'; konten(); });
       var be = pane.querySelector('#kbe'); if (be) be.addEventListener('click', function () { var a = arsipList.filter(function (x) { return x.data.id === kab; })[0]; if (a) { var j0 = jenis; jenis = 'arsip'; var kb0 = kab; kab = null; sb.from('osis_konten').select('*').eq('id', a.id).then(function (r) { rows = r.data || []; form(rows[0], function () { jenis = j0; kab = kb0; konten(); }); }); } });
       var ba = pane.querySelector('#kba'); if (ba) ba.addEventListener('click', arsipkan);
       kf(sb.from('osis_konten').select('*').eq('jenis', jenis)).order('urut').then(function (r) { rows = r.data || []; daftar(); });
+    });
+  }
+  var IKON_ARSIP = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"/></svg>';
+  var IKON_EDIT = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
+  /* salin arsip bawaan (dari data.js) ke database supaya bisa dikelola lewat Admin */
+  function salinArsip(id) {
+    var a = ((D._asli && D._asli.arsip) || []).filter(function (x) { return x.id === id; })[0]; if (!a) return konten();
+    var nf = 0, np = 0; (a.album || []).forEach(function (al) { nf += (al.foto || []).length; }); (a.struktur || []).forEach(function (g) { np += g.anggota.length; });
+    UI.konfirmasi('Salin "' + a.nama + '" ke database?', 'Isinya (' + (a.album || []).length + ' album, ' + nf + ' foto, ' + (a.program || []).length + ' program, ' + np + ' pengurus) disalin agar bisa kamu ubah, tambah, atau hapus. Tampilan di website tidak berubah.', { ya: 'Ya, salin' }).then(function (y) {
+      if (!y) return konten();
+      var head = Object.assign({}, a); ['album', 'program', 'struktur', 'video', 'unggulan', 'inti', 'galeri'].forEach(function (k) { delete head[k]; });
+      var rows = [], jd = {}; (a.album || []).forEach(function (al) { jd[al.id] = al.judul; });
+      function add(j, d) { Object.keys(d).forEach(function (k) { if (d[k] === '' || d[k] === undefined) delete d[k]; }); rows.push({ jenis: j, urut: (rows.length + 1) * 10, data: d, kabinet: id }); }
+      (a.album || []).forEach(function (al) {
+        (al.foto || []).forEach(function (f, i) { add('galeri', { title: al.judul + ' (' + (i + 1) + ')', kategori: al.judul, src: f, desc: i ? '' : (al.ket || '') }); });
+        (al.video || []).forEach(function (v) { add('video', Object.assign({}, v, { album: al.judul })); });
+      });
+      (a.video || []).forEach(function (v) { add('video', typeof v === 'string' ? { judul: 'Video', url: v, tipe: /youtu/i.test(v) ? 'YouTube' : 'Instagram' } : Object.assign({}, v)); });
+      (a.program || []).forEach(function (p) { add('proker', { nama: p.nama, waktu: p.waktu || '', desc: p.ket || '', album: jd[p.album] || '' }); });
+      (a.struktur || []).forEach(function (g) { g.anggota.forEach(function (m, i) { add('pengurus', { bidang: g.nama, nama: m.nama, jabatan: m.jabatan, kelas: m.kelas || '', foto: m.foto || '', fotoTim: i ? '' : (g.foto || '') }); }); });
+      var u0 = arsipList.length ? Math.max.apply(null, arsipList.map(function (x) { return x.urut || 10; })) + 10 : 10;
+      sb.from('osis_konten').insert({ jenis: 'arsip', urut: u0, data: head }).then(function (r1) {
+        if (r1.error) return UI.gagal('Gagal menyalin', r1.error.message);
+        return sb.from('osis_konten').insert(rows).then(function (r2) {
+          if (r2.error) return UI.gagal('Sebagian gagal disalin', r2.error.message);
+          kab = id; jenis = 'agenda'; UI.sukses('Berhasil disalin', 'Sekarang kamu bisa mengelola isi arsip ini.').then(function () { konten(); });
+        });
+      });
     });
   }
   /* jadikan arsip: simpan kabinet yang sedang berjalan sebagai arsip, lalu mulai kabinet baru */
@@ -232,19 +260,31 @@
     var bph = (D.bidang || [])[0], ang = (bph && bph.anggota) || [], ket = '', wak = '';
     ang.forEach(function (a) { if (/^ketua$/i.test(a.jabatan)) ket = a.nama; if (/^wakil/i.test(a.jabatan)) wak = a.nama; });
     var nm = (D.kabinet && D.kabinet.nama) || '', ms = String(D.masaBakti || '').replace(/^Masa bakti\s*/i, '');
-    var m = overlay('idet arsipk', '<h3>Jadikan arsip</h3><p class="meta2">Agenda, berita, riwayat, galeri, dan program kerja kabinet ini dipindah ke arsip. Daftar pengurus disalin (tetap tampil sampai kamu menggantinya). Periksa data berikut:</p>' +
-      '<div class="ctl"><input data-a="nama" value="' + esc(nm) + '" placeholder="Nama kabinet" maxlength="80"><input data-a="masa" value="' + esc(ms) + '" placeholder="Masa bakti, contoh 2026/2027" maxlength="20"><input data-a="slogan" placeholder="Slogan / tema (opsional)" maxlength="120"><input data-a="ketua" value="' + esc(ket) + '" placeholder="Ketua OSIS" maxlength="80"><input data-a="wakil" value="' + esc(wak) + '" placeholder="Wakil Ketua (opsional)" maxlength="80"></div>' +
-      '<div class="ui-btn"><button type="button" class="ui-b" data-x>Batal</button><button type="button" class="ui-b utama" data-go>Jadikan arsip</button></div>');
+    var JN = [['agenda', 'Agenda'], ['berita', 'Berita'], ['riwayat', 'Riwayat'], ['galeri', 'Foto galeri'], ['proker', 'Program kerja'], ['pengurus', 'Pengurus']];
+    var m = overlay('idet arsipk', '<h3>' + IKON_ARSIP + ' Jadikan arsip</h3><p class="meta2">Kabinet <b>' + esc(nm) + ' ' + esc(ms) + '</b> selesai dan disimpan ke halaman <b>Arsip Kabinet</b>. Beranda dan halaman kegiatan lalu siap diisi kabinet baru.</p>' +
+      '<h4 class="as-h">Yang akan dipindahkan</h4><div class="as-sum" id="asum">' + JN.map(function (j) { return '<div data-j="' + j[0] + '"><b>\u2026</b><small>' + j[1] + '</small></div>'; }).join('') + '</div>' +
+      '<ul class="as-how"><li><b>Dipindah ke arsip:</b> agenda, berita, riwayat, foto galeri, dan program kerja. Setelah itu halaman-halamannya kosong sampai kamu mengisi yang baru.</li><li><b>Disalin:</b> daftar pengurus (tetap tampil di beranda sampai kamu menggantinya).</li><li><b>Tidak berubah:</b> pengaturan situs, bidang, ekskul, lomba, video, dan kotak masuk.</li></ul>' +
+      '<h4 class="as-h">Data kabinet untuk arsip</h4><div class="ctl as-f"><label>Nama kabinet<input data-a="nama" value="' + esc(nm) + '" maxlength="80"></label><label>Masa bakti<input data-a="masa" value="' + esc(ms) + '" placeholder="contoh 2026/2027" maxlength="20"></label><label>Slogan / tema (opsional)<input data-a="slogan" maxlength="120"></label><label>Ketua OSIS<input data-a="ketua" value="' + esc(ket) + '" maxlength="80"></label><label>Wakil Ketua (opsional)<input data-a="wakil" value="' + esc(wak) + '" maxlength="80"></label>' +
+      '<label class="w2">Cerita singkat kabinet<textarea data-a="deskripsi" rows="3" maxlength="800">' + esc((D.kabinet && D.kabinet.makna) || '') + '</textarea></label><label class="w2">Pencapaian (satu per baris, opsional)<textarea data-a="pencapaian" rows="3" placeholder="Juara 1 lomba ...\nPenghargaan ..."></textarea></label></div>' +
+      ((D.kabinet && D.kabinet.foto) ? '<div class="as-cov"><img src="' + esc(OSISU.abs(D.kabinet.foto)) + '" alt=""><span>Foto sampul arsip: foto seluruh pengurus saat ini. Bisa diganti nanti lewat Ubah data kabinet ini.</span></div>' : '') +
+      '<label class="as-chk"><input type="checkbox" data-a="salin" checked> Salin juga daftar pengurus ke arsip</label>' +
+      '<div class="as-warn"><p><b>Tindakan penting.</b> Pemindahan ini tidak bisa dibatalkan dengan satu klik. Ketik <b>ARSIPKAN</b> untuk melanjutkan.</p><input data-a="konfirm" placeholder="Ketik ARSIPKAN" autocomplete="off"></div>' +
+      '<div class="ui-btn"><button type="button" class="ui-b" data-x>Batal</button><button type="button" class="ui-b utama" data-go disabled>Jadikan arsip</button></div>');
+    sb.from('osis_konten').select('jenis').is('kabinet', null).in('jenis', JN.map(function (j) { return j[0]; })).then(function (r) {
+      var c = {}; (r.data || []).forEach(function (x) { c[x.jenis] = (c[x.jenis] || 0) + 1; });
+      m.querySelectorAll('#asum [data-j]').forEach(function (e) { var n = c[e.dataset.j] || 0; e.querySelector('b').textContent = n; e.classList.toggle('nol', !n); });
+    });
+    var go = m.querySelector('[data-go]'), kf2 = m.querySelector('[data-a=konfirm]');
+    kf2.addEventListener('input', function () { go.disabled = kf2.value.trim().toUpperCase() !== 'ARSIPKAN'; });
     m.querySelector('[data-x]').addEventListener('click', function () { m.close(); });
-    m.querySelector('[data-go]').addEventListener('click', function () {
-      var v = {}; m.querySelectorAll('[data-a]').forEach(function (i) { v[i.dataset.a] = i.value.trim(); });
+    go.addEventListener('click', function () {
+      var v = {}; m.querySelectorAll('[data-a]').forEach(function (i) { v[i.dataset.a] = i.type === 'checkbox' ? i.checked : i.value.trim(); });
       if (!v.nama || !v.masa || !v.ketua) return UI.gagal('Data belum lengkap', 'Nama kabinet, masa bakti, dan ketua wajib diisi.');
       var id = slugf(v.nama + ' ' + v.masa.replace('/', '-'), 60);
-      if (arsipList.some(function (a) { return a.data.id === id; })) return UI.gagal('Arsip sudah ada', 'Sudah ada arsip dengan nama dan masa bakti yang sama. Ubah salah satunya.');
-      UI.konfirmasi('Yakin menjadikan arsip?', 'Beranda dan halaman agenda, berita, riwayat, galeri, serta program kerja akan kosong sampai kamu mengisi yang baru. Tindakan ini tidak mudah dibatalkan.', { ya: 'Ya, jadikan arsip', bahaya: true }).then(function (y) {
-        if (!y) return; var go = m.querySelector('[data-go]'); go.disabled = true; go.textContent = 'Memproses...';
-        var inti = ang.map(function (a) { return a.jabatan + ': ' + a.nama; });
-        var data = { id: id, nama: v.nama, masa: v.masa, slogan: v.slogan, ketua: v.ketua, wakil: v.wakil, foto: (D.kabinet && D.kabinet.foto) || '', deskripsi: (D.kabinet && D.kabinet.makna) || '', pencapaian: [], unggulan: (D.proker || []).slice(0, 8).map(function (p) { return p.nama; }), inti: inti, galeri: [], tautan: '' };
+      if (arsipList.some(function (a) { return a.data.id === id; }) || ((D._asli && D._asli.arsip) || []).some(function (a) { return a.id === id; })) return UI.gagal('Arsip sudah ada', 'Sudah ada arsip dengan nama dan masa bakti yang sama. Ubah salah satunya.');
+      UI.konfirmasi('Yakin menjadikan "' + v.nama + ' ' + v.masa + '" arsip?', 'Agenda, berita, riwayat, galeri, dan program kerja akan dipindah ke arsip. Beranda dan halaman kegiatan kosong sampai kamu mengisi yang baru. Tindakan ini tidak mudah dibatalkan.', { ya: 'Ya, jadikan arsip', bahaya: true }).then(function (y) {
+        if (!y) return; go.disabled = true; go.textContent = 'Memproses...';
+        var data = { id: id, nama: v.nama, masa: v.masa, slogan: v.slogan, ketua: v.ketua, wakil: v.wakil, foto: (D.kabinet && D.kabinet.foto) || '', deskripsi: v.deskripsi, pencapaian: v.pencapaian ? v.pencapaian.split('\n').map(function (x) { return x.trim(); }).filter(Boolean) : [], tautan: '' };
         var gagal = function (e) { go.disabled = false; go.textContent = 'Jadikan arsip'; UI.gagal('Gagal mengarsipkan', (e && e.message) || 'Coba lagi.'); };
         var u0 = arsipList.length ? Math.min.apply(null, arsipList.map(function (a) { return a.urut || 10; })) : 20;
         sb.from('osis_konten').insert({ jenis: 'arsip', urut: u0 - 10, data: data }).then(function (r1) {
@@ -252,7 +292,7 @@
           return sb.from('osis_konten').update({ kabinet: id }).is('kabinet', null).in('jenis', BAWA).then(function (r2) {
             if (r2.error) return gagal(r2.error);
             return sb.from('osis_konten').select('jenis,urut,data,aktif').is('kabinet', null).eq('jenis', 'pengurus').then(function (r3) {
-              var cp = (r3.data || []).map(function (x) { return { jenis: 'pengurus', urut: x.urut, data: x.data, aktif: x.aktif, kabinet: id }; });
+              var cp = v.salin ? (r3.data || []).map(function (x) { return { jenis: 'pengurus', urut: x.urut, data: x.data, aktif: x.aktif, kabinet: id }; }) : [];
               return (cp.length ? sb.from('osis_konten').insert(cp) : Promise.resolve({})).then(function () {
                 return sb.from('osis_konten').select('id,data').is('kabinet', null).eq('jenis', 'pengaturan').then(function (r4) {
                   var p = (r4.data || [])[0], kos = BAWA.slice();
@@ -266,6 +306,7 @@
       });
     });
   }
+
   function daftar() {
     var S = SK[jenis], kl = document.getElementById('kl'), asli = kab ? [] : ((D._asli && D._asli[D.JENIS[jenis]]) || []);
     if (S.tunggal) {
@@ -277,7 +318,7 @@
       (rows.length ? '<div class="ksr"><input type="search" id="ks" placeholder="Cari ' + esc(S.nama.toLowerCase()) + '..." value="' + esc(cari) + '" data-nova><button type="button" id="gv" class="' + (grid ? 'on' : '') + '">' + (grid ? 'Tampilan daftar' : 'Tampilan kotak') + '</button></div>' : '') +
       '<div class="klist' + (grid ? ' kgrid' : '') + '">' + (vis.length ? vis.map(function (o) {
         var r = o.r, i = o.i;
-        return '<article class="rowc kr' + (r.aktif ? '' : ' off') + '" data-idx="' + i + '">' + thumb(r.data) + '<div class="krt"><b>' + esc(r.data[S.judul] || '(tanpa judul)') + '</b><span class="meta2">' + esc(sub(r)) + (r.aktif ? '' : ' \u00B7 DISEMBUNYIKAN') + '</span></div><div class="act"><button type="button" data-up ' + (i && !q ? '' : 'disabled') + ' aria-label="Naikkan">\u25B2</button><button type="button" data-dn ' + (i < rows.length - 1 && !q ? '' : 'disabled') + ' aria-label="Turunkan">\u25BC</button>' + (jenis === 'agenda' || jenis === 'berita' ? '<button type="button" data-pos>Poster</button>' : '') + '<button type="button" data-ed>Ubah</button><button type="button" data-vis>' + (r.aktif ? 'Sembunyikan' : 'Tampilkan') + '</button>' + (S.noDel ? '' : '<button type="button" class="del" data-del>Hapus</button>') + '</div></article>'; }).join('') : '<p class="empty">' + (rows.length ? 'Tidak ada yang cocok dengan pencarian.' : 'Belum ada ' + esc(S.nama.toLowerCase()) + ' di database. Website memakai data bawaan. Klik "Isi dari data awal" untuk memindahkannya ke sini agar bisa diedit' + (S.noAdd ? '.' : ', atau langsung tambah baru.') + '</p>') + '</div>');
+        return '<article class="rowc kr' + (r.aktif ? '' : ' off') + '" data-idx="' + i + '">' + thumb(r.data) + '<div class="krt"><b>' + esc(r.data[S.judul] || '(tanpa judul)') + '</b><span class="meta2">' + esc(sub(r)) + (r.aktif ? '' : ' \u00B7 DISEMBUNYIKAN') + '</span></div><div class="act"><button type="button" data-up ' + (i && !q ? '' : 'disabled') + ' aria-label="Naikkan">\u25B2</button><button type="button" data-dn ' + (i < rows.length - 1 && !q ? '' : 'disabled') + ' aria-label="Turunkan">\u25BC</button>' + (jenis === 'agenda' || jenis === 'berita' ? '<button type="button" data-pos>Poster</button>' : '') + '<button type="button" data-ed>Ubah</button><button type="button" data-vis>' + (r.aktif ? 'Sembunyikan' : 'Tampilkan') + '</button>' + (S.noDel ? '' : '<button type="button" class="del" data-del>Hapus</button>') + '</div></article>'; }).join('') : '<p class="empty">' + (rows.length ? 'Tidak ada yang cocok dengan pencarian.' : 'Belum ada ' + esc(S.nama.toLowerCase()) + ' ' + (kab ? 'untuk kabinet ini. Klik "Tambah" untuk mengisi.' : 'di database. Website memakai data bawaan. Klik "Isi dari data awal" untuk memindahkannya ke sini agar bisa diedit' + (S.noAdd ? '.' : ', atau langsung tambah baru.')) + '</p>') + '</div>');
     var tb = document.getElementById('tb'); if (tb) tb.addEventListener('click', function () { form(null); });
     var ks = document.getElementById('ks'); if (ks) ks.addEventListener('input', function () { cari = ks.value; var p = ks.selectionStart; daftar(); var n = document.getElementById('ks'); n.focus(); n.setSelectionRange(p, p); });
     var gv = document.getElementById('gv'); if (gv) gv.addEventListener('click', function () { grid = !grid; daftar(); });
@@ -323,10 +364,42 @@
     });
   }
 
+  function posterDari(file) {
+    return new Promise(function (ok) {
+      var v = document.createElement('video'), u = URL.createObjectURL(file), done = function (b) { URL.revokeObjectURL(u); ok(b); };
+      v.muted = true; v.playsInline = true; v.preload = 'metadata';
+      v.onloadeddata = function () { try { v.currentTime = Math.min(1, (v.duration || 1) / 2); } catch (e) { done(null); } };
+      v.onseeked = function () { try { var c = document.createElement('canvas'), z = Math.min(1, 720 / Math.max(v.videoWidth, v.videoHeight)); c.width = Math.round(v.videoWidth * z); c.height = Math.round(v.videoHeight * z); c.getContext('2d').drawImage(v, 0, 0, c.width, c.height); c.toBlob(done, 'image/jpeg', .8); } catch (e) { done(null); } };
+      v.onerror = function () { done(null); }; setTimeout(function () { done(null); }, 8000); v.src = u;
+    });
+  }
+  function uploadVideo(file) {
+    return new Promise(function (ok, no) {
+      if (!/^video\//.test(file.type) && !/\.(mp4|webm|mov|m4v)$/i.test(file.name)) return no({ message: 'Berkas harus berupa video (MP4 disarankan).' });
+      if (file.size > 45 * 1024 * 1024) return no({ message: 'Ukuran video maksimal 45 MB. Kompres dulu, atau pakai tautan YouTube/Instagram.' });
+      var ext = (file.name.split('.').pop() || 'mp4').toLowerCase().replace(/[^a-z0-9]/g, '') || 'mp4', base = 'video/' + (slugf(judulForm()) || slugf(String(file.name || '').replace(/\.[^.]+$/, '')) || 'video') + '-' + Math.random().toString(36).slice(2, 6);
+      sb.storage.from('osis-foto').upload(base + '.' + ext, file, { contentType: file.type || 'video/mp4' }).then(function (r) {
+        if (r.error) return no(r.error);
+        var url = sb.storage.from('osis-foto').getPublicUrl(base + '.' + ext).data.publicUrl;
+        posterDari(file).then(function (b) {
+          if (!b) return ok({ url: url });
+          sb.storage.from('osis-foto').upload(base + '.jpg', b, { contentType: 'image/jpeg' }).then(function (p) { ok({ url: url, poster: p.error ? '' : sb.storage.from('osis-foto').getPublicUrl(base + '.jpg').data.publicUrl }); }, function () { ok({ url: url }); });
+        });
+      }, no);
+    });
+  }
+
   /* formulir tambah/ubah */
   function seenVals(k) { var o = []; rows.forEach(function (r) { var v = r.data[k]; if (v && o.indexOf(v) < 0) o.push(v); }); return o; }
+  function skJ(j) {
+    var S = SK[j], tm = { galeri: 1 };
+    if (j === 'pengurus') S = Object.assign({}, S, { f: S.f.filter(function (f) { return kab || f[0] !== 'fotoTim'; }).map(function (f) { return f[0] === 'bidang' && kab ? ['bidang', 'Bidang (pilih atau ketik sendiri)', 'combo', 1, function () { return (D.bidang || []).map(function (b) { return b.nama; }); }] : f; }) });
+    if (j === 'proker' && !kab) S = Object.assign({}, S, { f: S.f.filter(function (f) { return f[0] !== 'album'; }) });
+    if (j === 'video' && !kab) S = Object.assign({}, S, { f: S.f.filter(function (f) { return f[0] !== 'album'; }) });
+    return S;
+  }
   function form(row, after) {
-    var S = SK[jenis], d = row ? row.data : {}, st = {}, has = !!(row && row.id);
+    var S = skJ(jenis), d = row ? row.data : {}, st = {}, has = !!(row && row.id);
     var m = document.createElement('div'); m.className = 'ui-ov on kf';
     var inner = S.f.map(function (f) {
       var k = f[0], t = f[2], v = d[k], req = f[3] ? ' required data-label="' + esc(f[1]) + '"' : '', lab = '<label for="f_' + k + '">' + esc(f[1]) + (f[3] ? ' *' : '') + '</label>';
@@ -353,6 +426,7 @@
       }
       if (t === 'image') { st[k] = v || ''; return lab + '<div class="img1" data-k="' + k + '"' + (f[3] ? ' data-req="1"' : '') + '><div class="pv"></div><input type="file" accept="image/*" hidden><button type="button" data-pick>Pilih foto</button><span class="hint"></span></div>'; }
       if (t === 'images') { st[k] = (v || []).slice(); return lab + '<div class="imgn" data-k="' + k + '"><div class="pvs"></div><input type="file" accept="image/*" multiple hidden><button type="button" data-pick>+ Tambah foto</button><span class="hint"></span></div>'; }
+      if (t === 'vid') { st[k] = { url: (d.tipe === 'File' && d.url) || '' }; return lab + '<div class="vid1" data-k="' + k + '"><div class="pv"></div><input type="file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" hidden><button type="button" data-pick>Pilih file video</button><button type="button" data-vidrm>Hapus file</button><span class="hint"></span></div>'; }
       if (t === 'doc') { st[k] = { url: v || '', nama: d[k + 'Nama'] || '' }; return lab + '<div class="doc1" data-k="' + k + '"><div class="pv"></div><input type="file" accept=".pdf,.doc,.docx,application/pdf" hidden><button type="button" data-pick>Pilih berkas</button><button type="button" data-docrm>Hapus berkas</button><span class="hint"></span></div>'; }
       if (t === 'qb') { st.q = JSON.parse(JSON.stringify(Array.isArray(v) && v.length ? v : BAWAAN_Q())); return lab + '<p class="hint2">Pertanyaan yang tampil di formulir pendaftaran pengunjung. Pertanyaan nama tidak bisa dihapus.</p><div class="qb" data-qb></div>'; }
       return lab + '<input id="f_' + k + '" name="' + k + '" type="text" value="' + esc(v || '') + '"' + req + ' maxlength="400">';
@@ -365,6 +439,7 @@
     function pv() {
       fm.querySelectorAll('.img1').forEach(function (b) { var k = b.dataset.k; b.querySelector('.pv').innerHTML = st[k] ? '<img src="' + esc(OSISU.abs(st[k])) + '" alt="">' : '<span>Belum ada foto</span>'; b.querySelector('[data-pick]').textContent = st[k] ? 'Ganti foto' : 'Pilih foto'; });
       fm.querySelectorAll('.imgn').forEach(function (b) { var k = b.dataset.k; b.querySelector('.pvs').innerHTML = st[k].map(function (u, i) { return '<div class="th"><img src="' + esc(OSISU.abs(u)) + '" alt=""><button type="button" data-rm="' + i + '" aria-label="Hapus foto">&times;</button></div>'; }).join(''); });
+      fm.querySelectorAll('.vid1').forEach(function (b) { var x = st[b.dataset.k]; b.querySelector('.pv').innerHTML = x.url ? '<video src="' + esc(x.url) + '" controls preload="metadata" playsinline></video>' : '<span>Belum ada file video</span>'; b.querySelector('[data-pick]').textContent = x.url ? 'Ganti file video' : 'Pilih file video'; b.querySelector('[data-vidrm]').hidden = !x.url; });
       fm.querySelectorAll('.doc1').forEach(function (b) { var k = b.dataset.k, x = st[k]; b.querySelector('.pv').innerHTML = x.url ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">\uD83D\uDCC4 ' + esc(x.nama || 'Lihat berkas') + '</a>' : '<span>Belum ada berkas</span>'; b.querySelector('[data-pick]').textContent = x.url ? 'Ganti berkas' : 'Pilih berkas'; b.querySelector('[data-docrm]').hidden = !x.url; });
     }
     pv();
@@ -391,6 +466,7 @@
     fm.addEventListener('click', function (e) {
       var pk = e.target.closest('[data-pick]'); if (pk) pk.parentNode.querySelector('input[type=file]').click();
       var rm = e.target.closest('[data-rm]'); if (rm) { st[rm.closest('.imgn').dataset.k].splice(+rm.dataset.rm, 1); pv(); }
+      var vr = e.target.closest('[data-vidrm]'); if (vr) { st[vr.closest('.vid1').dataset.k] = { url: '' }; pv(); }
       var dr = e.target.closest('[data-docrm]'); if (dr) { st[dr.closest('.doc1').dataset.k] = { url: '', nama: '' }; pv(); }
       var op = e.target.closest('[data-dpopen]');
       if (op) { var k = op.dataset.dpopen, pop = op.parentNode.querySelector('.dpop'), was = !pop.hidden; fm.querySelectorAll('.dpop').forEach(function (x) { x.hidden = true; }); if (!was) { dpPop(k); pop.hidden = false; } return; }
@@ -422,12 +498,14 @@
       if (t.dataset.qf === 'tipe') { st.q[+t.closest('.qi').dataset.i].tipe = t.value; qbDraw(); }
       if (t.type !== 'file') return; var box = t.closest('[data-k]'), k2 = box.dataset.k, hint = box.querySelector('.hint'), files = Array.prototype.slice.call(t.files); t.value = '';
       if (!files.length) return; hint.textContent = 'Mengunggah...';
+      if (box.classList.contains('vid1')) { hint.textContent = 'Mengunggah video, mohon tunggu...'; uploadVideo(files[0]).then(function (r) { st[k2] = { url: r.url }; if (r.poster && 'thumb' in st && !st.thumb) st.thumb = r.poster; hint.textContent = ''; pv(); }, function (er) { hint.textContent = ''; UI.gagal('Video gagal diunggah', (er && er.message) || 'Gunakan MP4, maksimal 45 MB.'); }); return; }
       if (box.classList.contains('doc1')) { uploadDoc(files[0]).then(function (u) { st[k2] = { url: u, nama: files[0].name }; hint.textContent = ''; pv(); }, function (er) { hint.textContent = ''; UI.gagal('Berkas gagal diunggah', (er && er.message) || 'Gunakan PDF atau Word, maksimal 10 MB.'); }); return; }
       Promise.all(files.map(upload)).then(function (urls) { if (box.classList.contains('img1')) st[k2] = urls[0]; else st[k2] = st[k2].concat(urls); hint.textContent = ''; pv(); }, function () { hint.textContent = ''; UI.gagal('Foto gagal diunggah', 'Pastikan berkas berupa gambar (JPG, PNG, atau WebP), lalu coba lagi.'); });
     });
     fm.addEventListener('submit', function (e) {
       e.preventDefault(); if (!UI.validasi(fm)) return;
       var miss = [];
+      if (jenis === 'video' && !fm.elements.url.value.trim() && !(st.file && st.file.url)) miss.push('Tautan video, atau unggah file video');
       fm.querySelectorAll('.img1[data-req]').forEach(function (b) { if (!st[b.dataset.k]) miss.push(b.previousElementSibling.textContent.replace(' *', '')); });
       S.f.forEach(function (f) {
         var k = f[0], t = f[2];
@@ -440,6 +518,7 @@
       S.f.forEach(function (f) {
         var k = f[0], t = f[2], el = fm.elements[k];
         if (t === 'image' || t === 'images') out[k] = st[k];
+        else if (t === 'vid') { if (st[k].url) out.url = st[k].url; }
         else if (t === 'doc') { out[k] = st[k].url; out[k + 'Nama'] = st[k].nama; }
         else if (t === 'qb') out.pertanyaan = st.q.map(function (x) { var r = { id: x.id, label: String(x.label).trim(), tipe: x.tipe, wajib: x.wajib ? 1 : 0 }; if (x.kunci) r.kunci = x.kunci; if (x.hint) r.hint = x.hint; if (['dropdown', 'pilihan', 'centang'].indexOf(x.tipe) > -1) r.opsi = x.opsi; return r; });
         else if (t === 'paras') out[k] = el.value.split(/\n\s*\n/).map(function (x) { return x.trim(); }).filter(Boolean);
@@ -451,14 +530,18 @@
         else if (t === 'datetime') out[k] = st[k].date ? isoTgl(st[k].date) + 'T' + pad(st[k].h) + ':' + pad(st[k].mi) + ':00+07:00' : '';
         else out[k] = el.value.trim();
       });
+      if (jenis === 'video') { out.tipe = st.file && st.file.url ? 'File' : /youtu/i.test(out.url) ? 'YouTube' : /instagram/i.test(out.url) ? 'Instagram' : /\.(mp4|webm|mov)/i.test(out.url) ? 'File' : (out.tipe || ''); delete out.file; if (!out.thumb) delete out.thumb; if (!out.album) delete out.album; }
       if (jenis === 'galeri' && out.src) delete out.foto;
       if (jenis === 'riwayat' && (!out.fotos || !out.fotos.length)) out.fotos = [out.foto];
       if (jenis === 'berita' && (!out.galeri || !out.galeri.length)) out.galeri = [out.foto];
       if (['agenda', 'berita', 'riwayat', 'lomba', 'arsip'].indexOf(jenis) > -1 && !out.id) out.id = slug(out[S.judul]);
-      var btn = fm.querySelector('[type=submit]'); btn.disabled = true; btn.textContent = 'Menyimpan...';
+      var btn = fm.querySelector('[type=submit]');
+      var simpan = function () { btn.disabled = true; btn.textContent = 'Menyimpan...';
       var urut = has ? row.urut : (S.atas ? ((rows[0] ? rows[0].urut : 10) - 10) : ((rows.length ? rows[rows.length - 1].urut : 0) + 10));
       var qy = has ? sb.from('osis_konten').update({ data: out }).eq('id', row.id) : sb.from('osis_konten').insert({ jenis: jenis, urut: urut, data: out, kabinet: kab });
       qy.then(function (r) { btn.disabled = false; btn.textContent = 'Simpan'; if (r.error) UI.gagal('Gagal menyimpan', r.error.message); else { tutup(); UI.sukses('Tersimpan', 'Perubahan sudah tampil di website.'); (after || konten)(); } });
+      };
+      if (has) UI.konfirmasi('Simpan perubahan?', 'Isi "' + (out[S.judul] || S.nama) + '" yang tampil di website akan diganti dengan isi formulir ini.', { ya: 'Ya, simpan' }).then(function (y) { if (y) simpan(); }); else simpan();
     });
   }
 

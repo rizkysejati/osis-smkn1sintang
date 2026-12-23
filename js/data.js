@@ -446,25 +446,103 @@ window.OSIS = {
   // ===== v13: video (YouTube/Instagram) dan arsip kabinet =====
   O.videos = [
     { judul: 'Live streaming OSIS', tipe: 'YouTube', url: 'https://www.youtube.com/live/AXH4FHKF11I?si=fxQU7AkGaiOD5WWt', ket: 'Siaran langsung kegiatan OSIS SMK Negeri 1 Sintang.' },
-    { judul: 'Video terbaru OSIS', tipe: 'Instagram', url: 'https://www.instagram.com/p/DK81MIFRXyc/', ket: 'Cuplikan terbaru dari Instagram resmi OSIS.' },
+    { judul: 'Video terbaru OSIS', tipe: 'Instagram', url: 'https://www.instagram.com/p/DK81MIFRXyc/', thumb: 'assets/img/video-thumb/ig-DK81MIFRXyc.jpg', ket: 'Cuplikan terbaru dari Instagram resmi OSIS.' },
     { judul: 'Video OSIS', tipe: 'Instagram', url: 'https://www.instagram.com/p/Dcs-LC8TgBS/', ket: 'Cuplikan dari Instagram resmi OSIS.' }
   ];
-  var A5 = 'assets/img/arsip/2025-2026/', A4 = 'assets/img/arsip/2024-2025/', A3 = 'assets/img/arsip/2023-2024/';
+  var A5 = 'assets/img/arsip/2025-2026/', A4 = 'assets/img/arsip/2024-2025/', A3 = 'assets/img/arsip/2023-2024/', VT = 'assets/img/video-thumb/', V3 = 'assets/video/2023-2024/';
+  function p2(n) { return n < 10 ? '0' + n : '' + n; }
+  function R(b, x, y, pre) { var o = []; for (var i = x; i <= y; i++) o.push(b + (pre || 'foto-') + p2(i) + '.jpg'); return o; }
+  function N(b, list, pre) { return list.map(function (i) { return b + (pre || 'foto-') + p2(i) + '.jpg'; }); }
+  function L(b, list) { return list.map(function (n) { return b + n + '.jpg'; }); }
+  function orang(j, n, k, f) { return { jabatan: j, nama: n || 'Nama ' + j + ' (contoh)', kelas: k || '', foto: f || '' }; }
+  /* struktur pengurus: BPH + bidang (kepala + staf). Nama bertanda (contoh) adalah data contoh, ganti lewat Admin. */
+  function susun(bph, bids) {
+    var s = [{ id: 'bph', nama: 'Badan Pengurus Harian', foto: bph.foto || '', anggota: [orang('Ketua', bph.ketua[0], bph.ketua[1], bph.ketua[2]), orang('Wakil Ketua', bph.wakil[0], bph.wakil[1], bph.wakil[2]), orang('Sekretaris', bph.sek[0], bph.sek[1], bph.sek[2]), orang('Bendahara', bph.ben[0], bph.ben[1], bph.ben[2])] }];
+    bids.forEach(function (b, i) { s.push({ id: 'bidang-' + (i + 1), nama: 'Bidang ' + b[0], foto: b[1] || '', anggota: [orang('Kepala Bidang'), orang('Staf', 'Nama Staf 1 (contoh)'), orang('Staf', 'Nama Staf 2 (contoh)'), orang('Staf', 'Nama Staf 3 (contoh)')] }); });
+    return s;
+  }
+  var BIDANG5 = ['Sosial Masyarakat', 'Kewirausahaan', 'Komunikasi dan Informasi', 'Kesekretariatan', 'Pengembangan Sumber Daya Manusia'];
+  var CAP = ['Pencapaian contoh 1: ganti lewat Admin, Kelola konten, Arsip Kabinet.', 'Pencapaian contoh 2: tulis prestasi atau hasil kerja kabinet ini.'];
   O.arsip = [
-    { id: 'osis-smeksa-2025-2026', nama: 'OSIS SMEKSA', masa: '2025/2026', slogan: '', ketua: 'Tegar Ginong Prahona', wakil: '', foto: A5 + 'pengurus-osis-sti.jpg',
-      deskripsi: 'Kepengurusan OSIS SMK Negeri 1 Sintang periode 2025/2026 Terdiri dari lima bidang: Sosial Masyarakat, Kewirausahaan, Komunikasi dan Informasi, Kesekretariatan, dan Pengembangan SDM. Data ini dari arsip Instagram resmi OSIS, silakan dilengkapi lewat Admin.',
-      pencapaian: [], unggulan: ['MPLS 2025', 'Pemilu OSIS (3 pasangan calon)', 'Open Recruitment OSIS', 'Pembagian rapor', 'Persiapan ujian berbasis komputer'], inti: ['Pembina: Anita, S.Pd', 'Ketua: Tegar Ginong Prahona', 'Bendahara: Saila Ina Muraeni'],
-      galeri: ['pengurus-tangga', 'bidang-sosma', 'bidang-kwu', 'bidang-kominfo', 'bidang-krt', 'bidang-psdm', 'ketua', 'wakil-ketua', 'sekretaris', 'bendahara', 'pembina-1', 'pembina-2', 'kegiatan-1', 'kegiatan-2', 'kegiatan-3', 'kegiatan-4', 'kegiatan-5', 'kegiatan-6', 'kegiatan-7'].map(function (n) { return A5 + n + '.jpg'; }).concat(['galeri-01','galeri-02','galeri-03','galeri-04','galeri-05','galeri-06','galeri-07','galeri-08','galeri-09','galeri-10','galeri-11','galeri-12','galeri-13','galeri-14','galeri-15','galeri-16','galeri-17','galeri-18','galeri-19','galeri-20','galeri-21','galeri-22','galeri-23','galeri-24','galeri-25','galeri-26','galeri-27','galeri-28','galeri-29','galeri-30','galeri-31','galeri-32','galeri-33','galeri-34','galeri-35','galeri-36','galeri-37','galeri-38','galeri-39','galeri-40','galeri-41','galeri-42','galeri-43','galeri-44','galeri-45','galeri-46','galeri-47','galeri-48','galeri-49','galeri-50','galeri-51','galeri-52','galeri-53','galeri-54','galeri-55','galeri-56','galeri-57','galeri-58','galeri-59','galeri-60','galeri-61','galeri-62','galeri-63','galeri-64','galeri-65'].map(function (n) { return A5 + n + '.jpg'; })),
-      video: ['https://www.instagram.com/p/DMDdNtATcp-/', 'https://www.instagram.com/p/DYvknQGTlyX/'], tautan: 'https://www.instagram.com/osissmkn1sintang/' },
-    { id: 'osis-transformasi-2024-2025', nama: 'OSIS Transformasi', masa: '2024/2025', slogan: 'Transformasi', ketua: 'Menyusul', wakil: '', foto: A4 + 'foto-01.jpg',
-      deskripsi: 'Kepengurusan OSIS SMK Negeri 1 Sintang periode 2024/2025 dengan tema Transformasi. Mencakup bidang Kewirausahaan, Sosial Masyarakat, Komunikasi dan Informasi, Kesekretariatan, dan Pengembangan Sumber Daya Manusia. Foto diambil dari arsip Instagram resmi OSIS; nama pengurus dan pencapaian bisa dilengkapi lewat Admin.',
-      pencapaian: [], unggulan: ['Pemilihan Ketua dan Wakil Ketua OSIS (2 pasangan calon)', 'Open Recruitment pengurus baru', 'Galeri foto kegiatan', 'Pelantikan dan serah terima ke pengurus baru'], inti: [],
-      galeri: ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30', '31', '32', '33', '34', '35', '36', '37', '38', '39', '40', '41', '42', '43', '44', '45', '46', '47', '48', '49', '50', '51', '52', '53'].map(function (n) { return A4 + 'foto-' + n + '.jpg'; }), tautan: 'https://www.instagram.com/osissmkn1sintang/' }
-    , { id: 'osis-2023-2024', nama: 'OSIS Periode 2023/2024', masa: '2023/2024', slogan: '', ketua: 'Menyusul', wakil: '', foto: A3 + 'foto-01.jpg',
-      deskripsi: 'Kepengurusan OSIS SMK Negeri 1 Sintang periode 2023/2024. Dokumentasi di sini mencakup pembagian rapor, Maulid Nabi, peringatan 17 Agustus, penerimaan tamu ambalan Pramuka, MPLS, Job Fair, Classmeeting 2024, dan pelantikan. Nama pengurus dan pencapaian bisa dilengkapi lewat Admin.',
-      pencapaian: [], unggulan: ['MPLS', 'Peringatan 17 Agustus', 'Maulid Nabi', 'Penerimaan tamu ambalan Pramuka', 'Job Fair', 'Classmeeting 2024', 'Pembagian rapor', 'Pelantikan pengurus'], inti: [],
-      galeri: ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30', '31', '32', '33', '34', '35', '36', '37', '38', '39', '40', '41', '42', '43', '44', '45', '46', '47', '48', '49', '50', '51', '52', '53', '54', '55', '56', '57', '58', '59', '60', '61', '62', '63', '64', '65', '66', '67', '68', '69', '70', '71'].map(function (n) { return A3 + 'foto-' + n + '.jpg'; }),
-      video: ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12'].map(function (n) { return 'assets/video/2023-2024/v-' + n + '.mp4'; }), tautan: 'https://www.instagram.com/osissmkn1sintang/' }
+    { id: 'osis-smeksa-2025-2026', nama: 'OSIS SMEKSA', masa: '2025/2026', slogan: 'Slogan contoh', ketua: 'Tegar Ginong Prahona', wakil: 'Nama Wakil Ketua (contoh)', foto: A5 + 'pengurus-osis-sti.jpg',
+      deskripsi: 'Kepengurusan OSIS SMK Negeri 1 Sintang periode 2025/2026 dengan lima bidang: Sosial Masyarakat, Kewirausahaan, Komunikasi dan Informasi, Kesekretariatan, dan Pengembangan SDM. Dokumentasi diambil dari arsip Instagram resmi OSIS; sebagian data masih contoh dan bisa dilengkapi lewat Admin.',
+      pencapaian: CAP.slice(),
+      program: [
+        { nama: 'MPLS 2025', waktu: 'Juli 2025', ket: 'Masa Pengenalan Lingkungan Sekolah bagi peserta didik baru tahun ajaran 2025/2026, lengkap dengan aturan dan jadwal kegiatan.', album: 'mpls' },
+        { nama: 'Pemilu OSIS (3 pasangan calon)', waktu: 'Juni 2026', ket: 'Pemilihan umum online Ketua dan Wakil Ketua OSIS periode 2026/2027 dengan tiga pasangan calon, berlangsung dua hari.', album: 'pemilu-paslon' },
+        { nama: 'Open Recruitment OSIS', waktu: '2026', ket: 'Pembukaan pendaftaran calon Ketua dan Wakil Ketua OSIS periode 2026/2027.', album: 'oprec' },
+        { nama: 'Pembagian rapor', waktu: 'Akhir semester', ket: 'Dokumentasi pembagian rapor peserta didik kelas X.', album: 'rapor' },
+        { nama: 'Daftar ulang siswa baru', waktu: 'Juli 2025', ket: 'Pendampingan daftar ulang peserta didik baru tahun ajaran 2025/2026.', album: 'daftar-ulang' },
+        { nama: 'Persiapan ujian berbasis komputer', waktu: 'Akhir semester', ket: 'Persiapan pelaksanaan ujian berbasis komputer di SMK Negeri 1 Sintang. Foto kegiatan bisa ditambahkan lewat Admin.' }
+      ],
+      struktur: susun({ foto: A5 + 'pengurus-tangga.jpg', ketua: ['Tegar Ginong Prahona', '', A5 + 'ketua.jpg'], wakil: ['', '', A5 + 'wakil-ketua.jpg'], sek: ['', '', A5 + 'sekretaris.jpg'], ben: ['Saila Ina Muraeni', 'X TKJ C', A5 + 'bendahara.jpg'] },
+        [[BIDANG5[0], A5 + 'bidang-sosma.jpg'], [BIDANG5[1], A5 + 'bidang-kwu.jpg'], [BIDANG5[2], A5 + 'bidang-kominfo.jpg'], [BIDANG5[3], A5 + 'bidang-krt.jpg'], [BIDANG5[4], A5 + 'bidang-psdm.jpg']]),
+      album: [
+        { id: 'perkenalan', judul: 'Perkenalan pengurus', ket: 'Foto perkenalan pengurus inti, pembina, dan setiap bidang.', foto: L(A5, ['pengurus-osis-sti', 'pengurus-tangga', 'ketua', 'wakil-ketua', 'sekretaris', 'bendahara', 'pembina-1', 'pembina-2', 'bidang-sosma', 'bidang-kwu', 'bidang-kominfo', 'bidang-krt', 'bidang-psdm']) },
+        { id: 'daftar-ulang', judul: 'Daftar ulang siswa baru', tanggal: 'Juli 2025', ket: 'Persyaratan dan dokumentasi daftar ulang tahun ajaran 2025/2026.', foto: R(A5, 1, 4, 'galeri-').concat(R(A5, 19, 25, 'galeri-')) },
+        { id: 'rapor', judul: 'Pembagian rapor kelas X', ket: 'Dokumentasi pembagian rapor.', foto: R(A5, 5, 9, 'galeri-') },
+        { id: 'mpls', judul: 'MPLS 2025', tanggal: 'Juli 2025', ket: 'Masa Pengenalan Lingkungan Sekolah beserta aturan MPLS.', foto: R(A5, 10, 18, 'galeri-') },
+        { id: 'oprec', judul: 'Open Recruitment OSIS', ket: 'Pendaftaran calon Ketua dan Wakil Ketua OSIS 2026/2027.', foto: R(A5, 26, 28, 'galeri-') },
+        { id: 'pemilu-paslon', judul: 'Pemilu OSIS: pasangan calon', ket: 'Visi dan misi tiga pasangan calon Ketua dan Wakil Ketua OSIS 2026/2027.', foto: R(A5, 30, 48, 'galeri-') },
+        { id: 'pemilu', judul: 'Pemilu OSIS: pelaksanaan dan hasil', tanggal: '8 dan 9 Juni 2026', ket: 'Jadwal, hari pemilihan, dan pengumuman hasil pemilu online.', foto: [A5 + 'galeri-29.jpg', A5 + 'galeri-49.jpg'].concat(R(A5, 50, 65, 'galeri-')) },
+        { id: 'aula', judul: 'Kegiatan di aula sekolah', ket: 'Dokumentasi kegiatan bersama peserta didik di aula.', foto: L(A5, ['kegiatan-1', 'kegiatan-2', 'kegiatan-3', 'kegiatan-4', 'kegiatan-5']) },
+        { id: 'pkl', judul: 'Pembekalan PKL', ket: 'Pembekalan Praktik Kerja Lapangan oleh Kepala SMKN 1 Sintang.', foto: [A5 + 'kegiatan-6.jpg'] },
+        { id: 'lingkungan', judul: 'Hari Lingkungan Hidup Sedunia', ket: 'Dokumentasi peringatan Hari Lingkungan Hidup Sedunia.', foto: [A5 + 'kegiatan-7.jpg'] }
+      ],
+      video: [
+        { judul: 'Video OSIS SMEKSA 1', tipe: 'Instagram', url: 'https://www.instagram.com/p/DMDdNtATcp-/', thumb: VT + 'ig-DMDdNtATcp-.jpg' },
+        { judul: 'Video OSIS SMEKSA 2', tipe: 'Instagram', url: 'https://www.instagram.com/p/DYvknQGTlyX/', thumb: VT + 'ig-DYvknQGTlyX.jpg' }
+      ], tautan: 'https://www.instagram.com/osissmkn1sintang/' },
+    { id: 'osis-transformasi-2024-2025', nama: 'OSIS Transformasi', masa: '2024/2025', slogan: 'Transformasi', ketua: 'Nama Ketua (contoh)', wakil: 'Nama Wakil Ketua (contoh)', foto: A4 + 'foto-02.jpg',
+      deskripsi: 'Kepengurusan OSIS SMK Negeri 1 Sintang periode 2024/2025 bertema Transformasi, dengan bidang Kewirausahaan, Sosial Masyarakat, Pengembangan SDM, Komunikasi dan Informasi, serta Kesekretariatan. Sebagian data masih contoh dan bisa dilengkapi lewat Admin.',
+      pencapaian: CAP.slice(),
+      program: [
+        { nama: 'Pemilihan Ketua dan Wakil Ketua OSIS', waktu: '10 dan 11 April 2025', ket: 'Pemilihan umum Ketua dan Wakil Ketua OSIS periode 2025/2026 dengan dua pasangan calon.', album: 'pemilihan' },
+        { nama: 'Fashion show Hari Kartini', waktu: 'April 2025', ket: 'Peragaan busana daerah dalam rangka Hari Kartini, lengkap dengan pengumuman juara.', album: 'kartini' },
+        { nama: 'Open Recruitment pengurus', waktu: '2024', ket: 'Pembukaan pendaftaran anggota OSIS: informasi, pendaftaran, dan tahap wawancara.', album: 'oprec', },
+        { nama: 'Penutup kabinet: The Final Chapter', waktu: '2025', ket: 'Penutupan masa bakti OSIS Transformasi dan serah terima ke pengurus berikutnya.', album: 'penutup' }
+      ],
+      struktur: susun({ foto: A4 + 'foto-02.jpg', ketua: ['', '', A4 + 'foto-07.jpg'], wakil: ['', '', A4 + 'foto-05.jpg'], sek: ['', '', A4 + 'foto-03.jpg'], ben: ['', '', A4 + 'foto-04.jpg'] },
+        [[BIDANG5[0], A4 + 'foto-09.jpg'], [BIDANG5[1], A4 + 'foto-08.jpg'], [BIDANG5[2], A4 + 'foto-11.jpg'], [BIDANG5[3], A4 + 'foto-12.jpg'], [BIDANG5[4], A4 + 'foto-10.jpg']]),
+      album: [
+        { id: 'perkenalan', judul: 'Perkenalan pengurus', ket: 'Foto perkenalan OSIS Transformasi: pengurus inti, pembina, dan setiap bidang.', foto: R(A4, 1, 12) },
+        { id: 'kartini', judul: 'Fashion show Hari Kartini', ket: 'Galeri foto peragaan busana dan juara.', foto: R(A4, 13, 37) },
+        { id: 'pemilihan', judul: 'Pemilihan Ketua dan Wakil Ketua OSIS', tanggal: '10 dan 11 April 2025', ket: 'Pengumuman, pemungutan suara, dan hasil.', foto: R(A4, 38, 47) },
+        { id: 'struktur-2526', judul: 'Struktur pengurus 2025/2026', ket: 'Pengumuman daftar nama pengurus OSIS periode berikutnya.', foto: [A4 + 'foto-48.jpg'] },
+        { id: 'penutup', judul: 'The Final Chapter', ket: 'Penutupan kabinet dan foto bersama.', foto: R(A4, 49, 53) },
+        { id: 'oprec', judul: 'Open Recruitment pengurus', ket: 'Informasi dan tahapan pendaftaran anggota OSIS periode 2024/2025.', foto: N(A3, [10, 11, 12, 13, 14], 'foto-') }
+      ],
+      video: [], tautan: 'https://www.instagram.com/osissmkn1sintang/' },
+    { id: 'osis-2023-2024', nama: 'OSIS Periode 2023/2024', masa: '2023/2024', slogan: 'Slogan contoh', ketua: 'Nama Ketua (contoh)', wakil: 'Nama Wakil Ketua (contoh)', foto: A3 + 'foto-01.jpg',
+      deskripsi: 'Kepengurusan OSIS SMK Negeri 1 Sintang periode 2023/2024. Dokumentasinya mencakup pelantikan, Classmeeting 2024, kolaborasi RRI x SMK, pembagian rapor, MPLS, Job Fair, Maulid Nabi, peringatan 17 Agustus, dan penerimaan tamu ambalan Pramuka. Sebagian data masih contoh.',
+      pencapaian: CAP.slice(),
+      program: [
+        { nama: 'Pelantikan pengurus', waktu: '2023', ket: 'Pelantikan pengurus OSIS periode 2023/2024.', album: 'pelantikan' },
+        { nama: 'Peringatan 17 Agustus', waktu: 'Agustus 2023', ket: 'Perayaan Hari Kemerdekaan Republik Indonesia di sekolah.', album: '17agustus' },
+        { nama: 'Maulid Nabi', waktu: '2023', ket: 'Peringatan Maulid Nabi Muhammad SAW di sekolah.', album: 'maulid' },
+        { nama: 'Penerimaan tamu ambalan Pramuka', waktu: '2023', ket: 'Penyambutan tamu ambalan Pramuka di SMK Negeri 1 Sintang.', album: 'ambalan' },
+        { nama: 'Job Fair', waktu: '2024', ket: 'Bursa kerja untuk membantu lulusan mengenal peluang kerja.', album: 'jobfair' },
+        { nama: 'Classmeeting 2024', waktu: '2024', ket: 'Perlombaan antarkelas, di antaranya turnamen Mobile Legends 5v5 dan bola voli.', album: 'classmeeting' },
+        { nama: 'Colab RRI X SMK', waktu: '2023', ket: 'Kolaborasi OSIS dengan RRI.', album: 'rri' },
+        { nama: 'MPLS', waktu: 'Juli 2024', ket: 'Masa Pengenalan Lingkungan Sekolah bagi peserta didik baru tahun ajaran 2024/2025.', album: 'mpls' }
+      ],
+      struktur: susun({ foto: A3 + 'foto-01.jpg', ketua: ['', '', ''], wakil: ['', '', ''], sek: ['', '', ''], ben: ['', '', ''] }, BIDANG5.map(function (n) { return [n, '']; })),
+      album: [
+        { id: 'pengurus', judul: 'Pengurus OSIS 2023/2024', ket: 'Foto pengurus OSIS.', foto: R(A3, 1, 9) },
+        { id: 'pelantikan', judul: 'Pelantikan pengurus', ket: 'Cuplikan pelantikan pengurus OSIS.', foto: [A3 + 'vf-01.jpg'], video: [{ judul: 'Cuplikan pelantikan', tipe: 'File', url: V3 + 'v-02.mp4', thumb: V3 + 'v-02.jpg' }] },
+        { id: 'classmeeting', judul: 'Classmeeting 2024', ket: 'Dokumentasi Classmeeting SMK Negeri 1 Sintang 2024: turnamen Mobile Legends 5v5 dan bola voli.', foto: N(A3, [20, 21, 22, 23, 24, 25, 26, 27, 28, 29]).concat(N(A3, [8, 9, 10, 11], 'vf-')),
+          video: [4, 5, 6, 7].map(function (n, i) { return { judul: 'Cuplikan Classmeeting 2024 (' + (i + 1) + ')', tipe: 'File', url: V3 + 'v-' + p2(n) + '.mp4', thumb: V3 + 'v-' + p2(n) + '.jpg' }; }) },
+        { id: 'rri', judul: 'Colab RRI X SMK', ket: 'Kolaborasi OSIS SMK Negeri 1 Sintang dengan RRI.', foto: [], video: [{ judul: 'Colab RRI X SMK', tipe: 'File', url: V3 + 'v-03.mp4', thumb: V3 + 'v-03.jpg' }] },
+        { id: 'ramadhan', judul: 'Ucapan Ramadhan', ket: 'Ucapan Ramadhan dari OSIS SMK Negeri 1 Sintang.', foto: [], video: [{ judul: 'Ucapan Ramadhan', tipe: 'File', url: V3 + 'v-12.mp4', thumb: V3 + 'v-12.jpg' }] },
+        { id: 'rapor', judul: 'Pembagian rapor dan libur sekolah', ket: 'Informasi dan dokumentasi pembagian rapor.', foto: N(A3, [31, 36, 37, 58, 17, 18]) },
+        { id: 'jobfair', judul: 'Job Fair', ket: 'Bursa kerja SMK Negeri 1 Sintang.', foto: N(A3, [32, 33, 34, 35, 38, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71]) },
+        { id: 'maulid', judul: 'Maulid Nabi', ket: 'Peringatan Maulid Nabi di sekolah.', foto: N(A3, [39, 40, 41]) },
+        { id: '17agustus', judul: 'Peringatan 17 Agustus', ket: 'Perayaan Hari Kemerdekaan Republik Indonesia.', foto: R(A3, 1, 3, '17agustus-') },
+        { id: 'ambalan', judul: 'Penerimaan tamu ambalan Pramuka', ket: 'Penyambutan tamu ambalan Pramuka.', foto: N(A3, [45, 46, 47, 48]) },
+        { id: 'mpls', judul: 'MPLS', ket: 'Masa Pengenalan Lingkungan Sekolah tahun ajaran 2024/2025.', foto: N(A3, [42, 43, 44, 49, 50, 51, 52, 53, 54, 55, 56, 57, 30]) },
+        { id: 'pkl', judul: 'Praktik Kerja Lapangan 2024', ket: 'Pembekalan dan pelaksanaan PKL tahun 2024.', foto: N(A3, [15, 16, 19]) }
+      ],
+      video: [], tautan: 'https://www.instagram.com/osissmkn1sintang/' }
   ];
   O._asli = { events: O.events, berita: O.berita, riwayat: O.riwayat, galeriItems: O.galeriItems, ekskul: O.ekskul, proker: O.proker, lomba: O.lomba, pengaturan: [dasarPengaturan()], bidang: dasarBidang(), pengurus: dasarPengurus(), videos: O.videos, arsip: O.arsip };
   O.JENIS = { agenda: 'events', berita: 'berita', riwayat: 'riwayat', galeri: 'galeriItems', ekskul: 'ekskul', proker: 'proker', lomba: 'lomba', pengaturan: 'pengaturan', bidang: 'bidang', pengurus: 'pengurus', video: 'videos', arsip: 'arsip' };
@@ -494,7 +572,8 @@ window.OSIS = {
     .then(function (r) { return r.ok ? r.json() : []; })
     .then(function (rows) {
       var g = {}; rows.forEach(function (r) { (g[r.jenis] = g[r.jenis] || []).push(r.data); });
-      ['agenda', 'berita', 'riwayat', 'galeri', 'ekskul', 'proker', 'lomba', 'video', 'arsip'].forEach(function (j) { if (g[j]) O[O.JENIS[j]] = g[j]; });
+      var arsipAwal = O.arsip; ['agenda', 'berita', 'riwayat', 'galeri', 'ekskul', 'proker', 'lomba', 'video', 'arsip'].forEach(function (j) { if (g[j]) O[O.JENIS[j]] = g[j]; });
+      if (g.arsip) { var ids = g.arsip.map(function (x) { return x.id; }); O.arsip = g.arsip.concat(arsipAwal.filter(function (x) { return ids.indexOf(x.id) < 0; })); }
       var kos = (g.pengaturan && g.pengaturan[0] && g.pengaturan[0].kosong) || [];
       kos.forEach(function (j) { if (!g[j] && O.JENIS[j]) O[O.JENIS[j]] = []; });
       terapkan(g);

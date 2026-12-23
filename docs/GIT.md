@@ -23,6 +23,7 @@ Satu repository, banyak versi. Setiap versi = satu **commit** + satu **tag** (v1
 | v12 | Pencarian cepat (Ctrl+K), lacak aspirasi dengan nomor tiket + tanggapan admin, poster otomatis Instagram, tab Statistik admin |
 | v13 | Arsip Kabinet (halaman + kelola di admin), daftar video YouTube/Instagram, PWA (pasang sebagai aplikasi, offline), poster: anti-nabrak + foto dari perangkat |
 | v13.1 | Arsip 3 periode (2023/24, 2024/25, 2025/26) berisi foto dan video, tombol Jadikan arsip, kelola konten per kabinet, video IG baru |
+| v13.2 | Arsip: program unggulan dan pengurus bisa diklik, galeri kenangan per kegiatan (album), struktur per bidang, thumbnail video, upload file video dari admin, tombol Jadikan arsip lebih detail, konfirmasi simpan |
 
 ## A. Persiapan sekali saja
 1. Pasang Git (git-scm.com) dan buat akun GitHub.

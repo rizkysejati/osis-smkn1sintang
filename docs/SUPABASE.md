@@ -60,3 +60,7 @@ Keamanan memakai RLS di database, bukan hanya tampilan. Kunci di `js/data.js` (`
 
 ## v13.1
 - `osis_konten.kabinet` (teks, kosong = kabinet aktif). Berisi id arsip untuk konten kabinet lama (migrasi `osis_v13_konten_kabinet`, sudah diterapkan).
+
+## v13.2
+- Migrasi `osis_v13_2_bucket_video` (sudah diterapkan): bucket `osis-foto` batas 50 MB, mengizinkan video/mp4, video/webm, video/quicktime.
+- Konten arsip memakai `osis_konten.kabinet = <id arsip>` untuk jenis agenda, berita, riwayat, galeri (kategori = album), proker, pengurus, video. Baris arsip bawaan hasil salin ditambahkan ke data statis berdasarkan id.
