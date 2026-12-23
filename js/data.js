@@ -526,7 +526,7 @@ window.OSIS = {
         { nama: 'Colab RRI X SMK', waktu: '2023', ket: 'Kolaborasi OSIS dengan RRI.', album: 'rri' },
         { nama: 'MPLS', waktu: 'Juli 2024', ket: 'Masa Pengenalan Lingkungan Sekolah bagi peserta didik baru tahun ajaran 2024/2025.', album: 'mpls' }
       ],
-      struktur: susun({ foto: A3 + 'foto-01.jpg', ketua: ['', '', ''], wakil: ['', '', ''], sek: ['', '', ''], ben: ['', '', ''] }, BIDANG5.map(function (n) { return [n, '']; })),
+      struktur: susun({ foto: A3 + 'foto-01.jpg', ketua: ['', '', A3 + 'foto-09.jpg'], wakil: ['', '', A3 + 'foto-08.jpg'], sek: ['', '', ''], ben: ['', '', ''] }, BIDANG5.map(function (n, i) { return [n, A3 + ['foto-03.jpg', 'foto-04.jpg', 'foto-05.jpg', 'foto-06.jpg', 'foto-07.jpg'][i]]; })),
       album: [
         { id: 'pengurus', judul: 'Pengurus OSIS 2023/2024', ket: 'Foto pengurus OSIS.', foto: R(A3, 1, 9) },
         { id: 'pelantikan', judul: 'Pelantikan pengurus', ket: 'Cuplikan pelantikan pengurus OSIS.', foto: [A3 + 'vf-01.jpg'], video: [{ judul: 'Cuplikan pelantikan', tipe: 'File', url: V3 + 'v-02.mp4', thumb: V3 + 'v-02.jpg' }] },
@@ -544,6 +544,29 @@ window.OSIS = {
       ],
       video: [], tautan: 'https://www.instagram.com/osissmkn1sintang/' }
   ];
+
+  /* isi lengkap program unggulan (bidang, sasaran, status, langkah). Bisa diubah lewat Admin setelah arsip disalin. */
+  var PX = {
+    'MPLS 2025': ['Kesekretariatan dan PSDM', 'Peserta didik baru 2025/2026', ['Menyiapkan jadwal, aturan, dan perlengkapan MPLS', 'Menyambut dan mendampingi peserta didik baru', 'Memperkenalkan lingkungan, tata tertib, dan organisasi sekolah', 'Dokumentasi dan penutupan MPLS']],
+    'Pemilu OSIS (3 pasangan calon)': ['Seluruh pengurus', 'Seluruh peserta didik', ['Membuka pendaftaran dan seleksi calon', 'Penetapan tiga pasangan calon dan masa kampanye', 'Pemungutan suara online selama dua hari', 'Penghitungan suara dan pengumuman pemenang']],
+    'Open Recruitment OSIS': ['Kesekretariatan dan PSDM', 'Calon Ketua dan Wakil Ketua OSIS', ['Publikasi pendaftaran', 'Pengumpulan berkas calon', 'Seleksi administrasi dan wawancara', 'Pengumuman peserta lolos']],
+    'Pembagian rapor': ['Kesekretariatan', 'Peserta didik dan orang tua', ['Menyiapkan ruang dan alur pembagian', 'Membantu wali kelas dan panitia', 'Dokumentasi kegiatan']],
+    'Daftar ulang siswa baru': ['Kesekretariatan', 'Peserta didik baru', ['Menyebarkan jadwal dan daftar berkas', 'Mendampingi alur daftar ulang di aula', 'Membantu pengumpulan berkas']],
+    'Persiapan ujian berbasis komputer': ['Kominfo dan KRT', 'Peserta ujian', ['Menyiapkan ruang dan perangkat', 'Membantu pengaturan jadwal dan sesi', 'Pendampingan saat ujian berlangsung']],
+    'Pemilihan Ketua dan Wakil Ketua OSIS': ['Seluruh pengurus', 'Seluruh peserta didik', ['Pendaftaran dan seleksi calon', 'Masa kampanye', 'Pemungutan suara 10 dan 11 April 2025', 'Pengumuman hasil']],
+    'Fashion show Hari Kartini': ['Sosial Masyarakat dan PSDM', 'Peserta didik SMK Negeri 1 Sintang', ['Menyusun konsep dan pendaftaran peserta', 'Gladi bersih', 'Pelaksanaan fashion show', 'Penilaian dan dokumentasi']],
+    'Open Recruitment pengurus': ['Kesekretariatan dan PSDM', 'Calon pengurus OSIS', ['Publikasi pendaftaran', 'Seleksi berkas', 'Wawancara', 'Pengumuman dan pelantikan']],
+    'Penutup kabinet: The Final Chapter': ['Seluruh pengurus', 'Pengurus, pembina, dan alumni kabinet', ['Menyusun laporan akhir kepengurusan', 'Acara penutup dan kenang-kenangan', 'Serah terima kepada kabinet berikutnya']],
+    'Pelantikan pengurus': ['Seluruh pengurus', 'Pengurus baru OSIS', ['Persiapan upacara pelantikan', 'Pengambilan sumpah dan pemasangan selempang', 'Sambutan pembina dan kepala sekolah', 'Foto bersama']],
+    'Peringatan 17 Agustus': ['Sosial Masyarakat dan KRT', 'Seluruh warga sekolah', ['Menyiapkan upacara dan lomba', 'Pelaksanaan upacara bendera', 'Lomba antarkelas', 'Dokumentasi']],
+    'Maulid Nabi': ['Sosial Masyarakat', 'Seluruh warga sekolah', ['Menyiapkan acara dan perlengkapan', 'Pembacaan doa dan ceramah', 'Dokumentasi']],
+    'Penerimaan tamu ambalan Pramuka': ['Sosial Masyarakat', 'Anggota Pramuka dan tamu ambalan', ['Menyiapkan tempat dan penyambutan', 'Kegiatan bersama', 'Dokumentasi']],
+    'Job Fair': ['Kewirausahaan dan Kominfo', 'Calon lulusan dan alumni', ['Menghubungi perusahaan dan mitra', 'Menyiapkan lokasi dan jadwal', 'Pelaksanaan bursa kerja', 'Dokumentasi dan evaluasi']],
+    'Classmeeting 2024': ['Seluruh pengurus', 'Seluruh kelas', ['Menyusun cabang lomba dan jadwal', 'Pendaftaran tim antarkelas', 'Pertandingan Mobile Legends 5v5 dan bola voli', 'Penyerahan penghargaan']],
+    'Colab RRI X SMK': ['Kominfo', 'Peserta didik dan pendengar RRI', ['Koordinasi dengan RRI', 'Persiapan materi siaran', 'Pelaksanaan kolaborasi', 'Publikasi di media sosial OSIS']],
+    'MPLS': ['Kesekretariatan dan PSDM', 'Peserta didik baru 2024/2025', ['Menyiapkan jadwal dan aturan', 'Pendampingan peserta didik baru', 'Pengenalan lingkungan sekolah', 'Penutupan MPLS']]
+  };
+  O.arsip.forEach(function (k) { (k.program || []).forEach(function (p) { var x = PX[p.nama]; if (!x) return; if (!p.bidang) p.bidang = x[0]; if (!p.sasaran) p.sasaran = x[1]; if (!p.status) p.status = 'Terlaksana'; if (!p.langkah) p.langkah = x[2]; if (p.ket && p.ket.length < 140) p.ket += ' Kegiatan ini dikelola OSIS bersama pembina dan pihak sekolah; dokumentasinya ada pada album terkait.'; }); });
   O._asli = { events: O.events, berita: O.berita, riwayat: O.riwayat, galeriItems: O.galeriItems, ekskul: O.ekskul, proker: O.proker, lomba: O.lomba, pengaturan: [dasarPengaturan()], bidang: dasarBidang(), pengurus: dasarPengurus(), videos: O.videos, arsip: O.arsip };
   O.JENIS = { agenda: 'events', berita: 'berita', riwayat: 'riwayat', galeri: 'galeriItems', ekskul: 'ekskul', proker: 'proker', lomba: 'lomba', pengaturan: 'pengaturan', bidang: 'bidang', pengurus: 'pengurus', video: 'videos', arsip: 'arsip' };
   function terapkan(g) {
@@ -573,7 +596,7 @@ window.OSIS = {
     .then(function (rows) {
       var g = {}; rows.forEach(function (r) { (g[r.jenis] = g[r.jenis] || []).push(r.data); });
       var arsipAwal = O.arsip; ['agenda', 'berita', 'riwayat', 'galeri', 'ekskul', 'proker', 'lomba', 'video', 'arsip'].forEach(function (j) { if (g[j]) O[O.JENIS[j]] = g[j]; });
-      if (g.arsip) { var ids = g.arsip.map(function (x) { return x.id; }); O.arsip = g.arsip.concat(arsipAwal.filter(function (x) { return ids.indexOf(x.id) < 0; })); }
+      if (g.arsip) { g.arsip = g.arsip.map(function (x) { var st = arsipAwal.filter(function (a) { return a.id === x.id; })[0]; if (!st || x.struktur || x.album || x.program) return x; var m = Object.assign({}, st); Object.keys(x).forEach(function (k) { if (['unggulan', 'inti', 'galeri', 'video'].indexOf(k) < 0 && x[k] !== '' && x[k] != null) m[k] = x[k]; }); return m; }); var ids = g.arsip.map(function (x) { return x.id; }); O.arsip = g.arsip.concat(arsipAwal.filter(function (x) { return ids.indexOf(x.id) < 0; })); }
       var kos = (g.pengaturan && g.pengaturan[0] && g.pengaturan[0].kosong) || [];
       kos.forEach(function (j) { if (!g[j] && O.JENIS[j]) O[O.JENIS[j]] = []; });
       terapkan(g);
