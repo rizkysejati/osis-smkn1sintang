@@ -5,7 +5,7 @@
   D.siap(function () {
     var list = (D.nametag || []).filter(function (t) { return t.template && (t.kolom || []).length; });
     if (!list.length) { root.innerHTML = '<p class="empty">Belum ada desain nametag.</p>'; return; }
-    var cur = list[0], img = null, nilai = {}, $ = function (i) { return document.getElementById(i); };
+    var cur = list[0], img = null, nilai = (function () { try { return JSON.parse(sessionStorage.getItem('osis-nt') || '{}') || {}; } catch (e) { return {}; } })(), $ = function (i) { return document.getElementById(i); };
 
     function ui() {
       root.innerHTML = '<div class="nt"><div class="nt-view">' + (list.length > 1 ? '<div class="nt-tpl" id="nt-tpl">' + list.map(function (t, i) { return '<button type="button" data-t="' + i + '" class="' + (t === cur ? 'on' : '') + '">' + esc(t.judul) + '</button>'; }).join('') + '</div>' : '') +
@@ -80,10 +80,10 @@
       return new Blob(parts, { type: 'application/pdf' });
     }
 
-    root.addEventListener('input', function (e) { var k = e.target.dataset && e.target.dataset.k; if (k) { nilai[k] = e.target.value; if (img) gambar(); } });
+    root.addEventListener('input', function (e) { var k = e.target.dataset && e.target.dataset.k; if (k) { nilai[k] = e.target.value; try { sessionStorage.setItem('osis-nt', JSON.stringify(nilai)); } catch (x) {} if (img) gambar(); } });
     root.addEventListener('change', function (e) { if (e.target.id === 'nt-lay') $('nt-cp').hidden = e.target.value === '1'; });
     root.addEventListener('click', function (e) {
-      var tb = e.target.closest('[data-t]'); if (tb) { cur = list[+tb.dataset.t]; nilai = {}; ui(); return; }
+      var tb = e.target.closest('[data-t]'); if (tb) { cur = list[+tb.dataset.t]; nilai = {}; try { sessionStorage.removeItem('osis-nt'); } catch (x) {} ui(); return; }
       var id = e.target.id;
       if (id === 'nt-png') { if (kosong()) return; hasil().toBlob(function (b) { simpan(b, nama() + '.png'); }, 'image/png'); }
       if (id === 'nt-pdf') { if (kosong()) return; simpan(pdf(hasil(), tata()), nama() + '.pdf'); }

@@ -591,7 +591,7 @@
   /* ---------- moderasi galeri twibbon ---------- */
   function galeriTw() {
     var pane = document.getElementById('pane'); pane.innerHTML = '<p class="empty">Memuat...</p>';
-    sb.from('osis_twibbon_galeri').select('id,kampanye,foto,nama,created_at').order('created_at', { ascending: false }).limit(200).then(function (r) {
+    sb.from('osis_twibbon_galeri').select('id,kampanye,foto,nama,caption,created_at').order('created_at', { ascending: false }).limit(200).then(function (r) {
       if (r.error) { pane.innerHTML = '<p class="empty">Galeri belum bisa dimuat. Pastikan migrasi database v14 sudah dijalankan.</p>'; return; }
       var L = r.data || [], mb = sb.storage.from('osis-twibbon');
       pane.innerHTML = '<div class="bar"><p class="meta2">' + L.length + ' foto dari pengunjung (terbaru di atas). Foto langsung tampil di kampanye; hapus yang tidak pantas.</p></div>' +

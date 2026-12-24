@@ -55,7 +55,7 @@
     var a = e.target.closest && e.target.closest('a'); if (!a) return;
     if (a.hasAttribute('data-soon')) { e.preventDefault(); toast('Halaman ini segera hadir'); return; }
     var h = a.getAttribute('href');
-    if (!h || h.charAt(0) === '#' || a.target === '_blank' || /^(https?:|mailto:)/.test(h) || e.metaKey || e.ctrlKey) return;
+    if (!h || h.charAt(0) === '#' || a.hasAttribute('download') || /^(blob:|data:)/.test(h) || a.target === '_blank' || /^(https?:|mailto:)/.test(h) || e.metaKey || e.ctrlKey) return;
     e.preventDefault(); document.body.classList.add('page-out'); setTimeout(function () { location.href = h; }, 220);
   });
   addEventListener('pageshow', function () { document.body.classList.remove('page-out'); });

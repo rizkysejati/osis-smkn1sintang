@@ -57,7 +57,7 @@
   (function () {
     var t = (D.twibbon || []).filter(function (c) { return c.bingkai && c.bingkai.length && !(c.berakhir && new Date(c.berakhir + 'T23:59:59+07:00') < new Date()); })[0];
     if (!t) return;
-    var f = t.preview || (typeof t.bingkai[0] === 'string' ? t.bingkai[0] : t.bingkai[0].src);
+    var f = typeof t.bingkai[0] === 'string' ? t.bingkai[0] : t.bingkai[0].src;
     $('twBan').innerHTML = '<a class="tw-ban-a" href="twibbon/' + encodeURIComponent(t.id) + '"><span class="tw-ban-i"><img src="' + esc(OSISU.abs(f)) + '" alt="" loading="lazy"></span><span class="tw-ban-t"><small>Twibbon</small><b>' + esc(t.judul) + '</b><em>' + esc(t.deskripsi || 'Pasang bingkai, lalu bagikan ke teman-temanmu.') + '</em><i>Pakai twibbon \u2192</i></span></a>';
     $('twibbon').hidden = false;
   })();

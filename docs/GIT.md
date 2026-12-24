@@ -29,6 +29,7 @@ Satu repository, banyak versi. Setiap versi = satu **commit** + satu **tag** (v1
 | v13.3.1 | Perbaikan: foto besar sekarang tampil di atas jendela album (sebelumnya tertutup) |
 | v13.3.2 | Album The Final Chapter jadi satu foto panorama besar |
 | v14 | Fitur baru: Twibbon (frame/background, penghitung, galeri pengunjung, pratinjau tautan) dan Cetak Nametag (PNG/PDF/cetak), kelola lewat Admin |
+| v14.1 | Perbaikan: unduhan twibbon tidak lagi membuka tab, progres tersimpan, angka bisa diketik, tombol Kirim ke galeri, scroll galeri tidak loncat, izin database |
 
 ## A. Persiapan sekali saja
 1. Pasang Git (git-scm.com) dan buat akun GitHub.

@@ -68,3 +68,6 @@ Keamanan memakai RLS di database, bukan hanya tampilan. Kunci di `js/data.js` (`
 ## v14: Twibbon dan Nametag
 - Migrasi `osis_v14_twibbon` (sudah diterapkan): tabel `osis_twibbon_unduh` (hitungan pemakai) dan `osis_twibbon_galeri` (foto pengunjung, tampil langsung, admin bisa hapus, batas 20 unggahan per menit), fungsi `osis_twibbon_hitung(k)`, bucket publik `osis-twibbon` (maks 1,5 MB, jpeg/png/webp, pengunjung hanya boleh mengunggah ke `galeri/`).
 - Migrasi `osis_v14_jenis_twibbon_nametag` (sudah diterapkan): `osis_konten.jenis` kini boleh `twibbon` dan `nametag`.
+
+## v14.1
+- Migrasi `osis_v14_1_hak_akses_caption` (sudah diterapkan): memberi hak akses tabel twibbon (anon boleh mengirim ke galeri dan penghitung, admin boleh melihat dan menghapus) dan menambah kolom `caption` pada `osis_twibbon_galeri`. Catatan: di proyek ini tabel baru tidak otomatis mendapat hak akses, jadi setiap tabel baru perlu `grant` eksplisit.
