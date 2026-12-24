@@ -32,6 +32,7 @@ Satu repository, banyak versi. Setiap versi = satu **commit** + satu **tag** (v1
 | v14.1 | Perbaikan: unduhan twibbon tidak lagi membuka tab, progres tersimpan, angka bisa diketik, tombol Kirim ke galeri, scroll galeri tidak loncat, izin database |
 | v14.2 | Twibbon: filter, blur, tombol zoom/putar/undo, caption berisi isian, layar proses dan hasil unduh, bagikan foto+caption, tautan pendek; Nametag: daftar thumbnail dan alamat /nametag/id; Admin: undo editor kolom, statistik pemakai twibbon |
 | v14.3 | Twibbon: panel Foto/Filter/Caption bisa dilipat (Foto terbuka), tombol Tengahkan, panah nudge, caption berisi dropdown `[[Jurusan\|DKV, TKJ]]`, form Kirim ke galeri tersambung caption + kelas, 3 bingkai baru (MPLS 2025, MPLS 2024, HUT RI 2023); Nametag: kolom Pilihan (dropdown); Admin: Reset pendukung; tombol lebih ringkas; kartu mengisi ruang; footer + pencarian memuat Twibbon dan Nametag |
+| v14.4 | Bingkai tanpa watermark Twibbonize; twibbon 2023-2025 bertanda berakhir; nama jurusan lengkap di dropdown; kartu caption baru; kolom Pendukung awal per kampanye di Admin |
 
 ## A. Persiapan sekali saja
 1. Pasang Git (git-scm.com) dan buat akun GitHub.

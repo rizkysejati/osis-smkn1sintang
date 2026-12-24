@@ -26,7 +26,7 @@
       return '<a class="twc' + (end ? ' end' : '') + '" href="' + esc(tautan(c.id)) + '"><span class="twc-i fit" style="--img:url(' + OSISU.abs(pv) + ')"><img src="' + esc(pv) + '" alt="" loading="lazy">' + (end ? '<em>Berakhir</em>' : '') + '</span>' +
         '<span class="twc-t"><b>' + esc(c.judul) + '</b><small data-n="' + esc(c.id) + '"></small><span class="twc-go">Pilih fotomu &rarr;</span></span></a>';
     }).join('') + '</div>';
-    rows.forEach(function (c) { hitung(c.id).then(function (n) { var e = root.querySelector('[data-n="' + c.id + '"]'); if (e && n !== null) e.textContent = angka(n) + ' pendukung'; }); });
+    rows.forEach(function (c) { hitung(c.id).then(function (n) { var aw = +c.pendukungAwal || 0, e = root.querySelector('[data-n="' + c.id + '"]'); if (n === null && !aw) return; if (e) e.textContent = angka((n || 0) + aw) + ' pendukung'; }); });
     OSISFX.scan && OSISFX.scan();
   }
 
@@ -70,7 +70,7 @@
       '<div class="tw-tb"><button type="button" id="tw-un" title="Urungkan (Ctrl+Z)" disabled>\u21b6 Urungkan</button><button type="button" id="tw-re" title="Ulangi (Ctrl+Y)" disabled>\u21b7 Ulangi</button><button type="button" id="tw-reset">Atur ulang</button></div>' +
       '<p class="hint">Fotomu otomatis pas di tengah. Geser langsung di pratinjau, cubit dua jari untuk zoom dan putar, ketuk dua kali untuk menengahkan. Di laptop: scroll mouse atau tombol panah.</p></div></section>' +
       (CF ? '<section class="tw-ac" data-ac="filter"><button type="button" class="tw-ach" data-tab="filter" aria-expanded="false">Filter<i aria-hidden="true"></i></button><div class="tw-pn" data-pn="filter" hidden><div class="tw-fil" id="tw-fil">' + FIL.map(function (f, i) { return '<button type="button" data-f="' + i + '">' + f[1] + '</button>'; }).join('') + '</div>' + (BG ? '' : '<label class="tw-sw"><input type="checkbox" id="tw-blur" checked><span>Blur latar (isi ruang kosong dengan fotomu yang di-blur)</span></label>') + sl('br', 'Kecerahan', 50, 150, 1) + sl('ct', 'Kontras', 50, 150, 1) + '</div></section>' : '') +
-      '<section class="tw-ac" data-ac="cap"><button type="button" class="tw-ach" data-tab="cap" aria-expanded="false">Caption<i aria-hidden="true"></i></button><div class="tw-pn" data-pn="cap" hidden>' + (capF.length ? '<p class="hint">Isi dulu, caption di bawah otomatis ikut berubah.</p>' + '<div id="tw-capf">' + capF.map(capField).join('') + '</div>' : '') + '<textarea id="tw-cap" rows="6" readonly aria-label="Caption siap pakai"></textarea><button type="button" class="btn btn-dark" id="tw-copy">Salin caption</button></div></section></div>' +
+      '<section class="tw-ac" data-ac="cap"><button type="button" class="tw-ach" data-tab="cap" aria-expanded="false">Caption<i aria-hidden="true"></i></button><div class="tw-pn" data-pn="cap" hidden>' + (capF.length ? '<p class="hint">Isi dulu, caption di bawah otomatis ikut berubah.</p>' + '<div id="tw-capf">' + capF.map(capField).join('') + '</div>' : '') + '<label class="tw-cl" for="tw-cap">Caption siap pakai</label><textarea id="tw-cap" rows="4" readonly aria-label="Caption siap pakai"></textarea><button type="button" class="btn btn-dark" id="tw-copy">Salin caption</button></div></section></div>' +
       '<div class="tw-save" id="tw-save" hidden>' +
       '<div class="tw-row"><button type="button" class="btn btn-yellow" id="tw-dl">Unduh</button><select id="tw-fmt" aria-label="Format"><option value="png">PNG</option><option value="jpg">JPG</option></select><button type="button" class="btn btn-dark" id="tw-share">Bagikan</button></div><button type="button" class="btn btn-dark tw-galbtn" id="tw-galbtn">Kirim ke galeri kampanye</button></div>' +
       '<p class="hint">Fotomu diproses di perangkatmu dan tidak dikirim ke mana pun, kecuali kamu menekan Kirim ke galeri.</p></div></div>' +
@@ -252,7 +252,7 @@
     }
     $('tw-galbtn').addEventListener('click', bukaGaleri);
     /* caption: isian, salin, bagikan */
-    function capUpdate() { var t = $('tw-cap'); if (t) t.value = capLengkap(); }
+    function capUpdate() { var t = $('tw-cap'); if (t) { t.value = capLengkap(); t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight + 2, 420) + 'px'; } }
     root.addEventListener('input', function (e) {
       var i = e.target.dataset && e.target.dataset.cf; if (i === undefined) return;
       capV[capF[+i]] = e.target.value; try { sessionStorage.setItem(KEY + '-c', JSON.stringify(capV)); } catch (x) {} capUpdate();
@@ -311,7 +311,7 @@
         }, 80);
       });
     });
-    function tampilN(n) { var e = $('tw-n'); if (n === null || n === undefined) return; e.hidden = false; e.textContent = angka(n) + ' pendukung'; }
+    function tampilN(n) { var e = $('tw-n'), aw = +c.pendukungAwal || 0; if ((n === null || n === undefined) && !aw) return; e.hidden = false; e.textContent = angka((n || 0) + aw) + ' pendukung'; }
     function galeri() {
       api('/rest/v1/osis_twibbon_galeri?select=foto,nama,caption,created_at&kampanye=eq.' + encodeURIComponent(c.id) + '&order=created_at.desc&limit=60').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (a) {
         var g = $('twg'); if (!g) return;

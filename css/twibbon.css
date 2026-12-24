@@ -97,3 +97,8 @@ select.tw-cf{appearance:auto}
 .twl>.twc:only-child .twc-t{padding:20px 24px}
 .ntl>.twc:only-child .twc-i{aspect-ratio:1063/650;max-height:none}
 @media(max-width:560px){.twl>.twc:only-child{grid-template-columns:1fr}}
+
+/* v14.4: kartu caption */
+#tw-cap{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:14px;line-height:1.65;padding:14px 16px;border-radius:14px;border:1px solid var(--line);border-left:4px solid var(--yellow);background:var(--surface);color:inherit;resize:none;overflow:auto;min-height:120px;white-space:pre-wrap}
+.tw-cl{font-weight:700;font-size:13px;margin-top:4px}
+.tw-pn .tw-cf{font:inherit;font-size:14px}

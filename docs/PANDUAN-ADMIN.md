@@ -106,3 +106,6 @@ Kampanye twibbon yang aktif tampil otomatis sebagai banner di beranda.
 - **Nametag**: di editor kolom, ubah "Jenis isian" menjadi Pilihan (dropdown) lalu isi daftar pilihan dipisah koma.
 - **Reset pendukung**: Admin, Statistik, tombol "Reset pendukung: (kampanye)". Ada konfirmasi, hitungan kembali 0.
 - Mengubah caption/data kampanye: lakukan lewat Admin (data di database menggantikan data awal di `js/data.js`).
+
+## v14.4: Pendukung awal
+Di Admin, Kelola konten, Twibbon, isi kolom **Pendukung awal** (angka). Angka yang tampil di web = pendukung awal + jumlah unduhan baru. Reset pendukung hanya menghapus unduhan baru, angka awal tetap.
