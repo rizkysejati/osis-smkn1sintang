@@ -1,6 +1,6 @@
 /* Service worker OSIS: halaman selalu diambil dari jaringan lebih dulu (supaya update cepat tampil),
    salinan tersimpan dipakai saat offline. Data Supabase dan API tidak pernah disimpan. */
-var VER = 'osis-v14-2', SHELL = ['/offline', '/assets/img/logo-osis.png', '/assets/img/favicon.png', '/css/base.css'];
+var VER = 'osis-v14-3', SHELL = ['/offline', '/assets/img/logo-osis.png', '/assets/img/favicon.png', '/css/base.css'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(VER).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (n) { return n !== VER; }).map(function (n) { return caches.delete(n); })); }).then(function () { return self.clients.claim(); }));

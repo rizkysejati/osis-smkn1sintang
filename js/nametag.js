@@ -23,7 +23,11 @@
     function ui() {
       root.innerHTML = '<div class="nt"><div class="nt-view">' + '<div class="nt-prev"><canvas id="nt-cv"></canvas></div><p class="hint" style="margin:0;font-size:13px;color:var(--muted)">' + esc(cur.judul) + '</p></div>' +
         '<form class="nt-f" id="nt-f" novalidate>' + cur.kolom.map(function (k) {
-          return '<div><label for="k-' + esc(k.id) + '">' + esc(k.label) + '</label><input type="text" id="k-' + esc(k.id) + '" data-k="' + esc(k.id) + '" maxlength="60" placeholder="' + esc(k.hint || '') + '" autocomplete="off" value="' + esc(nilai[k.id] || '') + '"></div>';
+          var v = nilai[k.id] || '', id = esc(k.id), op = (k.tipe === 'pilihan' && (k.opsi || []).length) ? k.opsi : null;
+          var inp = function (hid) { return '<input type="text" id="k-' + id + '" data-k="' + id + '" maxlength="60" placeholder="' + esc(op ? 'Ketik ' + k.label : (k.hint || '')) + '" autocomplete="off" value="' + esc(op ? (op.indexOf(v) < 0 ? v : '') : v) + '"' + (hid ? ' hidden' : '') + '>'; };
+          if (!op) return '<div><label for="k-' + id + '">' + esc(k.label) + '</label>' + inp(false) + '</div>';
+          var lain = !!v && op.indexOf(v) < 0;
+          return '<div><label for="ks-' + id + '">' + esc(k.label) + '</label><select id="ks-' + id + '" data-ks="' + id + '"><option value="">' + esc(k.hint || 'Pilih') + '</option>' + op.map(function (x) { return '<option value="' + esc(x) + '"' + (x === v ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('') + (k.lain === false ? '' : '<option value="__lain"' + (lain ? ' selected' : '') + '>Lainnya, tulis sendiri</option>') + '</select>' + (k.lain === false ? '' : inp(!lain)) + '</div>';
         }).join('') +
         '<div class="nt-opt"><h4>Pilihan cetak</h4><div><label for="nt-lay">Jumlah nametag per lembar</label><select id="nt-lay"><option value="1">Satu nametag (ukuran 10 cm)</option><option value="6">6 per lembar A4</option><option value="8">8 per lembar A4</option></select></div>' +
         '<div id="nt-cp" hidden><label for="nt-n">Jumlah salinan</label><input type="text" inputmode="numeric" id="nt-n" value="6" maxlength="3"></div></div>' +
@@ -93,6 +97,10 @@
     }
 
     root.addEventListener('input', function (e) { var k = e.target.dataset && e.target.dataset.k; if (k) { nilai[k] = e.target.value; try { sessionStorage.setItem(KEY, JSON.stringify(nilai)); } catch (x) {} if (img) gambar(); } });
+    root.addEventListener('change', function (e) {
+      var ks = e.target.dataset && e.target.dataset.ks;
+      if (ks) { var x = $('k-' + ks); if (e.target.value === '__lain') { x.hidden = false; x.focus(); nilai[ks] = x.value; } else { if (x) x.hidden = true; nilai[ks] = e.target.value; } try { sessionStorage.setItem(KEY, JSON.stringify(nilai)); } catch (z) {} if (img) gambar(); }
+    });
     root.addEventListener('change', function (e) { if (e.target.id === 'nt-lay') $('nt-cp').hidden = e.target.value === '1'; });
     root.addEventListener('click', function (e) {
       var id = e.target.id;

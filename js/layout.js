@@ -76,7 +76,7 @@
         '<div class="f-brand"><div class="f-logo"><img src="assets/img/logo-osis.png" alt=""><div><b>' + esc(D.namaPanjang) + '</b><small>Kabinet ' + esc(D.kabinet.nama) + ' \u00B7 ' + esc(D.masaBakti) + '</small></div></div>' +
         '<p>' + esc(D.alamat) + '</p>' + (file === 'kontak' ? '' : '<div class="f-mini"><iframe title="Peta lokasi" src="' + D.petaEmbed + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><div><a href="' + D.petaArah + '" target="_blank" rel="noopener">Petunjuk arah &rarr;</a><a href="tel:' + D.telepon + '">' + esc(D.teleponTampil) + '</a></div></div>') + '</div>' +
         '<div class="f-col"><h4>JELAJAH</h4><div class="f-links">' + pick(['Beranda', 'Tentang & Kabinet', 'Pengurus', 'Program Kerja', 'Riwayat', 'Galeri', 'Berita']) + '</div></div>' +
-        '<div class="f-col"><h4>LAYANAN</h4><div class="f-links">' + pick(['Ekstrakurikuler', 'Pendaftaran Lomba', 'Kotak Aspirasi', 'Kontak']) + '</div></div>' +
+        '<div class="f-col"><h4>LAYANAN</h4><div class="f-links">' + pick(['Ekstrakurikuler', 'Pendaftaran Lomba', 'Kotak Aspirasi', 'Twibbon', 'Cetak Nametag', 'Kontak']) + '</div></div>' +
         '<div class="f-col f-soc"><h4>TERHUBUNG</h4>' + soc + '</div></div>' +
 
         '<div class="f-bottom"><span>\u00A9 2026 ' + esc(D.namaPanjang) + '</span>' +

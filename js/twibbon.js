@@ -45,11 +45,17 @@
         try { if (!st.img) return sessionStorage.removeItem(KEY); var d = { x: st.x, y: st.y, zoom: st.zoom, rot: st.rot, flip: st.flip, fl: st.fl, br: st.br, ct: st.ct, blur: st.blur, fi: fi }; if (bersih === 'foto' || !simpanLokal.f) { var k = Math.min(1, 1600 / Math.max(st.img.width, st.img.height)), t = document.createElement('canvas'); t.width = Math.round(st.img.width * k); t.height = Math.round(st.img.height * k); t.getContext('2d').drawImage(st.img, 0, 0, t.width, t.height); simpanLokal.f = t.toDataURL('image/jpeg', .85); } d.foto = simpanLokal.f; sessionStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
       }, 350);
     }
-    var capTpl = (c.caption || '') + (c.hashtag && (c.caption || '').indexOf(c.hashtag) < 0 ? '\n\n' + c.hashtag : ''), capF = [], capV = {};
-    capTpl.replace(/\[\[([^\]]+)\]\]/g, function (m, a) { a = a.trim(); if (capF.indexOf(a) < 0) capF.push(a); return m; });
+    var capTpl = (c.caption || '') + (c.hashtag && (c.caption || '').indexOf(c.hashtag) < 0 ? '\n\n' + c.hashtag : ''), capF = [], capO = {}, capV = {};
+    capTpl.replace(/\[\[([^\]]+)\]\]/g, function (m, a) { var p = a.split('|'), k = p[0].trim(); if (capF.indexOf(k) < 0) { capF.push(k); capO[k] = p[1] ? p[1].split(',').map(function (x) { return x.trim(); }).filter(Boolean) : []; } return m; });
     try { capV = JSON.parse(sessionStorage.getItem(KEY + '-c') || '{}') || {}; } catch (e) {}
-    function capText() { return capTpl.replace(/\[\[([^\]]+)\]\]/g, function (m, a) { a = a.trim(); return (capV[a] || '').trim() || '[[' + a + ']]'; }); }
+    function capText() { return capTpl.replace(/\[\[([^\]]+)\]\]/g, function (m, a) { var k = a.split('|')[0].trim(); return (capV[k] || '').trim() || '[[' + k + ']]'; }); }
     function capKurang() { return capF.filter(function (a) { return !(capV[a] || '').trim(); }); }
+    function capField(a, i) {
+      var o = capO[a], v = capV[a] || '';
+      if (!o.length) return '<input type="text" class="tw-cf" data-cf="' + i + '" maxlength="80" placeholder="' + esc(a) + '" aria-label="' + esc(a) + '" value="' + esc(v) + '">';
+      var lain = v && o.indexOf(v) < 0;
+      return '<select class="tw-cf" data-cs="' + i + '" aria-label="' + esc(a) + '"><option value="">Pilih ' + esc(a) + '</option>' + o.map(function (x) { return '<option value="' + esc(x) + '"' + (x === v ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('') + '<option value="__lain"' + (lain ? ' selected' : '') + '>Lainnya, ketik sendiri</option></select><input type="text" class="tw-cf" data-cf="' + i + '" maxlength="80" placeholder="Ketik ' + esc(a) + '" aria-label="' + esc(a) + ' (ketik sendiri)" value="' + (lain ? esc(v) : '') + '"' + (lain ? '' : ' hidden') + '>';
+    }
     var link = location.origin + '/twibbon/' + encodeURIComponent(c.id);
     function capLengkap() { return capText() + '\n\n' + link; }
     root.innerHTML = '<div class="tw">' +
@@ -58,14 +64,15 @@
       (end ? '<p class="note">Kampanye ini sudah berakhir.</p>' : '') +
       '<div class="tw-pick"><button type="button" class="btn btn-yellow" id="tw-pick"' + (end ? ' disabled' : '') + '>Pilih foto</button><input type="file" id="tw-file" accept="image/*" hidden><button type="button" class="btn btn-dark" id="tw-link">Bagikan link twibbon</button></div>' +
       '<div class="tw-ctl" id="tw-ctl" hidden>' +
+      '<section class="tw-ac on" data-ac="foto"><button type="button" class="tw-ach" data-tab="foto" aria-expanded="true">Foto<i aria-hidden="true"></i></button><div class="tw-pn" data-pn="foto">' +
       sl('zoom', 'Perbesar / perkecil', 0.2, 4, 0.01) + sl('rot', 'Putar', -180, 180, 1, '\u00b0') + sl('x', 'Geser kiri / kanan', 0, 1, 0.002) + sl('y', 'Geser atas / bawah', 0, 1, 0.002) +
-      '<div class="tw-tools"><button type="button" id="tw-zm" aria-label="Perkecil" title="Perkecil">\u2212</button><button type="button" id="tw-zp" aria-label="Perbesar" title="Perbesar">+</button><button type="button" id="tw-rl" aria-label="Putar kiri" title="Putar kiri">\u21ba</button><button type="button" id="tw-rr" aria-label="Putar kanan" title="Putar kanan">\u21bb</button><span class="sp"></span><button type="button" id="tw-un" aria-label="Urungkan (Ctrl+Z)" title="Urungkan (Ctrl+Z)" disabled>\u21b6</button><button type="button" id="tw-re" aria-label="Ulangi (Ctrl+Y)" title="Ulangi (Ctrl+Y)" disabled>\u21b7</button></div>' +
-      (CF ? '<div class="tw-fl"><b>Filter</b><div class="tw-fil" id="tw-fil">' + FIL.map(function (f, i) { return '<button type="button" data-f="' + i + '">' + f[1] + '</button>'; }).join('') + '</div>' + (BG ? '' : '<label class="tw-sw"><input type="checkbox" id="tw-blur" checked><span>Blur latar (isi ruang kosong dengan fotomu yang di-blur)</span></label>') + sl('br', 'Kecerahan', 50, 150, 1) + sl('ct', 'Kontras', 50, 150, 1) + '</div>' : '') +
-      '<div class="tw-row"><button type="button" class="btn btn-dark" id="tw-flip">Cermin</button><button type="button" class="btn btn-dark" id="tw-reset">Atur ulang</button></div>' +
-      '<p class="hint">Di layar sentuh: geser foto dengan satu jari, cubit dengan dua jari untuk memperbesar dan memutar. Di laptop: tarik fotonya atau scroll mouse.</p></div>' +
+      '<div class="tw-tb"><button type="button" class="ic" id="tw-zm" aria-label="Perkecil" title="Perkecil">\u2212</button><button type="button" class="ic" id="tw-zp" aria-label="Perbesar" title="Perbesar">+</button><button type="button" class="ic" id="tw-rl" aria-label="Putar kiri" title="Putar kiri">\u21ba</button><button type="button" class="ic" id="tw-rr" aria-label="Putar kanan" title="Putar kanan">\u21bb</button><button type="button" id="tw-flip">Cermin</button><button type="button" id="tw-ctr">Tengahkan</button></div>' +
+      '<div class="tw-tb"><button type="button" id="tw-un" title="Urungkan (Ctrl+Z)" disabled>\u21b6 Urungkan</button><button type="button" id="tw-re" title="Ulangi (Ctrl+Y)" disabled>\u21b7 Ulangi</button><button type="button" id="tw-reset">Atur ulang</button></div>' +
+      '<p class="hint">Fotomu otomatis pas di tengah. Geser langsung di pratinjau, cubit dua jari untuk zoom dan putar, ketuk dua kali untuk menengahkan. Di laptop: scroll mouse atau tombol panah.</p></div></section>' +
+      (CF ? '<section class="tw-ac" data-ac="filter"><button type="button" class="tw-ach" data-tab="filter" aria-expanded="false">Filter<i aria-hidden="true"></i></button><div class="tw-pn" data-pn="filter" hidden><div class="tw-fil" id="tw-fil">' + FIL.map(function (f, i) { return '<button type="button" data-f="' + i + '">' + f[1] + '</button>'; }).join('') + '</div>' + (BG ? '' : '<label class="tw-sw"><input type="checkbox" id="tw-blur" checked><span>Blur latar (isi ruang kosong dengan fotomu yang di-blur)</span></label>') + sl('br', 'Kecerahan', 50, 150, 1) + sl('ct', 'Kontras', 50, 150, 1) + '</div></section>' : '') +
+      '<section class="tw-ac" data-ac="cap"><button type="button" class="tw-ach" data-tab="cap" aria-expanded="false">Caption<i aria-hidden="true"></i></button><div class="tw-pn" data-pn="cap" hidden>' + (capF.length ? '<p class="hint">Isi dulu, caption di bawah otomatis ikut berubah.</p>' + '<div id="tw-capf">' + capF.map(capField).join('') + '</div>' : '') + '<textarea id="tw-cap" rows="6" readonly aria-label="Caption siap pakai"></textarea><button type="button" class="btn btn-dark" id="tw-copy">Salin caption</button></div></section></div>' +
       '<div class="tw-save" id="tw-save" hidden>' +
-      '<div class="tw-row"><button type="button" class="btn btn-yellow" id="tw-dl">Unduh</button><select id="tw-fmt" aria-label="Format"><option value="png">PNG</option><option value="jpg">JPG</option></select><button type="button" class="btn btn-dark" id="tw-share">Bagikan</button></div><button type="button" class="btn btn-dark tw-galbtn" id="tw-galbtn">Kirim ke galeri kampanye</button><p class="hint">Mau fotomu tampil di galeri pengunjung di bawah? Tekan Kirim ke galeri, isi nama dan caption.</p></div>' +
-      '<div class="tw-cap"><label for="tw-cap">Caption siap pakai</label>' + (capF.length ? '<p class="hint" style="margin:0">Isi dulu, caption di bawah otomatis ikut berubah.</p>' + capF.map(function (a, i) { return '<input type="text" class="tw-cf" data-cf="' + i + '" maxlength="80" placeholder="' + esc(a) + '" aria-label="' + esc(a) + '" value="' + esc(capV[a] || '') + '">'; }).join('') : '') + '<textarea id="tw-cap" rows="7" readonly></textarea><button type="button" class="btn btn-dark" id="tw-copy">Salin caption</button></div>' +
+      '<div class="tw-row"><button type="button" class="btn btn-yellow" id="tw-dl">Unduh</button><select id="tw-fmt" aria-label="Format"><option value="png">PNG</option><option value="jpg">JPG</option></select><button type="button" class="btn btn-dark" id="tw-share">Bagikan</button></div><button type="button" class="btn btn-dark tw-galbtn" id="tw-galbtn">Kirim ke galeri kampanye</button></div>' +
       '<p class="hint">Fotomu diproses di perangkatmu dan tidak dikirim ke mana pun, kecuali kamu menekan Kirim ke galeri.</p></div></div>' +
       '<div class="tw-gal"><h3>Galeri pengunjung</h3><div class="twg" id="twg"><p class="empty">Memuat...</p></div></div>';
     function sl(k, lab, mn, mx, stp, u) { var f = (k === 'rot' || k === 'br' || k === 'ct') ? 1 : 100; return '<div class="tw-sl"><label for="s-' + k + '">' + lab + '</label><div class="tw-sr"><input type="range" id="s-' + k + '" data-s="' + k + '" min="' + mn + '" max="' + mx + '" step="' + stp + '"><span class="tw-num"><input type="number" inputmode="decimal" id="n-' + k + '" data-nn="' + k + '" min="' + mn * f + '" max="' + mx * f + '" step="1" aria-label="' + lab + ' (angka)"><small>' + (k === 'rot' ? '\u00b0' : '%') + '</small></span></div></div>'; }
@@ -142,13 +149,24 @@
       im.onerror = function () { URL.revokeObjectURL(u); if (heic) UI.gagal('Format HEIC belum bisa dibuka', 'Foto dari iPhone sering berformat HEIC. Ubah dulu ke JPG (Pengaturan > Kamera > Format > Paling Kompatibel, atau ekspor foto sebagai JPG), lalu pilih lagi.'); else UI.gagal('Foto tidak bisa dibuka', 'Coba pilih foto lain.'); };
       im.src = u;
     });
+    root.addEventListener('click', function (e) {
+      var t = e.target.closest('[data-tab]'); if (!t) return;
+      var sec = t.parentNode, buka = !sec.classList.contains('on'); sec.classList.toggle('on', buka); t.setAttribute('aria-expanded', buka); sec.querySelector('[data-pn]').hidden = !buka;
+    });
     root.addEventListener('input', function (e) {
       var k = e.target.dataset && e.target.dataset.s, n = e.target.dataset && e.target.dataset.nn;
       if (k) st[k] = +e.target.value;
       else if (n) { var v = parseFloat(e.target.value); if (isNaN(v)) return; var f = (n === 'rot' || n === 'br' || n === 'ct') ? 1 : 100, sd = $('s-' + n); st[n] = Math.max(+sd.min, Math.min(+sd.max, v / f)); }
       else return; sinkron(); gambar(); simpanLokal();
     });
-    root.addEventListener('change', function (e) { var t = e.target; if (t.dataset && (t.dataset.nn || t.dataset.s)) { sinkron(); komit(); } });
+    root.addEventListener('change', function (e) {
+      var t = e.target, i = t.dataset && t.dataset.cs;
+      if (t.dataset && (t.dataset.nn || t.dataset.s)) { sinkron(); komit(); return; }
+      if (i === undefined) return;
+      var a = capF[+i], x = t.parentNode.querySelector('[data-cf="' + i + '"]');
+      if (t.value === '__lain') { x.hidden = false; x.focus(); capV[a] = x.value; } else { x.hidden = true; capV[a] = t.value; }
+      try { sessionStorage.setItem(KEY + '-c', JSON.stringify(capV)); } catch (z) {} capUpdate();
+    });
     $('tw-fil') && $('tw-fil').addEventListener('click', function (e) { var b = e.target.closest('[data-f]'); if (!b) return; st.fl = +b.dataset.f; ui2(); gambar(); komit(); });
     $('tw-blur') && $('tw-blur').addEventListener('change', function () { st.blur = this.checked; gambar(); komit(); });
     function zr(dz, dr) { if (!st.img) return; if (dz) st.zoom = Math.max(.2, Math.min(4, st.zoom * dz)); if (dr) st.rot = ((st.rot + dr + 540) % 360) - 180; sinkron(); gambar(); komit(); }
@@ -159,6 +177,14 @@
       if (!(e.ctrlKey || e.metaKey) || !st.img) return; var t = e.target, tg = t && t.tagName, ty = t && t.type;
       if (tg === 'TEXTAREA' || (tg === 'INPUT' && /^(text|search|number)$/.test(ty))) return;
       var k = e.key.toLowerCase(); if (k === 'z' && !e.shiftKey) { e.preventDefault(); urung(); } else if (k === 'y' || (k === 'z' && e.shiftKey)) { e.preventDefault(); ulang(); }
+    });
+    function tengah() { if (!st.img) return; st.x = hole.cx; st.y = hole.cy; sinkron(); gambar(); komit(); }
+    $('tw-ctr').addEventListener('click', tengah); cv.addEventListener('dblclick', tengah);
+    var tkp = null;
+    document.addEventListener('keydown', function (e) {
+      if (!st.img || e.ctrlKey || e.metaKey || e.altKey || !/^Arrow/.test(e.key)) return; var t = e.target, tg = t && t.tagName; if (/^(INPUT|TEXTAREA|SELECT)$/.test(tg)) return;
+      e.preventDefault(); var d = e.shiftKey ? .02 : .004; if (e.key === 'ArrowLeft') st.x -= d; else if (e.key === 'ArrowRight') st.x += d; else if (e.key === 'ArrowUp') st.y -= d; else st.y += d;
+      st.x = Math.max(0, Math.min(1, st.x)); st.y = Math.max(0, Math.min(1, st.y)); gambar(); clearTimeout(tkp); tkp = setTimeout(komit, 350);
     });
     $('tw-flip').addEventListener('click', function () { st.flip = !st.flip; gambar(); komit(); });
     $('tw-reset').addEventListener('click', function () { atur(); ui2(); komit(); });
@@ -196,17 +222,32 @@
           .catch(function () { tutup(true); UI.gagal('Gagal mengirim ke galeri', 'Coba lagi sebentar lagi.'); });
       }, 'image/jpeg', .82);
     }
+    function namaKey() { for (var i = 0; i < capF.length; i++) if (/nama/i.test(capF[i])) return capF[i]; return null; }
+    function simpanCap() { try { sessionStorage.setItem(KEY + '-c', JSON.stringify(capV)); } catch (x) {} var f = $('tw-capf'); if (f) f.innerHTML = capF.map(capField).join(''); capUpdate(); }
     function bukaGaleri() {
-      if (!st.img) return; var o = render(Math.min(W, 2000)), pv = render(360).toDataURL('image/jpeg', .8);
-      var m = document.createElement('div'); m.className = 'ui-ov on';
-      m.innerHTML = '<form class="ui-box twm" novalidate><h3>Kirim ke galeri</h3><img class="twm-i" src="' + pv + '" alt="Hasil twibbonmu"><label for="twm-n">Namamu (boleh dikosongkan)</label><input id="twm-n" type="text" maxlength="40" placeholder="Contoh: Rizky, kelas X DKV" autocomplete="off"><label for="twm-c">Caption</label><textarea id="twm-c" rows="4" maxlength="400"></textarea><p class="hint">Foto dan caption langsung tampil di galeri publik kampanye ini.</p><div class="ui-btn"><button type="button" class="btn btn-dark" data-x>Batal</button><button type="submit" class="btn btn-yellow">Kirim</button></div></form>';
-      document.body.appendChild(m); document.documentElement.classList.add('ui-lock'); m.querySelector('#twm-c').value = capText();
-      function tutup(keep) { m.remove(); document.documentElement.classList.remove('ui-lock'); }
-      m.querySelector('[data-x]').addEventListener('click', function () { tutup(); });
+      if (!st.img) return; var o = render(Math.min(W, 2000)), pv = render(360).toDataURL('image/jpeg', .8), nk = namaKey();
+      var m = document.createElement('div'), ubah = false; m.className = 'ui-ov on';
+      m.innerHTML = '<form class="ui-box twm" novalidate><h3>Kirim ke galeri</h3><img class="twm-i" src="' + pv + '" alt="Hasil twibbonmu">' +
+        '<label for="twm-n">' + (nk ? esc(nk) : 'Namamu') + '</label><input id="twm-n" type="text" maxlength="40" placeholder="Nama yang tampil di galeri" autocomplete="off" value="' + esc(nk ? (capV[nk] || '') : '') + '">' +
+        '<label for="twm-k">Kelas (boleh dikosongkan)</label><input id="twm-k" type="text" maxlength="20" placeholder="Contoh: X DKV A" autocomplete="off">' +
+        capF.map(function (a, i) { return a === nk ? '' : '<label>' + esc(a) + '</label>' + capField(a, i); }).join('') +
+        '<label for="twm-c">Caption</label><textarea id="twm-c" rows="4" maxlength="1500"></textarea><p class="hint">Foto dan caption langsung tampil di galeri publik kampanye ini.</p><div class="ui-btn"><button type="button" class="btn btn-dark" data-x>Batal</button><button type="submit" class="btn btn-yellow">Kirim</button></div></form>';
+      document.body.appendChild(m); document.documentElement.classList.add('ui-lock');
+      var ta = m.querySelector('#twm-c'); ta.value = capText();
+      function tutup() { m.remove(); document.documentElement.classList.remove('ui-lock'); simpanCap(); }
+      function segar() { if (!ubah) ta.value = capText(); }
+      ta.addEventListener('input', function () { ubah = true; });
+      m.querySelector('#twm-n').addEventListener('input', function (e) { if (nk) { capV[nk] = e.target.value; segar(); } });
+      m.addEventListener('input', function (e) { var i = e.target.dataset && e.target.dataset.cf; if (i === undefined) return; capV[capF[+i]] = e.target.value; segar(); });
+      m.addEventListener('change', function (e) {
+        var t = e.target, i = t.dataset && t.dataset.cs; if (i === undefined) return; var a = capF[+i], x = t.parentNode.querySelector('[data-cf="' + i + '"]');
+        if (t.value === '__lain') { x.hidden = false; x.focus(); capV[a] = x.value; } else { x.hidden = true; capV[a] = t.value; } segar();
+      });
+      m.querySelector('[data-x]').addEventListener('click', tutup);
       m.addEventListener('click', function (e) { if (e.target === m) tutup(); });
       m.firstChild.addEventListener('submit', function (e) {
-        e.preventDefault(); var bt = m.querySelector('[type=submit]'); bt.disabled = true; bt.textContent = 'Mengirim...';
-        kirimGaleri(o, m.querySelector('#twm-n').value.trim().slice(0, 40), m.querySelector('#twm-c').value.trim().slice(0, 400), function (gagal) { if (gagal) { bt.disabled = false; bt.textContent = 'Kirim'; } else tutup(); });
+        e.preventDefault(); var bt = m.querySelector('[type=submit]'), nm = m.querySelector('#twm-n').value.trim(), kl = m.querySelector('#twm-k').value.trim(); bt.disabled = true; bt.textContent = 'Mengirim...';
+        kirimGaleri(o, (nm + (kl ? ' \u00b7 ' + kl : '')).slice(0, 60), ta.value.trim().slice(0, 1500), function (gagal) { if (gagal) { bt.disabled = false; bt.textContent = 'Kirim'; } else tutup(); });
       });
     }
     $('tw-galbtn').addEventListener('click', bukaGaleri);

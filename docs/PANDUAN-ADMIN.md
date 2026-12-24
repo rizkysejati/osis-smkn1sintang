@@ -100,3 +100,9 @@ Kampanye twibbon yang aktif tampil otomatis sebagai banner di beranda.
 - **Nametag:** daftar desain ada di `/nametag`, dan tiap desain punya alamat `/nametag/<tautan pendek>`.
 - **Urungkan:** di editor kolom nametag ada tombol Urungkan/Ulangi (atau Ctrl+Z / Ctrl+Y di luar kotak teks).
 - **Statistik** menampilkan jumlah unduhan per kampanye twibbon.
+
+## v14.3: dropdown, reset pendukung
+- **Caption dengan dropdown**: tulis `[[Jurusan|DKV, TKJ, TITL]]` di caption twibbon. Pengunjung memilih dari daftar, ada opsi "Lainnya, ketik sendiri".
+- **Nametag**: di editor kolom, ubah "Jenis isian" menjadi Pilihan (dropdown) lalu isi daftar pilihan dipisah koma.
+- **Reset pendukung**: Admin, Statistik, tombol "Reset pendukung: (kampanye)". Ada konfirmasi, hitungan kembali 0.
+- Mengubah caption/data kampanye: lakukan lewat Admin (data di database menggantikan data awal di `js/data.js`).

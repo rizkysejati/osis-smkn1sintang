@@ -485,7 +485,7 @@
       if (!st.kdim.w) { var im0 = new Image(); im0.onload = function () { st.kdim = { w: im0.naturalWidth, h: im0.naturalHeight }; kolDraw(); }; im0.src = OSISU.abs(tp); box.innerHTML = '<p class="empty">Memuat template...</p>'; return; }
       var W0 = st.kdim.w, H0 = st.kdim.h;
       box.innerHTML = '<div class="kund"><button type="button" class="mini" data-kun title="Ctrl+Z">\u21b6 Urungkan</button><button type="button" class="mini" data-kre title="Ctrl+Y">\u21b7 Ulangi</button></div><div class="kolv"><img src="' + esc(OSISU.abs(tp)) + '" alt="">' + K.map(function (c, i) { return '<div class="kb" data-i="' + i + '" style="left:' + c.x / W0 * 100 + '%;top:' + c.y / H0 * 100 + '%;width:' + c.w / W0 * 100 + '%;height:' + c.h / H0 * 100 + '%"><span>' + esc(c.label || ('Kolom ' + (i + 1))) + '</span><i class="kh"></i></div>'; }).join('') + '</div>' +
-        K.map(function (c, i) { return '<div class="kc" data-i="' + i + '"><div class="kch"><b>Kolom ' + (i + 1) + '</b><button type="button" data-kdel class="mini">Hapus</button></div><div class="kg"><label>Label<input data-kf="label" value="' + esc(c.label || '') + '" maxlength="40"></label><label>Petunjuk isian<input data-kf="hint" value="' + esc(c.hint || '') + '" maxlength="80"></label><label>Ukuran huruf<input data-kf="ukuran" type="number" min="10" max="200" value="' + c.ukuran + '"></label><label>Warna<input data-kf="warna" type="color" value="' + esc(c.warna || '#1a1a1a') + '"></label><label>Rata<select data-kf="rata"><option value="kiri"' + (c.rata === 'kiri' ? ' selected' : '') + '>Kiri</option><option value="tengah"' + (c.rata === 'tengah' ? ' selected' : '') + '>Tengah</option><option value="kanan"' + (c.rata === 'kanan' ? ' selected' : '') + '>Kanan</option></select></label><label>Ketebalan<select data-kf="tebal">' + [400, 600, 700, 800].map(function (n) { return '<option value="' + n + '"' + (+c.tebal === n ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></label></div></div>'; }).join('') +
+        K.map(function (c, i) { return '<div class="kc" data-i="' + i + '"><div class="kch"><b>Kolom ' + (i + 1) + '</b><button type="button" data-kdel class="mini">Hapus</button></div><div class="kg"><label>Label<input data-kf="label" value="' + esc(c.label || '') + '" maxlength="40"></label><label>Petunjuk isian<input data-kf="hint" value="' + esc(c.hint || '') + '" maxlength="80"></label><label>Ukuran huruf<input data-kf="ukuran" type="number" min="10" max="200" value="' + c.ukuran + '"></label><label>Warna<input data-kf="warna" type="color" value="' + esc(c.warna || '#1a1a1a') + '"></label><label>Rata<select data-kf="rata"><option value="kiri"' + (c.rata === 'kiri' ? ' selected' : '') + '>Kiri</option><option value="tengah"' + (c.rata === 'tengah' ? ' selected' : '') + '>Tengah</option><option value="kanan"' + (c.rata === 'kanan' ? ' selected' : '') + '>Kanan</option></select></label><label>Ketebalan<select data-kf="tebal">' + [400, 600, 700, 800].map(function (n) { return '<option value="' + n + '"' + (+c.tebal === n ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></label><label>Jenis isian<select data-kf="tipe"><option value="teks"' + (c.tipe === 'pilihan' ? '' : ' selected') + '>Ketik bebas</option><option value="pilihan"' + (c.tipe === 'pilihan' ? ' selected' : '') + '>Pilihan (dropdown)</option></select></label>' + (c.tipe === 'pilihan' ? '<label class="kw">Daftar pilihan (pisahkan dengan koma)<input data-kf="opsiTxt" value="' + esc((c.opsi || []).join(', ')) + '" placeholder="DKV, TKJ, TITL"></label><label>Boleh tulis sendiri<select data-kf="lain"><option value="1"' + (c.lain === false ? '' : ' selected') + '>Ya, ada pilihan Lainnya</option><option value="0"' + (c.lain === false ? ' selected' : '') + '>Tidak</option></select></label>' : '') + '</div></div>'; }).join('') +
         '<button type="button" class="pri" data-kadd>+ Tambah kolom</button>'; kbtn();
     }
     kolDraw(); if (st.kol) { KH = [ksnap()]; kbtn(); }
@@ -512,7 +512,10 @@
     });
     fm.addEventListener('input', function (e) {
       var kf = e.target.dataset && e.target.dataset.kf; if (!kf) return; var c = st.kol[+e.target.closest('.kc').dataset.i];
-      c[kf] = (kf === 'ukuran' || kf === 'tebal') ? +e.target.value : e.target.value;
+      if (kf === 'opsiTxt') c.opsi = e.target.value.split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+      else if (kf === 'lain') c.lain = e.target.value === '1';
+      else c[kf] = (kf === 'ukuran' || kf === 'tebal') ? +e.target.value : e.target.value;
+      if (kf === 'tipe') { kkomit(); kolDraw(); return; }
       clearTimeout(kt); kt = setTimeout(kkomit, 500);
       if (kf === 'label') { var sp = fm.querySelector('.kb[data-i="' + e.target.closest('.kc').dataset.i + '"] span'); if (sp) sp.textContent = c.label || 'Kolom'; }
     });
@@ -575,7 +578,7 @@
         if (t === 'image' || t === 'images') out[k] = st[k];
         else if (t === 'vid') { if (st[k].url) out.url = st[k].url; }
         else if (t === 'doc') { out[k] = st[k].url; out[k + 'Nama'] = st[k].nama; }
-        else if (t === 'kol') { var used = {}; out.kolom = st.kol.map(function (c, i) { var id = slugf(c.label, 20) || 'kolom' + (i + 1); while (used[id]) id += '2'; used[id] = 1; return { id: id, label: String(c.label).trim(), hint: String(c.hint || '').trim(), x: c.x, y: c.y, w: c.w, h: c.h, ukuran: c.ukuran, warna: c.warna || '#1a1a1a', rata: c.rata || 'kiri', tebal: c.tebal || 600 }; }); out.lebar = st.kdim.w; out.tinggi = st.kdim.h; }
+        else if (t === 'kol') { var used = {}; out.kolom = st.kol.map(function (c, i) { var id = slugf(c.label, 20) || 'kolom' + (i + 1); while (used[id]) id += '2'; used[id] = 1; return { id: id, label: String(c.label).trim(), hint: String(c.hint || '').trim(), x: c.x, y: c.y, w: c.w, h: c.h, ukuran: c.ukuran, warna: c.warna || '#1a1a1a', rata: c.rata || 'kiri', tebal: c.tebal || 600, tipe: c.tipe === 'pilihan' && (c.opsi || []).length ? 'pilihan' : 'teks', opsi: c.tipe === 'pilihan' ? (c.opsi || []) : [], lain: c.lain !== false }; }); out.lebar = st.kdim.w; out.tinggi = st.kdim.h; }
         else if (t === 'qb') out.pertanyaan = st.q.map(function (x) { var r = { id: x.id, label: String(x.label).trim(), tipe: x.tipe, wajib: x.wajib ? 1 : 0 }; if (x.kunci) r.kunci = x.kunci; if (x.hint) r.hint = x.hint; if (['dropdown', 'pilihan', 'centang'].indexOf(x.tipe) > -1) r.opsi = x.opsi; return r; });
         else if (t === 'paras') out[k] = el.value.split(/\n\s*\n/).map(function (x) { return x.trim(); }).filter(Boolean);
         else if (t === 'lines') out[k] = el.value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
@@ -648,9 +651,18 @@
       pane.innerHTML = '<div class="stk">' + kartu.map(function (k) { return '<div class="sk"><small>' + k[0] + '</small><b>' + k[1] + '</b><span>' + k[2] + '</span></div>'; }).join('') + '</div>' +
         '<div class="sgrid"><section class="card"><h3>Aspirasi per kategori</h3>' + bar(hitung(asp, 'kategori')) + '</section><section class="card"><h3>Status aspirasi</h3>' + bar(hitung(asp, 'status')) + '</section>' +
         '<section class="card"><h3>Pendaftar per lomba</h3>' + bar(hitung(pen, 'lomba_nama')) + '</section><section class="card"><h3>Konten tayang di website</h3>' + bar(konJ) + '</section></div>' +
-        '<section class="card" style="margin-top:14px"><h3>Pemakai twibbon (jumlah unduhan per kampanye)</h3>' + bar(hitung(a[4], 'kampanye')) + '</section>' +
+        '<section class="card" style="margin-top:14px"><h3>Pemakai twibbon (jumlah unduhan per kampanye)</h3>' + bar(hitung(a[4], 'kampanye')) + (a[4].length ? '<div class="dq" style="margin-top:12px">' + hitung(a[4], 'kampanye').map(function (x) { return '<button type="button" data-rsp="' + esc(x[0]) + '">Reset pendukung: ' + esc(x[0]) + '</button>'; }).join('') + '</div>' : '') + '</section>' +
         '<section class="card" style="margin-top:14px"><h3>Kiriman 30 hari terakhir <small class="meta2">(aspirasi + pendaftaran + pesan)</small></h3>' + tren([asp, pen, pes]) + '</section>' +
-        '<p class="meta2" style="margin-top:10px">Statistik pengunjung (jumlah kunjungan) tersedia di Vercel: Dashboard proyek, tab Analytics, bila diaktifkan.</p>';
+        '<p class="meta2" style="margin-top:10px">Statistik pengunjung (jumlah kunjungan) tersedia di Vercel: Dashboard proyek, tab Analytics, bila diaktifkan.</p>'
+      pane.querySelectorAll('[data-rsp]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var k = b.dataset.rsp;
+          UI.konfirmasi('Reset pendukung?', 'Hitungan pendukung kampanye ' + k + ' dikembalikan ke 0. Tidak bisa dibatalkan.', { ya: 'Reset', bahaya: true }).then(function (y) {
+            if (!y) return;
+            sb.from('osis_twibbon_unduh').delete().eq('kampanye', k).then(function (d) { if (d.error) UI.gagal('Gagal mereset', 'Coba lagi atau periksa izin database.'); else { UI.sukses('Pendukung direset', 'Hitungan kampanye ' + k + ' kembali ke 0.'); statistik(); } });
+          });
+        });
+      });
     });
   }
 

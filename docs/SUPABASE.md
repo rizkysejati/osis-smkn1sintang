@@ -71,3 +71,8 @@ Keamanan memakai RLS di database, bukan hanya tampilan. Kunci di `js/data.js` (`
 
 ## v14.1
 - Migrasi `osis_v14_1_hak_akses_caption` (sudah diterapkan): memberi hak akses tabel twibbon (anon boleh mengirim ke galeri dan penghitung, admin boleh melihat dan menghapus) dan menambah kolom `caption` pada `osis_twibbon_galeri`. Catatan: di proyek ini tabel baru tidak otomatis mendapat hak akses, jadi setiap tabel baru perlu `grant` eksplisit.
+
+## v14.3
+- Migrasi `osis_v14_3_reset_pendukung`: admin boleh menghapus baris `osis_twibbon_unduh` (policy DELETE + GRANT).
+- Migrasi `osis_v14_3_batas_caption`: caption galeri maksimal 1500 huruf, nama maksimal 60 huruf.
+- Baris `osis_konten` ditambah: twibbon mpls-2025, mpls-2024, hut-ri-2023; kolom jurusan nametag menjadi pilihan.
