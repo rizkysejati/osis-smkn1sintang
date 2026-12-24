@@ -576,7 +576,7 @@ window.OSIS = {
   /* Twibbon dan nametag. Bisa diganti/ditambah lewat Admin (jenis twibbon dan nametag). */
   O.twibbon = [
     { id: 'mpls-2026', judul: 'Masa Pengenalan Lingkungan Sekolah Tahun 2026', deskripsi: 'Pasang bingkai MPLS 2026 SMK Negeri 1 Sintang di fotomu, lalu bagikan ke teman-temanmu. I\u2019m ready for MPLS!',
-      bingkai: ['assets/img/twibbon/mpls-2026.png'], preview: 'assets/img/twibbon/mpls-2026-og.jpg', caption: 'I\u2019m ready for MPLS 2026! \uD83C\uDF92\u2728 Sampai jumpa di SMK Negeri 1 Sintang.', hashtag: '#MPLS2026 #OSISSMKN1Sintang #SMKNegeri1Sintang', berakhir: '' }
+      bingkai: ['assets/img/twibbon/mpls-2026.png'], preview: 'assets/img/twibbon/mpls-2026-og.jpg', caption: 'Perkenalkan, saya [[Nama Lengkap]] dari Kompetensi Keahlian [[Jurusan yang dipilih]]. Saya siap mengikuti Masa Pengenalan Lingkungan Sekolah (MPLS) SMK Negeri 1 Sintang Tahun Pelajaran 2026/2027.\n\nSaya berharap dapat mengenal lingkungan sekolah dengan lebih baik, bertemu teman-teman baru, belajar banyak hal, serta mengembangkan diri menjadi siswa di SMK Negeri 1 Sintang.\n\nYuk, bersama-sama kita jalani MPLS dengan semangat, rasa ingin tahu, dan kebersamaan!\nSampai ketemu di MPLS, teman-teman!\n\n@osissmkn1sintang\n#mplssmkn1sintang #smkn1sintang #MPLS2026 #StartWithSMEKSA1', hashtag: '', berakhir: '' }
   ];
   O.nametag = [
     { id: 'peserta-mpls-2026', judul: 'Nametag Peserta MPLS 2026', template: 'assets/img/nametag/mpls-2026.png', lebar: 1063, tinggi: 650,

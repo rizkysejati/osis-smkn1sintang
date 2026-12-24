@@ -93,3 +93,10 @@ Selesai? Klik **Keluar**. Data siswa bersifat pribadi; jangan dibagikan di luar 
 3. Pengunjung membuka Layanan > Cetak Nametag, mengetik isian, lalu mengunduh PNG/PDF atau mencetak (1, 6, atau 8 per lembar A4).
 
 Kampanye twibbon yang aktif tampil otomatis sebagai banner di beranda.
+
+## v14.2: caption berisi isian, tautan pendek, nametag
+- **Caption dengan isian:** di kolom Caption twibbon, tulis `[[Nama Lengkap]]` atau `[[Jurusan yang dipilih]]` (nama bebas, harus di dalam dua kurung siku). Setiap kode otomatis menjadi kolom isian bagi pengunjung, dan caption langsung terisi saat mereka mengetik. Pengunjung yang membiarkannya kosong akan diberi peringatan "Caption belum lengkap".
+- **Tautan pendek:** isi kolom Tautan pendek (misalnya `mpls`) agar alamatnya `/twibbon/mpls`. Jangan diubah setelah dibagikan, karena tautan lama jadi tidak berfungsi.
+- **Nametag:** daftar desain ada di `/nametag`, dan tiap desain punya alamat `/nametag/<tautan pendek>`.
+- **Urungkan:** di editor kolom nametag ada tombol Urungkan/Ulangi (atau Ctrl+Z / Ctrl+Y di luar kotak teks).
+- **Statistik** menampilkan jumlah unduhan per kampanye twibbon.

@@ -37,30 +37,38 @@
     if (h1 && !document.getElementById('tw-back')) { var bk = document.createElement('a'); bk.id = 'tw-back'; bk.className = 'tw-back'; bk.href = /\.html$/.test(location.pathname) ? 'pages/twibbon.html' : 'twibbon'; bk.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Semua twibbon'; h1.parentNode.insertBefore(bk, h1.parentNode.firstChild); }
     if (h1) h1.textContent = c.judul; if (lead) lead.textContent = c.deskripsi || '';
     var BG = c.tipe === 'background', FR = frames(c), end = selesai(c), fi = 0, frameImg = null, W = 1080, H = 1350, hole = { cx: .5, cy: .5, w: 1, h: 1 };
-    var st = { img: null, x: .5, y: .5, zoom: 1, rot: 0, flip: false }, KEY = 'osis-tw-' + c.id, tmr = null, pulih = null;
+    var CF = ('filter' in CanvasRenderingContext2D.prototype), FIL = [['', 'Normal'], ['grayscale(1)', 'Hitam putih'], ['sepia(.8)', 'Sepia'], ['brightness(1.1) saturate(1.3)', 'Cerah'], ['sepia(.25) saturate(1.2) hue-rotate(-10deg)', 'Hangat'], ['saturate(1.1) hue-rotate(15deg) brightness(1.02)', 'Dingin'], ['contrast(1.3)', 'Kontras'], ['contrast(.85) brightness(1.1) saturate(.8)', 'Pudar']];
+    var st = { img: null, x: .5, y: .5, zoom: 1, rot: 0, flip: false, fl: 0, br: 100, ct: 100, blur: true }, KEY = 'osis-tw-' + c.id, tmr = null, pulih = null;
     try { pulih = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) {}
     function simpanLokal(bersih) {
       clearTimeout(tmr); tmr = setTimeout(function () {
-        try { if (!st.img) return sessionStorage.removeItem(KEY); var d = { x: st.x, y: st.y, zoom: st.zoom, rot: st.rot, flip: st.flip, fi: fi }; if (bersih === 'foto' || !simpanLokal.f) { var k = Math.min(1, 1600 / Math.max(st.img.width, st.img.height)), t = document.createElement('canvas'); t.width = Math.round(st.img.width * k); t.height = Math.round(st.img.height * k); t.getContext('2d').drawImage(st.img, 0, 0, t.width, t.height); simpanLokal.f = t.toDataURL('image/jpeg', .85); } d.foto = simpanLokal.f; sessionStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
+        try { if (!st.img) return sessionStorage.removeItem(KEY); var d = { x: st.x, y: st.y, zoom: st.zoom, rot: st.rot, flip: st.flip, fl: st.fl, br: st.br, ct: st.ct, blur: st.blur, fi: fi }; if (bersih === 'foto' || !simpanLokal.f) { var k = Math.min(1, 1600 / Math.max(st.img.width, st.img.height)), t = document.createElement('canvas'); t.width = Math.round(st.img.width * k); t.height = Math.round(st.img.height * k); t.getContext('2d').drawImage(st.img, 0, 0, t.width, t.height); simpanLokal.f = t.toDataURL('image/jpeg', .85); } d.foto = simpanLokal.f; sessionStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
       }, 350);
     }
-    var cap = (c.caption || '') + (c.hashtag ? '\n\n' + c.hashtag : '');
+    var capTpl = (c.caption || '') + (c.hashtag && (c.caption || '').indexOf(c.hashtag) < 0 ? '\n\n' + c.hashtag : ''), capF = [], capV = {};
+    capTpl.replace(/\[\[([^\]]+)\]\]/g, function (m, a) { a = a.trim(); if (capF.indexOf(a) < 0) capF.push(a); return m; });
+    try { capV = JSON.parse(sessionStorage.getItem(KEY + '-c') || '{}') || {}; } catch (e) {}
+    function capText() { return capTpl.replace(/\[\[([^\]]+)\]\]/g, function (m, a) { a = a.trim(); return (capV[a] || '').trim() || '[[' + a + ']]'; }); }
+    function capKurang() { return capF.filter(function (a) { return !(capV[a] || '').trim(); }); }
     var link = location.origin + '/twibbon/' + encodeURIComponent(c.id);
+    function capLengkap() { return capText() + '\n\n' + link; }
     root.innerHTML = '<div class="tw">' +
       '<div class="tw-stage"><div class="tw-wrap"><canvas id="tw-cv" aria-label="Pratinjau twibbon"></canvas><div class="tw-empty" id="tw-empty"><b>Belum ada foto</b><span>Pilih fotomu untuk memulai</span></div></div><div class="tw-vars" id="tw-vars"></div></div>' +
       '<div class="tw-side"><p class="tag">Twibbon</p><p class="tw-meta" id="tw-n" hidden></p>' +
       (end ? '<p class="note">Kampanye ini sudah berakhir.</p>' : '') +
-      '<div class="tw-pick"><button type="button" class="btn btn-yellow" id="tw-pick"' + (end ? ' disabled' : '') + '>Pilih foto</button><input type="file" id="tw-file" accept="image/*" hidden></div>' +
+      '<div class="tw-pick"><button type="button" class="btn btn-yellow" id="tw-pick"' + (end ? ' disabled' : '') + '>Pilih foto</button><input type="file" id="tw-file" accept="image/*" hidden><button type="button" class="btn btn-dark" id="tw-link">Bagikan link twibbon</button></div>' +
       '<div class="tw-ctl" id="tw-ctl" hidden>' +
       sl('zoom', 'Perbesar / perkecil', 0.2, 4, 0.01) + sl('rot', 'Putar', -180, 180, 1, '\u00b0') + sl('x', 'Geser kiri / kanan', 0, 1, 0.002) + sl('y', 'Geser atas / bawah', 0, 1, 0.002) +
+      '<div class="tw-tools"><button type="button" id="tw-zm" aria-label="Perkecil" title="Perkecil">\u2212</button><button type="button" id="tw-zp" aria-label="Perbesar" title="Perbesar">+</button><button type="button" id="tw-rl" aria-label="Putar kiri" title="Putar kiri">\u21ba</button><button type="button" id="tw-rr" aria-label="Putar kanan" title="Putar kanan">\u21bb</button><span class="sp"></span><button type="button" id="tw-un" aria-label="Urungkan (Ctrl+Z)" title="Urungkan (Ctrl+Z)" disabled>\u21b6</button><button type="button" id="tw-re" aria-label="Ulangi (Ctrl+Y)" title="Ulangi (Ctrl+Y)" disabled>\u21b7</button></div>' +
+      (CF ? '<div class="tw-fl"><b>Filter</b><div class="tw-fil" id="tw-fil">' + FIL.map(function (f, i) { return '<button type="button" data-f="' + i + '">' + f[1] + '</button>'; }).join('') + '</div>' + (BG ? '' : '<label class="tw-sw"><input type="checkbox" id="tw-blur" checked><span>Blur latar (isi ruang kosong dengan fotomu yang di-blur)</span></label>') + sl('br', 'Kecerahan', 50, 150, 1) + sl('ct', 'Kontras', 50, 150, 1) + '</div>' : '') +
       '<div class="tw-row"><button type="button" class="btn btn-dark" id="tw-flip">Cermin</button><button type="button" class="btn btn-dark" id="tw-reset">Atur ulang</button></div>' +
       '<p class="hint">Di layar sentuh: geser foto dengan satu jari, cubit dengan dua jari untuk memperbesar dan memutar. Di laptop: tarik fotonya atau scroll mouse.</p></div>' +
       '<div class="tw-save" id="tw-save" hidden>' +
       '<div class="tw-row"><button type="button" class="btn btn-yellow" id="tw-dl">Unduh</button><select id="tw-fmt" aria-label="Format"><option value="png">PNG</option><option value="jpg">JPG</option></select><button type="button" class="btn btn-dark" id="tw-share">Bagikan</button></div><button type="button" class="btn btn-dark tw-galbtn" id="tw-galbtn">Kirim ke galeri kampanye</button><p class="hint">Mau fotomu tampil di galeri pengunjung di bawah? Tekan Kirim ke galeri, isi nama dan caption.</p></div>' +
-      '<div class="tw-cap"><label for="tw-cap">Caption siap pakai</label><textarea id="tw-cap" rows="4" readonly>' + esc(cap + '\n' + link) + '</textarea><button type="button" class="btn btn-dark" id="tw-copy">Salin caption</button></div>' +
+      '<div class="tw-cap"><label for="tw-cap">Caption siap pakai</label>' + (capF.length ? '<p class="hint" style="margin:0">Isi dulu, caption di bawah otomatis ikut berubah.</p>' + capF.map(function (a, i) { return '<input type="text" class="tw-cf" data-cf="' + i + '" maxlength="80" placeholder="' + esc(a) + '" aria-label="' + esc(a) + '" value="' + esc(capV[a] || '') + '">'; }).join('') : '') + '<textarea id="tw-cap" rows="7" readonly></textarea><button type="button" class="btn btn-dark" id="tw-copy">Salin caption</button></div>' +
       '<p class="hint">Fotomu diproses di perangkatmu dan tidak dikirim ke mana pun, kecuali kamu menekan Kirim ke galeri.</p></div></div>' +
       '<div class="tw-gal"><h3>Galeri pengunjung</h3><div class="twg" id="twg"><p class="empty">Memuat...</p></div></div>';
-    function sl(k, lab, mn, mx, stp, u) { var f = k === 'rot' ? 1 : 100; return '<div class="tw-sl"><label for="s-' + k + '">' + lab + '</label><div class="tw-sr"><input type="range" id="s-' + k + '" data-s="' + k + '" min="' + mn + '" max="' + mx + '" step="' + stp + '"><span class="tw-num"><input type="number" inputmode="decimal" id="n-' + k + '" data-nn="' + k + '" min="' + mn * f + '" max="' + mx * f + '" step="1" aria-label="' + lab + ' (angka)"><small>' + (k === 'rot' ? '\u00b0' : '%') + '</small></span></div></div>'; }
+    function sl(k, lab, mn, mx, stp, u) { var f = (k === 'rot' || k === 'br' || k === 'ct') ? 1 : 100; return '<div class="tw-sl"><label for="s-' + k + '">' + lab + '</label><div class="tw-sr"><input type="range" id="s-' + k + '" data-s="' + k + '" min="' + mn + '" max="' + mx + '" step="' + stp + '"><span class="tw-num"><input type="number" inputmode="decimal" id="n-' + k + '" data-nn="' + k + '" min="' + mn * f + '" max="' + mx * f + '" step="1" aria-label="' + lab + ' (angka)"><small>' + (k === 'rot' ? '\u00b0' : '%') + '</small></span></div></div>'; }
     var cv = document.getElementById('tw-cv'), ctx = cv.getContext('2d'), $ = function (i) { return document.getElementById(i); };
 
     function rasio(w, h) {
@@ -76,7 +84,7 @@
         for (var y = 0; y < sh; y++) for (var x = 0; x < sw; x++) if (d[(y * sw + x) * 4 + 3] < 40) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
         hole = (BG || x1 < 0) ? { cx: .5, cy: .5, w: 1, h: 1 } : { cx: (x0 + x1 + 1) / 2 / sw, cy: (y0 + y1 + 1) / 2 / sh, w: (x1 - x0 + 1) / sw, h: (y1 - y0 + 1) / sh };
         ukur(); atur(); varian();
-        if (pulih) { var pp = pulih; pulih = null; var im2 = new Image(); im2.onload = function () { var t = document.createElement('canvas'); t.width = im2.width; t.height = im2.height; t.getContext('2d').drawImage(im2, 0, 0); st.img = t; simpanLokal.f = pp.foto; st.x = pp.x; st.y = pp.y; st.zoom = pp.zoom; st.rot = pp.rot; st.flip = pp.flip; sinkron(); gambar(); $('tw-empty').hidden = true; $('tw-ctl').hidden = false; $('tw-save').hidden = false; $('tw-pick').textContent = 'Ganti foto'; }; im2.src = pp.foto; }
+        if (pulih) { var pp = pulih; pulih = null; var im2 = new Image(); im2.onload = function () { var t = document.createElement('canvas'); t.width = im2.width; t.height = im2.height; t.getContext('2d').drawImage(im2, 0, 0); st.img = t; simpanLokal.f = pp.foto; st.x = pp.x; st.y = pp.y; st.zoom = pp.zoom; st.rot = pp.rot; st.flip = pp.flip; st.fl = pp.fl || 0; st.br = pp.br || 100; st.ct = pp.ct || 100; st.blur = pp.blur !== false; sinkron(); ui2(); gambar(); H1 = [snap()]; R1 = []; $('tw-empty').hidden = true; $('tw-ctl').hidden = false; $('tw-save').hidden = false; $('tw-pick').textContent = 'Ganti foto'; }; im2.src = pp.foto; }
       };
       im.onerror = function () { $('tw-empty').innerHTML = '<b>Bingkai gagal dimuat</b>'; };
       im.src = FR[i];
@@ -90,44 +98,70 @@
       cv.style.width = w + 'px'; cv.style.height = Math.round(w * H / W) + 'px'; cv.width = Math.round(w * dpr); cv.height = Math.round(w * H / W * dpr); gambar();
     }
     function base() { if (!st.img) return 1; return BG ? Math.min(.7 * W / st.img.width, .7 * H / st.img.height) : Math.max(hole.w * W / st.img.width, hole.h * H / st.img.height); }
+    function fstr() { var a = FIL[st.fl][0]; if (st.br !== 100) a += ' brightness(' + st.br / 100 + ')'; if (st.ct !== 100) a += ' contrast(' + st.ct / 100 + ')'; return a.trim(); }
     function lukis(g, w, h) {
       g.save(); g.fillStyle = '#111'; g.fillRect(0, 0, w, h); g.imageSmoothingQuality = 'high';
       if (BG && frameImg) g.drawImage(frameImg, 0, 0, w, h);
       if (st.img) {
-        var k = w / W, s = base() * st.zoom * k;
+        var k = w / W, s = base() * st.zoom * k, fs = fstr();
+        if (CF && st.blur && !BG) { g.save(); g.filter = 'blur(' + Math.round(w * .025) + 'px) ' + fs; var s2 = Math.max(w / st.img.width, h / st.img.height) * 1.2; g.translate(w / 2, h / 2); g.scale(s2, s2); g.drawImage(st.img, -st.img.width / 2, -st.img.height / 2); g.restore(); }
+        if (CF && fs) g.filter = fs;
         g.translate(st.x * w, st.y * h); g.rotate(st.rot * Math.PI / 180); g.scale(st.flip ? -s : s, s); g.drawImage(st.img, -st.img.width / 2, -st.img.height / 2);
       }
       g.restore(); if (!BG && frameImg) g.drawImage(frameImg, 0, 0, w, h);
     }
     function gambar() { lukis(ctx, cv.width, cv.height); }
     function sinkron() {
-      ['zoom', 'rot', 'x', 'y'].forEach(function (k) { var sd = $('s-' + k), nb = $('n-' + k); sd.value = st[k]; if (document.activeElement !== nb) nb.value = k === 'rot' ? Math.round(st.rot) : Math.round(st[k] * 100); });
+      ['zoom', 'rot', 'x', 'y', 'br', 'ct'].forEach(function (k) { var sd = $('s-' + k), nb = $('n-' + k); if (!sd) return; sd.value = st[k]; if (document.activeElement !== nb) nb.value = (k === 'rot' || k === 'br' || k === 'ct') ? Math.round(st[k]) : Math.round(st[k] * 100); });
     }
-    function atur() { st.x = hole.cx; st.y = hole.cy; st.zoom = 1; st.rot = 0; st.flip = false; sinkron(); gambar(); }
+    var H1 = [], R1 = [], tk = null;
+    function snap() { return JSON.stringify({ x: st.x, y: st.y, zoom: st.zoom, rot: st.rot, flip: st.flip, fl: st.fl, br: st.br, ct: st.ct, blur: st.blur }); }
+    function ui2() {
+      var f = $('tw-fil'); if (f) f.querySelectorAll('[data-f]').forEach(function (b) { b.classList.toggle('on', +b.dataset.f === st.fl); });
+      var bl = $('tw-blur'); if (bl) bl.checked = !!st.blur;
+      var u = $('tw-un'), r = $('tw-re'); if (u) { u.disabled = H1.length < 2; r.disabled = !R1.length; }
+    }
+    function komit() { if (!st.img) return; var x = snap(); if (H1[H1.length - 1] === x) return; H1.push(x); if (H1.length > 80) H1.shift(); R1.length = 0; ui2(); simpanLokal(); }
+    function terap(x) { Object.assign(st, JSON.parse(x)); sinkron(); ui2(); gambar(); simpanLokal(); }
+    function urung() { if (H1.length < 2) return; R1.push(H1.pop()); terap(H1[H1.length - 1]); }
+    function ulang() { if (!R1.length) return; var x = R1.pop(); H1.push(x); terap(x); }
+    function atur() { st.x = hole.cx; st.y = hole.cy; st.zoom = 1; st.rot = 0; st.flip = false; st.fl = 0; st.br = 100; st.ct = 100; st.blur = true; sinkron(); gambar(); }
 
     /* foto */
     $('tw-pick').addEventListener('click', function () { $('tw-file').click(); });
     $('tw-file').addEventListener('change', function (e) {
       var f = e.target.files[0]; e.target.value = ''; if (!f) return;
+      var heic = /hei[cf]/i.test(f.type) || /\.hei[cf]$/i.test(f.name);
       if (!/^image\//.test(f.type)) return UI.gagal('Berkas bukan foto', 'Pilih berkas gambar (JPG, PNG, atau WebP).');
       var u = URL.createObjectURL(f), im = new Image();
       im.onload = function () {
         var k = Math.min(1, 2400 / Math.max(im.width, im.height)), t = document.createElement('canvas'); t.width = Math.round(im.width * k); t.height = Math.round(im.height * k);
-        t.getContext('2d').drawImage(im, 0, 0, t.width, t.height); URL.revokeObjectURL(u); st.img = t; atur(); simpanLokal('foto');
+        t.getContext('2d').drawImage(im, 0, 0, t.width, t.height); URL.revokeObjectURL(u); st.img = t; atur(); H1 = [snap()]; R1 = []; ui2(); simpanLokal('foto');
         $('tw-empty').hidden = true; $('tw-ctl').hidden = false; $('tw-save').hidden = false; $('tw-pick').textContent = 'Ganti foto';
       };
-      im.onerror = function () { URL.revokeObjectURL(u); UI.gagal('Foto tidak bisa dibuka', 'Coba pilih foto lain.'); };
+      im.onerror = function () { URL.revokeObjectURL(u); if (heic) UI.gagal('Format HEIC belum bisa dibuka', 'Foto dari iPhone sering berformat HEIC. Ubah dulu ke JPG (Pengaturan > Kamera > Format > Paling Kompatibel, atau ekspor foto sebagai JPG), lalu pilih lagi.'); else UI.gagal('Foto tidak bisa dibuka', 'Coba pilih foto lain.'); };
       im.src = u;
     });
     root.addEventListener('input', function (e) {
       var k = e.target.dataset && e.target.dataset.s, n = e.target.dataset && e.target.dataset.nn;
       if (k) st[k] = +e.target.value;
-      else if (n) { var v = parseFloat(e.target.value); if (isNaN(v)) return; var f = n === 'rot' ? 1 : 100, sd = $('s-' + n); st[n] = Math.max(+sd.min, Math.min(+sd.max, v / f)); }
+      else if (n) { var v = parseFloat(e.target.value); if (isNaN(v)) return; var f = (n === 'rot' || n === 'br' || n === 'ct') ? 1 : 100, sd = $('s-' + n); st[n] = Math.max(+sd.min, Math.min(+sd.max, v / f)); }
       else return; sinkron(); gambar(); simpanLokal();
     });
-    root.addEventListener('change', function (e) { if (e.target.dataset && e.target.dataset.nn) sinkron(); });
-    $('tw-flip').addEventListener('click', function () { st.flip = !st.flip; gambar(); simpanLokal(); });
-    $('tw-reset').addEventListener('click', function () { atur(); simpanLokal(); });
+    root.addEventListener('change', function (e) { var t = e.target; if (t.dataset && (t.dataset.nn || t.dataset.s)) { sinkron(); komit(); } });
+    $('tw-fil') && $('tw-fil').addEventListener('click', function (e) { var b = e.target.closest('[data-f]'); if (!b) return; st.fl = +b.dataset.f; ui2(); gambar(); komit(); });
+    $('tw-blur') && $('tw-blur').addEventListener('change', function () { st.blur = this.checked; gambar(); komit(); });
+    function zr(dz, dr) { if (!st.img) return; if (dz) st.zoom = Math.max(.2, Math.min(4, st.zoom * dz)); if (dr) st.rot = ((st.rot + dr + 540) % 360) - 180; sinkron(); gambar(); komit(); }
+    $('tw-zp').addEventListener('click', function () { zr(1.1, 0); }); $('tw-zm').addEventListener('click', function () { zr(1 / 1.1, 0); });
+    $('tw-rl').addEventListener('click', function () { zr(0, -15); }); $('tw-rr').addEventListener('click', function () { zr(0, 15); });
+    $('tw-un').addEventListener('click', urung); $('tw-re').addEventListener('click', ulang);
+    document.addEventListener('keydown', function (e) {
+      if (!(e.ctrlKey || e.metaKey) || !st.img) return; var t = e.target, tg = t && t.tagName, ty = t && t.type;
+      if (tg === 'TEXTAREA' || (tg === 'INPUT' && /^(text|search|number)$/.test(ty))) return;
+      var k = e.key.toLowerCase(); if (k === 'z' && !e.shiftKey) { e.preventDefault(); urung(); } else if (k === 'y' || (k === 'z' && e.shiftKey)) { e.preventDefault(); ulang(); }
+    });
+    $('tw-flip').addEventListener('click', function () { st.flip = !st.flip; gambar(); komit(); });
+    $('tw-reset').addEventListener('click', function () { atur(); ui2(); komit(); });
     $('tw-vars').addEventListener('click', function (e) { var b = e.target.closest('[data-v]'); if (b) muatBingkai(+b.dataset.v); });
 
     /* gestur: geser, scroll, cubit */
@@ -143,9 +177,9 @@
       } else { st.x += (e.clientX - p.x) / r.width; st.y += (e.clientY - p.y) / r.height; p.x = e.clientX; p.y = e.clientY; st.x = Math.max(0, Math.min(1, st.x)); st.y = Math.max(0, Math.min(1, st.y)); }
       sinkron(); gambar();
     });
-    function lepas(e) { delete ptr[e.pointerId]; g0 = null; simpanLokal(); }
+    function lepas(e) { delete ptr[e.pointerId]; g0 = null; komit(); }
     cv.addEventListener('pointerup', lepas); cv.addEventListener('pointercancel', lepas);
-    cv.addEventListener('wheel', function (e) { if (!st.img) return; e.preventDefault(); st.zoom = Math.max(.2, Math.min(4, st.zoom * Math.exp(-e.deltaY * 0.0012))); sinkron(); gambar(); simpanLokal(); }, { passive: false });
+    cv.addEventListener('wheel', function (e) { if (!st.img) return; e.preventDefault(); st.zoom = Math.max(.2, Math.min(4, st.zoom * Math.exp(-e.deltaY * 0.0012))); sinkron(); gambar(); clearTimeout(tk); tk = setTimeout(komit, 350); }, { passive: false });
     window.addEventListener('resize', ukur);
 
     /* unduh, bagikan, galeri */
@@ -162,11 +196,11 @@
           .catch(function () { tutup(true); UI.gagal('Gagal mengirim ke galeri', 'Coba lagi sebentar lagi.'); });
       }, 'image/jpeg', .82);
     }
-    $('tw-galbtn').addEventListener('click', function () {
+    function bukaGaleri() {
       if (!st.img) return; var o = render(Math.min(W, 2000)), pv = render(360).toDataURL('image/jpeg', .8);
       var m = document.createElement('div'); m.className = 'ui-ov on';
       m.innerHTML = '<form class="ui-box twm" novalidate><h3>Kirim ke galeri</h3><img class="twm-i" src="' + pv + '" alt="Hasil twibbonmu"><label for="twm-n">Namamu (boleh dikosongkan)</label><input id="twm-n" type="text" maxlength="40" placeholder="Contoh: Rizky, kelas X DKV" autocomplete="off"><label for="twm-c">Caption</label><textarea id="twm-c" rows="4" maxlength="400"></textarea><p class="hint">Foto dan caption langsung tampil di galeri publik kampanye ini.</p><div class="ui-btn"><button type="button" class="btn btn-dark" data-x>Batal</button><button type="submit" class="btn btn-yellow">Kirim</button></div></form>';
-      document.body.appendChild(m); document.documentElement.classList.add('ui-lock'); m.querySelector('#twm-c').value = cap;
+      document.body.appendChild(m); document.documentElement.classList.add('ui-lock'); m.querySelector('#twm-c').value = capText();
       function tutup(keep) { m.remove(); document.documentElement.classList.remove('ui-lock'); }
       m.querySelector('[data-x]').addEventListener('click', function () { tutup(); });
       m.addEventListener('click', function (e) { if (e.target === m) tutup(); });
@@ -174,26 +208,67 @@
         e.preventDefault(); var bt = m.querySelector('[type=submit]'); bt.disabled = true; bt.textContent = 'Mengirim...';
         kirimGaleri(o, m.querySelector('#twm-n').value.trim().slice(0, 40), m.querySelector('#twm-c').value.trim().slice(0, 400), function (gagal) { if (gagal) { bt.disabled = false; bt.textContent = 'Kirim'; } else tutup(); });
       });
+    }
+    $('tw-galbtn').addEventListener('click', bukaGaleri);
+    /* caption: isian, salin, bagikan */
+    function capUpdate() { var t = $('tw-cap'); if (t) t.value = capLengkap(); }
+    root.addEventListener('input', function (e) {
+      var i = e.target.dataset && e.target.dataset.cf; if (i === undefined) return;
+      capV[capF[+i]] = e.target.value; try { sessionStorage.setItem(KEY + '-c', JSON.stringify(capV)); } catch (x) {} capUpdate();
     });
+    function cekCaption() {
+      var k = capKurang(); if (!k.length) return Promise.resolve(true);
+      return UI.konfirmasi('Caption belum lengkap', 'Kolom ' + k.join(', ') + ' belum diisi, jadi tulisan [[...]] masih muncul di caption. Tetap lanjut?', { ya: 'Tetap lanjut' });
+    }
+    function salin(t, pesan) {
+      var ok = function () { UI.sukses(pesan, 'Tinggal tempel di chat atau saat memposting.'); };
+      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(ok, function () { var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); ok(); } catch (x) { UI.gagal('Tidak bisa menyalin', 'Salin manual dari kotak caption.'); } ta.remove(); });
+    }
+    $('tw-copy').addEventListener('click', function () { cekCaption().then(function (y) { if (y) salin(capLengkap(), 'Caption disalin'); }); });
+    $('tw-link').addEventListener('click', function () {
+      var t = capText();
+      if (navigator.share) navigator.share({ title: c.judul, text: t, url: link }).catch(function () {});
+      else salin(t + '\n\n' + link, 'Link dan caption disalin');
+    });
+    function bagikanHasil(b) {
+      cekCaption().then(function (y) {
+        if (!y) return; var t = capText(), f = new File([b], 'twibbon-' + c.id + '.png', { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f], text: t + '\n\n' + link }).catch(function () {});
+        else if (navigator.share) navigator.share({ title: c.judul, text: t, url: link }).catch(function () {});
+        else salin(capLengkap(), 'Caption dan link disalin');
+      });
+    }
+    $('tw-share').addEventListener('click', function () { if (!st.img) return; render(Math.min(W, 1600)).toBlob(function (b) { if (b) bagikanHasil(b); }, 'image/png'); });
+
+    /* unduh: proses, lalu layar hasil */
+    function bukaOv(html) { var m = document.createElement('div'); m.className = 'ui-ov on'; m.innerHTML = html; document.body.appendChild(m); document.documentElement.classList.add('ui-lock'); return m; }
+    function tutupOv(m) { m.remove(); document.documentElement.classList.remove('ui-lock'); }
     $('tw-dl').addEventListener('click', function () {
-      if (!st.img) return; var jpg = $('tw-fmt').value === 'jpg', o = render(Math.min(W, 2000));
-      o.toBlob(function (b) {
-        if (!b) return UI.gagal('Gagal membuat gambar', 'Coba lagi.');
-        var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'twibbon-' + c.id + (jpg ? '.jpg' : '.png'); document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
-        api('/rest/v1/osis_twibbon_unduh', { method: 'POST', headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ kampanye: c.id }) }).then(function (r) { if (r.ok) hitung(c.id).then(tampilN); }).catch(function () {});
-      }, jpg ? 'image/jpeg' : 'image/png', .92);
-    });
-    $('tw-share').addEventListener('click', function () {
-      var o = render(Math.min(W, 1600));
-      o.toBlob(function (b) {
-        var f = b && new File([b], 'twibbon-' + c.id + '.png', { type: 'image/png' });
-        if (f && navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f], text: cap + '\n' + link }).catch(function () {});
-        else if (navigator.share) navigator.share({ title: c.judul, text: cap, url: link }).catch(function () {});
-        else navigator.clipboard && navigator.clipboard.writeText(link).then(function () { UI.sukses('Tautan disalin', 'Tempel di chat atau media sosialmu.'); });
-      }, 'image/png');
-    });
-    $('tw-copy').addEventListener('click', function () {
-      var t = $('tw-cap').value; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { UI.sukses('Caption disalin', 'Tinggal tempel saat memposting.'); }, function () { $('tw-cap').select(); document.execCommand('copy'); UI.sukses('Caption disalin', 'Tinggal tempel saat memposting.'); });
+      if (!st.img) return; cekCaption().then(function (y) {
+        if (!y) return; var jpg = $('tw-fmt').value === 'jpg', nama = 'twibbon-' + c.id + (jpg ? '.jpg' : '.png');
+        var pr = bukaOv('<div class="ui-box twm twp" role="status"><div class="twp-s" aria-hidden="true"></div><h3>Menyiapkan fotomu</h3><p class="hint">Tunggu sebentar...</p></div>'), t0 = Date.now();
+        setTimeout(function () {
+          var o = render(Math.min(W, 2000));
+          o.toBlob(function (b) {
+            if (!b) { tutupOv(pr); return UI.gagal('Gagal membuat gambar', 'Coba lagi.'); }
+            setTimeout(function () {
+              tutupOv(pr); var u = URL.createObjectURL(b);
+              var a = document.createElement('a'); a.href = u; a.download = nama; document.body.appendChild(a); a.click(); a.remove();
+              api('/rest/v1/osis_twibbon_unduh', { method: 'POST', headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ kampanye: c.id }) }).then(function (r) { if (r.ok) hitung(c.id).then(tampilN); }).catch(function () {});
+              var m = bukaOv('<div class="ui-box twm twr"><h3>Fotomu siap!</h3><img class="twr-i" src="' + u + '" alt="Hasil twibbonmu"><p class="hint twr-h">Foto tidak terunduh? <a href="' + u + '" download="' + esc(nama) + '" id="twr-re">Unduh ulang</a></p><label for="twr-c">Caption</label><textarea id="twr-c" rows="6" readonly></textarea><div class="twr-b"><button type="button" class="btn btn-yellow" id="twr-copy">Salin caption</button><button type="button" class="btn btn-dark" id="twr-sh">Bagikan foto + caption</button><button type="button" class="btn btn-dark" id="twr-gal">Kirim ke galeri</button><button type="button" class="btn btn-dark" id="twr-lk">Bagikan link twibbon</button></div><div class="twr-f"><button type="button" class="btn btn-dark" id="twr-ulang">Mulai lagi</button><button type="button" class="btn btn-dark" id="twr-x">Tutup</button></div></div>');
+              m.querySelector('#twr-c').value = capLengkap();
+              function tutup() { tutupOv(m); setTimeout(function () { URL.revokeObjectURL(u); }, 1000); }
+              m.querySelector('#twr-x').addEventListener('click', tutup);
+              m.querySelector('#twr-re').addEventListener('click', function (e) { e.stopPropagation(); });
+              m.querySelector('#twr-copy').addEventListener('click', function () { salin(capLengkap(), 'Caption disalin'); });
+              m.querySelector('#twr-sh').addEventListener('click', function () { bagikanHasil(b); });
+              m.querySelector('#twr-gal').addEventListener('click', function () { bukaGaleri(); });
+              m.querySelector('#twr-lk').addEventListener('click', function () { $('tw-link').click(); });
+              m.querySelector('#twr-ulang').addEventListener('click', function () { try { sessionStorage.removeItem(KEY); sessionStorage.removeItem(KEY + '-c'); } catch (x) {} location.reload(); });
+            }, Math.max(0, 1100 - (Date.now() - t0)));
+          }, jpg ? 'image/jpeg' : 'image/png', .92);
+        }, 80);
+      });
     });
     function tampilN(n) { var e = $('tw-n'); if (n === null || n === undefined) return; e.hidden = false; e.textContent = angka(n) + ' pendukung'; }
     function galeri() {
@@ -206,7 +281,7 @@
       });
     }
     window.addEventListener('load', ukur);
-    muatBingkai(0); sinkron(); hitung(c.id).then(tampilN); galeri();
+    muatBingkai(0); sinkron(); ui2(); capUpdate(); hitung(c.id).then(tampilN); galeri();
   }
 
   D.siap(function () {

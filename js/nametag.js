@@ -5,11 +5,23 @@
   D.siap(function () {
     var list = (D.nametag || []).filter(function (t) { return t.template && (t.kolom || []).length; });
     if (!list.length) { root.innerHTML = '<p class="empty">Belum ada desain nametag.</p>'; return; }
-    var cur = list[0], img = null, nilai = (function () { try { return JSON.parse(sessionStorage.getItem('osis-nt') || '{}') || {}; } catch (e) { return {}; } })(), $ = function (i) { return document.getElementById(i); };
+    var local = /\.html$/.test(location.pathname), m0 = /\/nametag\/([^\/?#]+)/.exec(location.pathname), kid = m0 ? decodeURIComponent(m0[1]) : new URLSearchParams(location.search).get('k');
+    function tautan(id) { return local ? 'pages/nametag.html?k=' + encodeURIComponent(id) : 'nametag/' + encodeURIComponent(id); }
+    var $ = function (i) { return document.getElementById(i); };
+    var cur = kid ? list.filter(function (t) { return t.id === kid; })[0] : null;
+    if (!cur) {
+      if (kid) UI.gagal('Nametag tidak ditemukan', 'Pilih salah satu desain di bawah.');
+      root.innerHTML = '<div class="twl ntl">' + list.map(function (t) {
+        return '<a class="twc ntc" href="' + esc(tautan(t.id)) + '"><span class="twc-i fit" style="--img:url(' + OSISU.abs(t.template) + ')"><img src="' + esc(t.template) + '" alt="" loading="lazy"></span><span class="twc-t"><b>' + esc(t.judul) + '</b><small>' + t.kolom.map(function (k) { return esc(k.label); }).join(', ') + '</small><span class="twc-go">Isi dan cetak &rarr;</span></span></a>';
+      }).join('') + '</div>';
+      OSISFX.scan && OSISFX.scan(); return;
+    }
+    document.title = cur.judul + ' | Cetak Nametag OSIS SMK Negeri 1 Sintang';
+    var ph = document.querySelector('.ph'); if (ph && !$('nt-back')) { var bk = document.createElement('a'); bk.id = 'nt-back'; bk.className = 'tw-back'; bk.href = local ? 'pages/nametag.html' : 'nametag'; bk.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Semua nametag'; ph.insertBefore(bk, ph.firstChild); }
+    var KEY = 'osis-nt-' + cur.id, img = null, nilai = (function () { try { return JSON.parse(sessionStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } })();
 
     function ui() {
-      root.innerHTML = '<div class="nt"><div class="nt-view">' + (list.length > 1 ? '<div class="nt-tpl" id="nt-tpl">' + list.map(function (t, i) { return '<button type="button" data-t="' + i + '" class="' + (t === cur ? 'on' : '') + '">' + esc(t.judul) + '</button>'; }).join('') + '</div>' : '') +
-        '<div class="nt-prev"><canvas id="nt-cv"></canvas></div><p class="hint" style="margin:0;font-size:13px;color:var(--muted)">' + esc(cur.judul) + '</p></div>' +
+      root.innerHTML = '<div class="nt"><div class="nt-view">' + '<div class="nt-prev"><canvas id="nt-cv"></canvas></div><p class="hint" style="margin:0;font-size:13px;color:var(--muted)">' + esc(cur.judul) + '</p></div>' +
         '<form class="nt-f" id="nt-f" novalidate>' + cur.kolom.map(function (k) {
           return '<div><label for="k-' + esc(k.id) + '">' + esc(k.label) + '</label><input type="text" id="k-' + esc(k.id) + '" data-k="' + esc(k.id) + '" maxlength="60" placeholder="' + esc(k.hint || '') + '" autocomplete="off" value="' + esc(nilai[k.id] || '') + '"></div>';
         }).join('') +
@@ -80,10 +92,9 @@
       return new Blob(parts, { type: 'application/pdf' });
     }
 
-    root.addEventListener('input', function (e) { var k = e.target.dataset && e.target.dataset.k; if (k) { nilai[k] = e.target.value; try { sessionStorage.setItem('osis-nt', JSON.stringify(nilai)); } catch (x) {} if (img) gambar(); } });
+    root.addEventListener('input', function (e) { var k = e.target.dataset && e.target.dataset.k; if (k) { nilai[k] = e.target.value; try { sessionStorage.setItem(KEY, JSON.stringify(nilai)); } catch (x) {} if (img) gambar(); } });
     root.addEventListener('change', function (e) { if (e.target.id === 'nt-lay') $('nt-cp').hidden = e.target.value === '1'; });
     root.addEventListener('click', function (e) {
-      var tb = e.target.closest('[data-t]'); if (tb) { cur = list[+tb.dataset.t]; nilai = {}; try { sessionStorage.removeItem('osis-nt'); } catch (x) {} ui(); return; }
       var id = e.target.id;
       if (id === 'nt-png') { if (kosong()) return; hasil().toBlob(function (b) { simpan(b, nama() + '.png'); }, 'image/png'); }
       if (id === 'nt-pdf') { if (kosong()) return; simpan(pdf(hasil(), tata()), nama() + '.pdf'); }

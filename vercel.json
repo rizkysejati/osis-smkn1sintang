@@ -23,6 +23,10 @@
       "destination": "/api/berita"
     },
     {
+      "source": "/nametag/:id",
+      "destination": "/pages/nametag"
+    },
+    {
       "source": "/:page(profil|pengurus|proker|agenda|riwayat|galeri|kontak|berita|ekskul|daftar|aspirasi|arsip|admin|privacy|syarat|twibbon|nametag)",
       "destination": "/pages/:page"
     }

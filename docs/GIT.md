@@ -30,6 +30,7 @@ Satu repository, banyak versi. Setiap versi = satu **commit** + satu **tag** (v1
 | v13.3.2 | Album The Final Chapter jadi satu foto panorama besar |
 | v14 | Fitur baru: Twibbon (frame/background, penghitung, galeri pengunjung, pratinjau tautan) dan Cetak Nametag (PNG/PDF/cetak), kelola lewat Admin |
 | v14.1 | Perbaikan: unduhan twibbon tidak lagi membuka tab, progres tersimpan, angka bisa diketik, tombol Kirim ke galeri, scroll galeri tidak loncat, izin database |
+| v14.2 | Twibbon: filter, blur, tombol zoom/putar/undo, caption berisi isian, layar proses dan hasil unduh, bagikan foto+caption, tautan pendek; Nametag: daftar thumbnail dan alamat /nametag/id; Admin: undo editor kolom, statistik pemakai twibbon |
 
 ## A. Persiapan sekali saja
 1. Pasang Git (git-scm.com) dan buat akun GitHub.

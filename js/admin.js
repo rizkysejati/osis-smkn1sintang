@@ -200,8 +200,8 @@
     pengurus: { nama: 'Pengurus', judul: 'nama', f: [['bidang', 'Bidang', 'select', 1], ['nama', 'Nama lengkap', 'text', 1], ['jabatan', 'Jabatan', 'combo', 1, ['Ketua', 'Wakil Ketua', 'Sekretaris', 'Bendahara', 'Koordinator', 'Anggota']], ['kelas', 'Kelas / jurusan', 'text'], ['foto', 'Foto', 'image'], ['fotoTim', 'Foto tim bidang (opsional, cukup isi di satu anggota)', 'image']] },
     bidang: { nama: 'Bidang', judul: 'nama', noAdd: 1, noDel: 1, f: [['tab', 'Nama pendek (untuk tab)', 'text', 1], ['nama', 'Nama lengkap bidang', 'text', 1], ['deskripsi', 'Deskripsi bidang', 'area', 1], ['foto', 'Foto tim bidang', 'image']] },
     video: { nama: 'Video', judul: 'judul', atas: 1, f: [['judul', 'Judul video', 'text', 1], ['ket', 'Keterangan singkat', 'text'], ['url', 'Tautan video (YouTube atau Instagram). Kosongkan jika mengunggah file.', 'text'], ['file', 'Atau unggah file video dari perangkat (MP4, maksimal 45 MB)', 'vid'], ['thumb', 'Thumbnail / gambar sampul (dibuat otomatis dari file video; untuk Instagram sebaiknya unggah sendiri)', 'image'], ['album', 'Masuk ke album kegiatan (khusus arsip kabinet, opsional)', 'text']] },
-    twibbon: { nama: 'Twibbon', judul: 'judul', atas: 1, f: [['judul', 'Judul kampanye', 'text', 1], ['tipe', 'Jenis twibbon', 'pil', 0, [['frame', 'Frame: bingkai di atas foto (bagian tengah bingkai harus transparan, PNG)'], ['background', 'Background: foto diletakkan di atas desain']]], ['deskripsi', 'Deskripsi singkat (tampil juga di pratinjau tautan)', 'area', 1], ['bingkai', 'Bingkai atau desain (PNG). Tambah lebih dari satu untuk pilihan rasio, misalnya 4:5 dan 1:1', 'images'], ['preview', 'Gambar pratinjau tautan (opsional, 1200x630)', 'image'], ['caption', 'Caption siap pakai', 'area'], ['hashtag', 'Tagar', 'text'], ['berakhir', 'Kampanye berakhir (opsional)', 'dateopt']] },
-    nametag: { nama: 'Nametag', judul: 'judul', atas: 1, f: [['judul', 'Judul nametag', 'text', 1], ['template', 'Gambar template (PNG atau JPG, kosong di bagian isian)', 'image', 1], ['kolom', 'Kolom isian: geser kotak di atas gambar untuk menentukan posisi', 'kol']] },
+    twibbon: { nama: 'Twibbon', judul: 'judul', atas: 1, f: [['judul', 'Judul kampanye', 'text', 1], ['tipe', 'Jenis twibbon', 'pil', 0, [['frame', 'Frame: bingkai di atas foto (bagian tengah bingkai harus transparan, PNG)'], ['background', 'Background: foto diletakkan di atas desain']]], ['deskripsi', 'Deskripsi singkat (tampil juga di pratinjau tautan)', 'area', 1], ['id', 'Tautan pendek (huruf kecil, angka, strip). Kosongkan untuk otomatis. Jangan diubah setelah dibagikan', 'text'], ['bingkai', 'Bingkai atau desain (PNG). Tambah lebih dari satu untuk pilihan rasio, misalnya 4:5 dan 1:1', 'images'], ['preview', 'Gambar pratinjau tautan (opsional, 1200x630)', 'image'], ['caption', 'Caption siap pakai. Tulis [[Nama Lengkap]] atau [[apa saja]] untuk membuat kolom isian bagi pengunjung', 'area'], ['hashtag', 'Tagar', 'text'], ['berakhir', 'Kampanye berakhir (opsional)', 'dateopt']] },
+    nametag: { nama: 'Nametag', judul: 'judul', atas: 1, f: [['judul', 'Judul nametag', 'text', 1], ['id', 'Tautan pendek (huruf kecil, angka, strip). Kosongkan untuk otomatis', 'text'], ['template', 'Gambar template (PNG atau JPG, kosong di bagian isian)', 'image', 1], ['kolom', 'Kolom isian: geser kotak di atas gambar untuk menentukan posisi', 'kol']] },
     arsip: { nama: 'Arsip Kabinet', judul: 'nama', atas: 1, f: [['nama', 'Nama kabinet', 'text', 1], ['masa', 'Masa bakti (contoh: 2025/2026)', 'text', 1], ['slogan', 'Slogan / tema', 'text'], ['ketua', 'Ketua OSIS', 'text', 1], ['wakil', 'Wakil Ketua', 'text'], ['foto', 'Foto sampul / seluruh pengurus', 'image', 1], ['deskripsi', 'Cerita singkat kabinet', 'area'], ['pencapaian', 'Pencapaian (satu per baris)', 'lines'], ['tautan', 'Tautan dokumentasi (opsional)', 'text']] },
     pengaturan: { nama: 'Pengaturan situs', judul: 'namaKabinet', tunggal: 1, f: [['heroJ1', 'Beranda: judul baris 1', 'text'], ['heroJ2', 'Beranda: judul baris 2 (berwarna emas)', 'text'], ['heroJ3', 'Beranda: judul baris 3', 'text'], ['heroLead', 'Beranda: kalimat pengantar', 'area'], ['namaKabinet', 'Nama kabinet', 'text', 1], ['masaBakti', 'Masa bakti', 'text', 1], ['makna', 'Makna kabinet', 'area'], ['komitmen', 'Komitmen kabinet', 'area'], ['telepon', 'Telepon / WhatsApp', 'text'], ['jam', 'Jam layanan', 'text'], ['alamat', 'Alamat', 'area'], ['lokasiPeta', 'Nama tempat di Google Maps (untuk peta)', 'text'], ['email', 'Email OSIS', 'text'], ['instagram', 'Instagram (username)', 'text'], ['tiktok', 'TikTok (username)', 'text'], ['youtube', 'Tautan YouTube', 'text'], ['linktree', 'Tautan Linktree / kumpulan tautan', 'text']] }
   };
@@ -472,17 +472,24 @@
       }).join('') + '<button type="button" class="pri" data-qadd>+ Tambah pertanyaan</button>';
     }
     qbDraw();
+    var KH = [], KR = [];
+    function ksnap() { return JSON.stringify(st.kol); }
+    function kkomit() { if (!st.kol) return; var x = ksnap(); if (KH[KH.length - 1] === x) return; KH.push(x); if (KH.length > 80) KH.shift(); KR.length = 0; kbtn(); }
+    function kbtn() { var u = fm.querySelector('[data-kun]'), r = fm.querySelector('[data-kre]'); if (u) { u.disabled = KH.length < 2; r.disabled = !KR.length; } }
+    function kterap(x) { st.kol = JSON.parse(x); kolDraw(); }
+    function kurung() { if (KH.length < 2) return; KR.push(KH.pop()); kterap(KH[KH.length - 1]); }
+    function kulang() { if (!KR.length) return; var x = KR.pop(); KH.push(x); kterap(x); }
     function kolDraw() {
       var box = fm.querySelector('[data-kol]'); if (!box) return; var tp = st.template, K = st.kol;
       if (!tp) { box.innerHTML = '<p class="empty">Unggah gambar template di atas terlebih dahulu.</p>'; return; }
       if (!st.kdim.w) { var im0 = new Image(); im0.onload = function () { st.kdim = { w: im0.naturalWidth, h: im0.naturalHeight }; kolDraw(); }; im0.src = OSISU.abs(tp); box.innerHTML = '<p class="empty">Memuat template...</p>'; return; }
       var W0 = st.kdim.w, H0 = st.kdim.h;
-      box.innerHTML = '<div class="kolv"><img src="' + esc(OSISU.abs(tp)) + '" alt="">' + K.map(function (c, i) { return '<div class="kb" data-i="' + i + '" style="left:' + c.x / W0 * 100 + '%;top:' + c.y / H0 * 100 + '%;width:' + c.w / W0 * 100 + '%;height:' + c.h / H0 * 100 + '%"><span>' + esc(c.label || ('Kolom ' + (i + 1))) + '</span><i class="kh"></i></div>'; }).join('') + '</div>' +
+      box.innerHTML = '<div class="kund"><button type="button" class="mini" data-kun title="Ctrl+Z">\u21b6 Urungkan</button><button type="button" class="mini" data-kre title="Ctrl+Y">\u21b7 Ulangi</button></div><div class="kolv"><img src="' + esc(OSISU.abs(tp)) + '" alt="">' + K.map(function (c, i) { return '<div class="kb" data-i="' + i + '" style="left:' + c.x / W0 * 100 + '%;top:' + c.y / H0 * 100 + '%;width:' + c.w / W0 * 100 + '%;height:' + c.h / H0 * 100 + '%"><span>' + esc(c.label || ('Kolom ' + (i + 1))) + '</span><i class="kh"></i></div>'; }).join('') + '</div>' +
         K.map(function (c, i) { return '<div class="kc" data-i="' + i + '"><div class="kch"><b>Kolom ' + (i + 1) + '</b><button type="button" data-kdel class="mini">Hapus</button></div><div class="kg"><label>Label<input data-kf="label" value="' + esc(c.label || '') + '" maxlength="40"></label><label>Petunjuk isian<input data-kf="hint" value="' + esc(c.hint || '') + '" maxlength="80"></label><label>Ukuran huruf<input data-kf="ukuran" type="number" min="10" max="200" value="' + c.ukuran + '"></label><label>Warna<input data-kf="warna" type="color" value="' + esc(c.warna || '#1a1a1a') + '"></label><label>Rata<select data-kf="rata"><option value="kiri"' + (c.rata === 'kiri' ? ' selected' : '') + '>Kiri</option><option value="tengah"' + (c.rata === 'tengah' ? ' selected' : '') + '>Tengah</option><option value="kanan"' + (c.rata === 'kanan' ? ' selected' : '') + '>Kanan</option></select></label><label>Ketebalan<select data-kf="tebal">' + [400, 600, 700, 800].map(function (n) { return '<option value="' + n + '"' + (+c.tebal === n ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></label></div></div>'; }).join('') +
-        '<button type="button" class="pri" data-kadd>+ Tambah kolom</button>';
+        '<button type="button" class="pri" data-kadd>+ Tambah kolom</button>'; kbtn();
     }
-    kolDraw();
-    var kdr = null;
+    kolDraw(); if (st.kol) { KH = [ksnap()]; kbtn(); }
+    var kdr = null, kt = null;
     fm.addEventListener('pointerdown', function (e) {
       var b = e.target.closest('.kb'); if (!b) return; var v = b.parentNode, r = v.getBoundingClientRect(), c = st.kol[+b.dataset.i];
       kdr = { b: b, c: c, rs: !!e.target.closest('.kh'), px: e.clientX, py: e.clientY, x: c.x, y: c.y, w: c.w, h: c.h, k: st.kdim.w / r.width }; b.setPointerCapture(e.pointerId); e.preventDefault();
@@ -493,14 +500,20 @@
       else { c.x = Math.max(0, Math.min(W0 - c.w, Math.round(kdr.x + dx))); c.y = Math.max(0, Math.min(H0 - c.h, Math.round(kdr.y + dy))); }
       var b = kdr.b; b.style.left = c.x / W0 * 100 + '%'; b.style.top = c.y / H0 * 100 + '%'; b.style.width = c.w / W0 * 100 + '%'; b.style.height = c.h / H0 * 100 + '%';
     });
-    fm.addEventListener('pointerup', function () { kdr = null; });
+    fm.addEventListener('pointerup', function () { if (kdr) kkomit(); kdr = null; });
+    fm.addEventListener('keydown', function (e) {
+      if (!st.kol || !(e.ctrlKey || e.metaKey)) return; var t = e.target, ty = t.tagName === 'INPUT' ? t.type : t.tagName; if (/^(text|number|TEXTAREA)$/.test(ty)) return;
+      var k = e.key.toLowerCase(); if (k === 'z' && !e.shiftKey) { e.preventDefault(); kurung(); } else if (k === 'y' || (k === 'z' && e.shiftKey)) { e.preventDefault(); kulang(); }
+    });
     fm.addEventListener('click', function (e) {
-      if (e.target.closest('[data-kadd]')) { st.kol.push({ id: 'kolom' + (st.kol.length + 1), label: '', hint: '', x: 50, y: 50 + st.kol.length * 80, w: 300, h: 60, ukuran: 40, warna: '#1a1a1a', rata: 'kiri', tebal: 600 }); kolDraw(); }
-      var kd = e.target.closest('[data-kdel]'); if (kd) { st.kol.splice(+kd.closest('.kc').dataset.i, 1); kolDraw(); }
+      if (e.target.closest('[data-kadd]')) { st.kol.push({ id: 'kolom' + (st.kol.length + 1), label: '', hint: '', x: 50, y: 50 + st.kol.length * 80, w: 300, h: 60, ukuran: 40, warna: '#1a1a1a', rata: 'kiri', tebal: 600 }); kkomit(); kolDraw(); }
+      var kd = e.target.closest('[data-kdel]'); if (kd) { st.kol.splice(+kd.closest('.kc').dataset.i, 1); kkomit(); kolDraw(); }
+      if (e.target.closest('[data-kun]')) kurung(); if (e.target.closest('[data-kre]')) kulang();
     });
     fm.addEventListener('input', function (e) {
       var kf = e.target.dataset && e.target.dataset.kf; if (!kf) return; var c = st.kol[+e.target.closest('.kc').dataset.i];
       c[kf] = (kf === 'ukuran' || kf === 'tebal') ? +e.target.value : e.target.value;
+      clearTimeout(kt); kt = setTimeout(kkomit, 500);
       if (kf === 'label') { var sp = fm.querySelector('.kb[data-i="' + e.target.closest('.kc').dataset.i + '"] span'); if (sp) sp.textContent = c.label || 'Kolom'; }
     });
     fm.addEventListener('click', function (e) {
@@ -577,6 +590,7 @@
       if (jenis === 'galeri' && out.src) delete out.foto;
       if (jenis === 'riwayat' && (!out.fotos || !out.fotos.length)) out.fotos = [out.foto];
       if (jenis === 'berita' && (!out.galeri || !out.galeri.length)) out.galeri = [out.foto];
+      if (out.id && (jenis === 'twibbon' || jenis === 'nametag')) out.id = slugf(out.id, 40);
       if (['agenda', 'berita', 'riwayat', 'lomba', 'arsip', 'twibbon', 'nametag'].indexOf(jenis) > -1 && !out.id) out.id = slug(out[S.judul]);
       var btn = fm.querySelector('[type=submit]');
       var simpan = function () { btn.disabled = true; btn.textContent = 'Menyimpan...';
@@ -626,7 +640,7 @@
   function statistik() {
     var pane = document.getElementById('pane'); pane.innerHTML = '<p class="empty">Menghitung...</p>';
     function q(t, cols) { return sb.from(t).select(cols).then(function (r) { return r.data || []; }); }
-    Promise.all([q('osis_aspirasi', 'kategori,status,created_at,ditanggapi_at'), q('osis_pendaftaran', 'lomba_nama,status,created_at'), q('osis_pesan', 'status,created_at'), q('osis_konten', 'jenis,aktif')]).then(function (a) {
+    Promise.all([q('osis_aspirasi', 'kategori,status,created_at,ditanggapi_at'), q('osis_pendaftaran', 'lomba_nama,status,created_at'), q('osis_pesan', 'status,created_at'), q('osis_konten', 'jenis,aktif'), q('osis_twibbon_unduh', 'kampanye')]).then(function (a) {
       var asp = a[0], pen = a[1], pes = a[2], kon = a[3];
       function n(arr, k, v) { return arr.filter(function (r) { return r[k] === v; }).length; }
       var kartu = [['Aspirasi masuk', asp.length, n(asp, 'status', 'baru') + ' belum dibaca'], ['Aspirasi selesai', n(asp, 'status', 'selesai'), n(asp, 'status', 'ditindak') + ' sedang ditindak'], ['Sudah ditanggapi', asp.filter(function (r) { return r.ditanggapi_at; }).length, 'tanggapan tertulis'], ['Pendaftar lomba', pen.length, n(pen, 'status', 'baru') + ' menunggu'], ['Pesan kontak', pes.length, n(pes, 'status', 'baru') + ' belum dibaca']];
@@ -634,6 +648,7 @@
       pane.innerHTML = '<div class="stk">' + kartu.map(function (k) { return '<div class="sk"><small>' + k[0] + '</small><b>' + k[1] + '</b><span>' + k[2] + '</span></div>'; }).join('') + '</div>' +
         '<div class="sgrid"><section class="card"><h3>Aspirasi per kategori</h3>' + bar(hitung(asp, 'kategori')) + '</section><section class="card"><h3>Status aspirasi</h3>' + bar(hitung(asp, 'status')) + '</section>' +
         '<section class="card"><h3>Pendaftar per lomba</h3>' + bar(hitung(pen, 'lomba_nama')) + '</section><section class="card"><h3>Konten tayang di website</h3>' + bar(konJ) + '</section></div>' +
+        '<section class="card" style="margin-top:14px"><h3>Pemakai twibbon (jumlah unduhan per kampanye)</h3>' + bar(hitung(a[4], 'kampanye')) + '</section>' +
         '<section class="card" style="margin-top:14px"><h3>Kiriman 30 hari terakhir <small class="meta2">(aspirasi + pendaftaran + pesan)</small></h3>' + tren([asp, pen, pes]) + '</section>' +
         '<p class="meta2" style="margin-top:10px">Statistik pengunjung (jumlah kunjungan) tersedia di Vercel: Dashboard proyek, tab Analytics, bila diaktifkan.</p>';
     });
