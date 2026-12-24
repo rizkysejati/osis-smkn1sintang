@@ -64,3 +64,7 @@ Keamanan memakai RLS di database, bukan hanya tampilan. Kunci di `js/data.js` (`
 ## v13.2
 - Migrasi `osis_v13_2_bucket_video` (sudah diterapkan): bucket `osis-foto` batas 50 MB, mengizinkan video/mp4, video/webm, video/quicktime.
 - Konten arsip memakai `osis_konten.kabinet = <id arsip>` untuk jenis agenda, berita, riwayat, galeri (kategori = album), proker, pengurus, video. Baris arsip bawaan hasil salin ditambahkan ke data statis berdasarkan id.
+
+## v14: Twibbon dan Nametag
+- Migrasi `osis_v14_twibbon` (sudah diterapkan): tabel `osis_twibbon_unduh` (hitungan pemakai) dan `osis_twibbon_galeri` (foto pengunjung, tampil langsung, admin bisa hapus, batas 20 unggahan per menit), fungsi `osis_twibbon_hitung(k)`, bucket publik `osis-twibbon` (maks 1,5 MB, jpeg/png/webp, pengunjung hanya boleh mengunggah ke `galeri/`).
+- Migrasi `osis_v14_jenis_twibbon_nametag` (sudah diterapkan): `osis_konten.jenis` kini boleh `twibbon` dan `nametag`.

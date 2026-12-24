@@ -1,0 +1,195 @@
+/* Twibbon: daftar kampanye, editor foto (canvas), unduh, galeri pengunjung, penghitung.
+   Foto diproses di browser. Foto hanya dikirim ke server jika pengunjung mencentang galeri. */
+(function () {
+  var D = window.OSIS, esc = OSISU.esc, UI = window.OSISUI, SB = D.supabase, root = document.getElementById('tw-root');
+  function api(path, opt) {
+    opt = opt || {}; opt.headers = Object.assign({ apikey: SB.key, Authorization: 'Bearer ' + SB.key }, opt.headers || {});
+    return fetch(SB.url + path, opt);
+  }
+  function publik(path) { return SB.url + '/storage/v1/object/public/osis-twibbon/' + path; }
+  function idUrl() { var m = /\/twibbon\/([^\/?#]+)/.exec(location.pathname); return m ? decodeURIComponent(m[1]) : new URLSearchParams(location.search).get('k'); }
+  function tautan(id) { return /\.html$/.test(location.pathname) ? 'pages/twibbon.html?k=' + encodeURIComponent(id) : 'twibbon/' + encodeURIComponent(id); }
+  function selesai(c) { return !!(c.berakhir && new Date(c.berakhir + 'T23:59:59+07:00') < new Date()); }
+  function hitung(id) {
+    return api('/rest/v1/rpc/osis_twibbon_hitung', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ k: id }) })
+      .then(function (r) { return r.ok ? r.json() : null; }).then(function (n) { return typeof n === 'number' ? n : null; }).catch(function () { return null; });
+  }
+  function angka(n) { return Number(n).toLocaleString('id-ID'); }
+  function frames(c) { return (c.bingkai || []).map(function (b) { return typeof b === 'string' ? b : b.src; }).filter(Boolean); }
+
+  /* ---------- daftar ---------- */
+  function daftar(list) {
+    var rows = list.filter(function (c) { return frames(c).length; });
+    if (!rows.length) { root.innerHTML = '<p class="empty">Belum ada kampanye twibbon.</p>'; return; }
+    root.innerHTML = '<div class="twl">' + rows.map(function (c) {
+      var pv = c.preview || frames(c)[0], end = selesai(c);
+      return '<a class="twc' + (end ? ' end' : '') + '" href="' + esc(tautan(c.id)) + '"><span class="twc-i fit" style="--img:url(' + OSISU.abs(pv) + ')"><img src="' + esc(pv) + '" alt="" loading="lazy">' + (end ? '<em>Berakhir</em>' : '') + '</span>' +
+        '<span class="twc-t"><b>' + esc(c.judul) + '</b><small data-n="' + esc(c.id) + '"></small><span class="twc-go">Pilih fotomu &rarr;</span></span></a>';
+    }).join('') + '</div>';
+    rows.forEach(function (c) { hitung(c.id).then(function (n) { var e = root.querySelector('[data-n="' + c.id + '"]'); if (e && n !== null) e.textContent = angka(n) + ' pendukung'; }); });
+    OSISFX.scan && OSISFX.scan();
+  }
+
+  /* ---------- detail + editor ---------- */
+  function detail(c) {
+    document.title = c.judul + ' | Twibbon OSIS SMK Negeri 1 Sintang';
+    var h1 = document.getElementById('tw-h1'), lead = document.getElementById('tw-lead');
+    if (h1) h1.textContent = c.judul; if (lead) lead.textContent = c.deskripsi || '';
+    var BG = c.tipe === 'background', FR = frames(c), end = selesai(c), fi = 0, frameImg = null, W = 1080, H = 1350, hole = { cx: .5, cy: .5, w: 1, h: 1 };
+    var st = { img: null, x: .5, y: .5, zoom: 1, rot: 0, flip: false };
+    var cap = (c.caption || '') + (c.hashtag ? '\n\n' + c.hashtag : '');
+    var link = location.origin + '/twibbon/' + encodeURIComponent(c.id);
+    root.innerHTML = '<div class="tw">' +
+      '<div class="tw-stage"><div class="tw-wrap"><canvas id="tw-cv" aria-label="Pratinjau twibbon"></canvas><div class="tw-empty" id="tw-empty"><b>Belum ada foto</b><span>Pilih fotomu untuk memulai</span></div></div><div class="tw-vars" id="tw-vars"></div></div>' +
+      '<div class="tw-side"><p class="tag">Twibbon</p><p class="tw-meta" id="tw-n" hidden></p>' +
+      (end ? '<p class="note">Kampanye ini sudah berakhir.</p>' : '') +
+      '<div class="tw-pick"><button type="button" class="btn btn-yellow" id="tw-pick"' + (end ? ' disabled' : '') + '>Pilih foto</button><input type="file" id="tw-file" accept="image/*" hidden></div>' +
+      '<div class="tw-ctl" id="tw-ctl" hidden>' +
+      sl('zoom', 'Perbesar / perkecil', 0.2, 4, 0.01) + sl('rot', 'Putar', -180, 180, 1, '\u00b0') + sl('x', 'Geser kiri / kanan', 0, 1, 0.002) + sl('y', 'Geser atas / bawah', 0, 1, 0.002) +
+      '<div class="tw-row"><button type="button" class="btn btn-dark" id="tw-flip">Cermin</button><button type="button" class="btn btn-dark" id="tw-reset">Atur ulang</button></div>' +
+      '<p class="hint">Di layar sentuh: geser foto dengan satu jari, cubit dengan dua jari untuk memperbesar dan memutar. Di laptop: tarik fotonya atau scroll mouse.</p></div>' +
+      '<div class="tw-save" id="tw-save" hidden>' +
+      '<label class="tw-chk"><input type="checkbox" id="tw-gal"> Tampilkan hasilku di galeri kampanye ini</label>' +
+      '<input type="text" id="tw-nama" maxlength="40" placeholder="Namamu untuk galeri (boleh dikosongkan)" hidden>' +
+      '<div class="tw-row"><button type="button" class="btn btn-yellow" id="tw-dl">Unduh</button><select id="tw-fmt" aria-label="Format"><option value="png">PNG</option><option value="jpg">JPG</option></select><button type="button" class="btn btn-dark" id="tw-share">Bagikan</button></div></div>' +
+      '<div class="tw-cap"><label for="tw-cap">Caption siap pakai</label><textarea id="tw-cap" rows="4" readonly>' + esc(cap + '\n' + link) + '</textarea><button type="button" class="btn btn-dark" id="tw-copy">Salin caption</button></div>' +
+      '<p class="hint">Fotomu diproses di perangkatmu dan tidak dikirim ke mana pun, kecuali kamu mencentang galeri.</p></div></div>' +
+      '<div class="tw-gal"><h3>Galeri pengunjung</h3><div class="twg" id="twg"><p class="empty">Memuat...</p></div></div>';
+    function sl(k, lab, mn, mx, stp, u) { return '<div class="tw-sl"><label for="s-' + k + '">' + lab + '<output id="o-' + k + '"></output></label><input type="range" id="s-' + k + '" data-s="' + k + '" min="' + mn + '" max="' + mx + '" step="' + stp + '" data-u="' + (u || '') + '"></div>'; }
+    var cv = document.getElementById('tw-cv'), ctx = cv.getContext('2d'), $ = function (i) { return document.getElementById(i); };
+
+    function rasio(w, h) {
+      var r = w / h, t = [[1, 1, '1:1'], [4, 5, '4:5'], [3, 4, '3:4'], [9, 16, '9:16'], [16, 9, '16:9']];
+      for (var i = 0; i < t.length; i++) if (Math.abs(r - t[i][0] / t[i][1]) < 0.02) return t[i][2]; return w + '\u00d7' + h;
+    }
+    function muatBingkai(i) {
+      fi = i; var im = new Image(); im.crossOrigin = 'anonymous';
+      im.onload = function () {
+        frameImg = im; var k = Math.min(1, 2000 / Math.max(im.width, im.height)); W = Math.round(im.width * k); H = Math.round(im.height * k);
+        var sw = 120, sh = Math.max(1, Math.round(120 * im.height / im.width)), t = document.createElement('canvas'); t.width = sw; t.height = sh;
+        var tc = t.getContext('2d'); tc.drawImage(im, 0, 0, sw, sh); var d = tc.getImageData(0, 0, sw, sh).data, x0 = sw, y0 = sh, x1 = -1, y1 = -1;
+        for (var y = 0; y < sh; y++) for (var x = 0; x < sw; x++) if (d[(y * sw + x) * 4 + 3] < 40) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+        hole = (BG || x1 < 0) ? { cx: .5, cy: .5, w: 1, h: 1 } : { cx: (x0 + x1 + 1) / 2 / sw, cy: (y0 + y1 + 1) / 2 / sh, w: (x1 - x0 + 1) / sw, h: (y1 - y0 + 1) / sh };
+        ukur(); atur(); varian();
+      };
+      im.onerror = function () { $('tw-empty').innerHTML = '<b>Bingkai gagal dimuat</b>'; };
+      im.src = FR[i];
+    }
+    function varian() {
+      var v = $('tw-vars'); if (FR.length < 2) { v.innerHTML = ''; return; }
+      v.innerHTML = FR.map(function (f, i) { return '<button type="button" data-v="' + i + '" class="' + (i === fi ? 'on' : '') + '">' + (BG ? 'Desain ' : 'Bingkai ') + (i + 1) + (i === fi && frameImg ? ' \u00b7 ' + rasio(frameImg.width, frameImg.height) : '') + '</button>'; }).join('');
+    }
+    function ukur() {
+      var wrap = cv.parentNode, w = Math.min(wrap.clientWidth || 480, 520), dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.style.width = w + 'px'; cv.style.height = Math.round(w * H / W) + 'px'; cv.width = Math.round(w * dpr); cv.height = Math.round(w * H / W * dpr); gambar();
+    }
+    function base() { if (!st.img) return 1; return BG ? Math.min(.7 * W / st.img.width, .7 * H / st.img.height) : Math.max(hole.w * W / st.img.width, hole.h * H / st.img.height); }
+    function lukis(g, w, h) {
+      g.save(); g.fillStyle = '#111'; g.fillRect(0, 0, w, h); g.imageSmoothingQuality = 'high';
+      if (BG && frameImg) g.drawImage(frameImg, 0, 0, w, h);
+      if (st.img) {
+        var k = w / W, s = base() * st.zoom * k;
+        g.translate(st.x * w, st.y * h); g.rotate(st.rot * Math.PI / 180); g.scale(st.flip ? -s : s, s); g.drawImage(st.img, -st.img.width / 2, -st.img.height / 2);
+      }
+      g.restore(); if (!BG && frameImg) g.drawImage(frameImg, 0, 0, w, h);
+    }
+    function gambar() { lukis(ctx, cv.width, cv.height); }
+    function sinkron() {
+      ['zoom', 'rot', 'x', 'y'].forEach(function (k) { var s = $('s-' + k), o = $('o-' + k); s.value = st[k]; o.textContent = k === 'zoom' ? Math.round(st.zoom * 100) + '%' : k === 'rot' ? Math.round(st.rot) + '\u00b0' : Math.round(st[k] * 100) + '%'; });
+    }
+    function atur() { st.x = hole.cx; st.y = hole.cy; st.zoom = 1; st.rot = 0; st.flip = false; sinkron(); gambar(); }
+
+    /* foto */
+    $('tw-pick').addEventListener('click', function () { $('tw-file').click(); });
+    $('tw-file').addEventListener('change', function (e) {
+      var f = e.target.files[0]; e.target.value = ''; if (!f) return;
+      if (!/^image\//.test(f.type)) return UI.gagal('Berkas bukan foto', 'Pilih berkas gambar (JPG, PNG, atau WebP).');
+      var u = URL.createObjectURL(f), im = new Image();
+      im.onload = function () {
+        var k = Math.min(1, 2400 / Math.max(im.width, im.height)), t = document.createElement('canvas'); t.width = Math.round(im.width * k); t.height = Math.round(im.height * k);
+        t.getContext('2d').drawImage(im, 0, 0, t.width, t.height); URL.revokeObjectURL(u); st.img = t; atur();
+        $('tw-empty').hidden = true; $('tw-ctl').hidden = false; $('tw-save').hidden = false; $('tw-pick').textContent = 'Ganti foto';
+      };
+      im.onerror = function () { URL.revokeObjectURL(u); UI.gagal('Foto tidak bisa dibuka', 'Coba pilih foto lain.'); };
+      im.src = u;
+    });
+    root.addEventListener('input', function (e) { var k = e.target.dataset && e.target.dataset.s; if (!k) return; st[k] = +e.target.value; sinkron(); gambar(); });
+    $('tw-flip').addEventListener('click', function () { st.flip = !st.flip; gambar(); });
+    $('tw-reset').addEventListener('click', atur);
+    $('tw-vars').addEventListener('click', function (e) { var b = e.target.closest('[data-v]'); if (b) muatBingkai(+b.dataset.v); });
+    $('tw-gal').addEventListener('change', function () { $('tw-nama').hidden = !this.checked; });
+
+    /* gestur: geser, scroll, cubit */
+    var ptr = {}, g0 = null;
+    function dua() { var k = Object.keys(ptr); return k.length === 2 ? [ptr[k[0]], ptr[k[1]]] : null; }
+    cv.addEventListener('pointerdown', function (e) { if (!st.img) return; cv.setPointerCapture(e.pointerId); ptr[e.pointerId] = { x: e.clientX, y: e.clientY }; var d = dua(); if (d) g0 = { dist: Math.hypot(d[0].x - d[1].x, d[0].y - d[1].y), ang: Math.atan2(d[1].y - d[0].y, d[1].x - d[0].x), zoom: st.zoom, rot: st.rot }; });
+    cv.addEventListener('pointermove', function (e) {
+      var p = ptr[e.pointerId]; if (!p) return; var r = cv.getBoundingClientRect(), d = dua();
+      if (d && g0) {
+        p.x = e.clientX; p.y = e.clientY; d = dua();
+        var dist = Math.hypot(d[0].x - d[1].x, d[0].y - d[1].y), ang = Math.atan2(d[1].y - d[0].y, d[1].x - d[0].x);
+        st.zoom = Math.max(.2, Math.min(4, g0.zoom * dist / g0.dist)); st.rot = ((g0.rot + (ang - g0.ang) * 180 / Math.PI + 540) % 360) - 180;
+      } else { st.x += (e.clientX - p.x) / r.width; st.y += (e.clientY - p.y) / r.height; p.x = e.clientX; p.y = e.clientY; st.x = Math.max(0, Math.min(1, st.x)); st.y = Math.max(0, Math.min(1, st.y)); }
+      sinkron(); gambar();
+    });
+    function lepas(e) { delete ptr[e.pointerId]; g0 = null; }
+    cv.addEventListener('pointerup', lepas); cv.addEventListener('pointercancel', lepas);
+    cv.addEventListener('wheel', function (e) { if (!st.img) return; e.preventDefault(); st.zoom = Math.max(.2, Math.min(4, st.zoom * Math.exp(-e.deltaY * 0.0012))); sinkron(); gambar(); }, { passive: false });
+    window.addEventListener('resize', ukur);
+
+    /* unduh, bagikan, galeri */
+    function render(w) { var o = document.createElement('canvas'); o.width = w; o.height = Math.round(w * H / W); lukis(o.getContext('2d'), o.width, o.height); return o; }
+    function acak() { return Math.random().toString(36).slice(2, 8); }
+    function kirimGaleri(o) {
+      var t = document.createElement('canvas'), w = Math.min(720, o.width); t.width = w; t.height = Math.round(w * o.height / o.width); t.getContext('2d').drawImage(o, 0, 0, t.width, t.height);
+      t.toBlob(function (b) {
+        if (!b) return; var path = 'galeri/' + c.id.slice(0, 30) + '-' + Date.now().toString(36) + acak() + '.jpg';
+        api('/storage/v1/object/osis-twibbon/' + path, { method: 'POST', headers: { 'Content-Type': 'image/jpeg', 'x-upsert': 'false' }, body: b }).then(function (r) {
+          if (!r.ok) throw 0;
+          return api('/rest/v1/osis_twibbon_galeri', { method: 'POST', headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ kampanye: c.id, foto: path, nama: $('tw-nama').value.trim().slice(0, 40) || null }) });
+        }).then(function (r) { if (r && r.ok) { UI.sukses('Masuk galeri', 'Fotomu sudah tampil di galeri kampanye ini.'); galeri(); } else throw 0; })
+          .catch(function () { UI.gagal('Galeri gagal diperbarui', 'Fotomu tetap terunduh. Coba lagi nanti untuk tampil di galeri.'); });
+      }, 'image/jpeg', .82);
+    }
+    $('tw-dl').addEventListener('click', function () {
+      if (!st.img) return; var jpg = $('tw-fmt').value === 'jpg', o = render(Math.min(W, 2000));
+      o.toBlob(function (b) {
+        if (!b) return UI.gagal('Gagal membuat gambar', 'Coba lagi.');
+        var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'twibbon-' + c.id + (jpg ? '.jpg' : '.png'); document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+        api('/rest/v1/osis_twibbon_unduh', { method: 'POST', headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ kampanye: c.id }) }).then(function (r) { if (r.ok) hitung(c.id).then(tampilN); }).catch(function () {});
+        if ($('tw-gal').checked) kirimGaleri(o);
+      }, jpg ? 'image/jpeg' : 'image/png', .92);
+    });
+    $('tw-share').addEventListener('click', function () {
+      var o = render(Math.min(W, 1600));
+      o.toBlob(function (b) {
+        var f = b && new File([b], 'twibbon-' + c.id + '.png', { type: 'image/png' });
+        if (f && navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f], text: cap + '\n' + link }).catch(function () {});
+        else if (navigator.share) navigator.share({ title: c.judul, text: cap, url: link }).catch(function () {});
+        else navigator.clipboard && navigator.clipboard.writeText(link).then(function () { UI.sukses('Tautan disalin', 'Tempel di chat atau media sosialmu.'); });
+      }, 'image/png');
+    });
+    $('tw-copy').addEventListener('click', function () {
+      var t = $('tw-cap').value; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { UI.sukses('Caption disalin', 'Tinggal tempel saat memposting.'); }, function () { $('tw-cap').select(); document.execCommand('copy'); UI.sukses('Caption disalin', 'Tinggal tempel saat memposting.'); });
+    });
+    function tampilN(n) { var e = $('tw-n'); if (n === null || n === undefined) return; e.hidden = false; e.textContent = angka(n) + ' pendukung'; }
+    function galeri() {
+      api('/rest/v1/osis_twibbon_galeri?select=foto,nama,created_at&kampanye=eq.' + encodeURIComponent(c.id) + '&order=created_at.desc&limit=60').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (a) {
+        var g = $('twg'); if (!g) return;
+        if (a === null) { g.closest('.tw-gal').hidden = true; return; }
+        if (!a.length) { g.innerHTML = '<p class="empty">Belum ada foto. Jadilah yang pertama, centang galeri saat mengunduh.</p>'; return; }
+        D.koleksi = D.koleksi || {}; D.koleksi.twgal = a.map(function (x) { return { src: publik(x.foto), label: 'Galeri twibbon', title: x.nama || 'Pengunjung', desc: c.judul }; });
+        g.innerHTML = a.map(function (x, i) { return '<button type="button" class="twg-i fit" data-lb="twgal" data-i="' + i + '" style="--img:url(' + esc(publik(x.foto)) + ')" aria-label="Perbesar foto ' + (i + 1) + '"><img src="' + esc(publik(x.foto)) + '" alt="' + esc(x.nama || 'Foto pengunjung') + '" loading="lazy">' + (x.nama ? '<span>' + esc(x.nama) + '</span>' : '') + '</button>'; }).join('');
+      });
+    }
+    window.addEventListener('load', ukur);
+    muatBingkai(0); sinkron(); hitung(c.id).then(tampilN); galeri();
+  }
+
+  D.siap(function () {
+    var list = D.twibbon || [], id = idUrl(), c = id && list.filter(function (x) { return x.id === id; })[0];
+    if (id && !c) { root.innerHTML = '<p class="empty">Kampanye tidak ditemukan. <a href="' + (/\.html$/.test(location.pathname) ? 'pages/twibbon.html' : 'twibbon') + '">Lihat semua twibbon</a></p>'; return; }
+    if (c && !frames(c).length) { root.innerHTML = '<p class="empty">Bingkai kampanye ini belum diunggah.</p>'; return; }
+    if (c) detail(c); else daftar(list);
+  });
+})();

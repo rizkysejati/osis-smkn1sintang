@@ -145,3 +145,10 @@
 @media(max-width:600px){.as-f{grid-template-columns:minmax(0,1fr)}}
 .arsipk{max-height:90dvh;overflow:auto}.vid1 button{font:inherit;font-weight:700;padding:9px 16px;border-radius:99px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}.vid1 [data-vidrm]{color:#c0392b}.vid1 .hint{font-size:13px;color:var(--muted)}
 .as-warn p{margin:0}
+
+.kolx{display:grid;gap:12px}.kolv{position:relative;border-radius:12px;overflow:hidden;background:#111;touch-action:none}.kolv img{display:block;width:100%;height:auto}
+.kb{position:absolute;border:2px solid var(--yellow);background:rgba(255,203,5,.25);cursor:move;box-sizing:border-box;display:flex;align-items:center;padding:0 6px;font-size:12px;font-weight:700;color:#000;touch-action:none}.kb span{background:var(--yellow);padding:1px 6px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kb .kh{position:absolute;right:-7px;bottom:-7px;width:18px;height:18px;border-radius:50%;background:var(--yellow);border:2px solid #000;cursor:nwse-resize}
+.kc{border:1px solid var(--line);border-radius:14px;padding:12px}.kch{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.kg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.kg label{margin:0}.kg input[type=color]{padding:2px;height:44px}
+.mini{font:inherit;font-size:13px;font-weight:700;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}
+.tgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}.tgal figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}.tgal img{display:block;width:100%;aspect-ratio:4/5;object-fit:contain;background:#111}.tgal figcaption{display:grid;gap:4px;padding:10px;font-size:13px}.tgal figcaption span{color:var(--muted);font-size:12px}.tgal button{font:inherit;font-weight:700;font-size:13px;padding:8px;border-radius:10px;border:0;background:#ef4444;color:#fff;cursor:pointer;min-height:40px}

@@ -78,3 +78,18 @@ Selesai? Klik **Keluar**. Data siswa bersifat pribadi; jangan dibagikan di luar 
 - **Video**: tab Video bisa memakai tautan YouTube/Instagram atau unggah file (maks 45 MB, thumbnail dibuat otomatis, bisa diganti).
 - **Konfirmasi**: menyimpan perubahan, menghapus, dan Jadikan arsip (harus mengetik ARSIPKAN) selalu meminta konfirmasi.
 - Nama bertanda "(contoh)" adalah data sementara, ganti dengan data asli.
+
+## v14: Twibbon dan Cetak Nametag
+**Twibbon** (Kelola konten > Twibbon)
+1. Klik + Tambah twibbon, isi judul dan deskripsi.
+2. Pilih jenis: *Frame* (bingkai PNG dengan bagian tengah transparan, diletakkan di atas foto) atau *Background* (foto diletakkan di atas desain).
+3. Unggah file PNG. Untuk beberapa rasio (misalnya 4:5 dan 1:1), tambahkan lebih dari satu gambar; pengunjung memilih sendiri.
+4. Isi caption dan tagar, lalu simpan. Tautan kampanye: `/twibbon/<id>`; pratinjau di WhatsApp mengikuti judul dan gambar pratinjau kampanye.
+5. Foto yang dibagikan pengunjung langsung tampil di kampanye. Hapus yang tidak pantas lewat tab **Galeri twibbon**.
+
+**Nametag** (Kelola konten > Nametag)
+1. Unggah gambar template.
+2. Geser kotak kuning di atas gambar ke posisi isian; tarik titik di pojok kanan bawah untuk mengubah ukuran. Atur label, ukuran huruf, warna, dan rata teks per kolom.
+3. Pengunjung membuka Layanan > Cetak Nametag, mengetik isian, lalu mengunduh PNG/PDF atau mencetak (1, 6, atau 8 per lembar A4).
+
+Kampanye twibbon yang aktif tampil otomatis sebagai banner di beranda.

@@ -38,13 +38,15 @@ window.OSIS = {
       { label: 'Program Kerja', href: 'pages/proker.html', ready: true },
       { label: 'Agenda', href: 'pages/agenda.html', ready: true },
       { label: 'Riwayat', href: 'pages/riwayat.html', ready: true },
-      { label: 'Galeri', href: 'pages/galeri.html', ready: true }
+      { label: 'Galeri', href: 'pages/galeri.html', ready: true },
+      { label: 'Twibbon', href: 'pages/twibbon.html', ready: true }
     ] },
     { label: 'Berita', href: 'pages/berita.html', ready: true },
     { label: 'Layanan', children: [
       { label: 'Ekstrakurikuler', href: 'pages/ekskul.html', ready: true },
       { label: 'Pendaftaran Lomba', href: 'pages/daftar.html', ready: true },
-      { label: 'Kotak Aspirasi', href: 'pages/aspirasi.html', ready: true }
+      { label: 'Kotak Aspirasi', href: 'pages/aspirasi.html', ready: true },
+      { label: 'Cetak Nametag', href: 'pages/nametag.html', ready: true }
     ] },
     { label: 'Kontak', href: 'pages/kontak.html', ready: true }
   ],
@@ -570,8 +572,21 @@ window.OSIS = {
   /* foto kembar dibuang per album */
   var DUP = {"osis-smeksa-2025-2026/pemilu-paslon": ["galeri-47.jpg"], "osis-transformasi-2024-2025/pemilihan": ["foto-47.jpg"], "osis-transformasi-2024-2025/oprec": ["foto-14.jpg"], "osis-2023-2024/pengurus": ["foto-05.jpg", "foto-06.jpg"], "osis-2023-2024/jobfair": ["foto-59.jpg", "foto-61.jpg"], "osis-2023-2024/mpls": ["foto-55.jpg", "foto-56.jpg", "foto-57.jpg"]};
   O.arsip.forEach(function (k) { (k.album || []).forEach(function (a) { var d = DUP[k.id + '/' + a.id]; if (d) a.foto = a.foto.filter(function (f) { return d.indexOf(f.split('/').pop()) < 0; }); }); });
-  O._asli = { events: O.events, berita: O.berita, riwayat: O.riwayat, galeriItems: O.galeriItems, ekskul: O.ekskul, proker: O.proker, lomba: O.lomba, pengaturan: [dasarPengaturan()], bidang: dasarBidang(), pengurus: dasarPengurus(), videos: O.videos, arsip: O.arsip };
-  O.JENIS = { agenda: 'events', berita: 'berita', riwayat: 'riwayat', galeri: 'galeriItems', ekskul: 'ekskul', proker: 'proker', lomba: 'lomba', pengaturan: 'pengaturan', bidang: 'bidang', pengurus: 'pengurus', video: 'videos', arsip: 'arsip' };
+
+  /* Twibbon dan nametag. Bisa diganti/ditambah lewat Admin (jenis twibbon dan nametag). */
+  O.twibbon = [
+    { id: 'mpls-2026', judul: 'Masa Pengenalan Lingkungan Sekolah Tahun 2026', deskripsi: 'Pasang bingkai MPLS 2026 SMK Negeri 1 Sintang di fotomu, lalu bagikan ke teman-temanmu. I\u2019m ready for MPLS!',
+      bingkai: ['assets/img/twibbon/mpls-2026.png'], preview: 'assets/img/twibbon/mpls-2026-og.jpg', caption: 'I\u2019m ready for MPLS 2026! \uD83C\uDF92\u2728 Sampai jumpa di SMK Negeri 1 Sintang.', hashtag: '#MPLS2026 #OSISSMKN1Sintang #SMKNegeri1Sintang', berakhir: '' }
+  ];
+  O.nametag = [
+    { id: 'peserta-mpls-2026', judul: 'Nametag Peserta MPLS 2026', template: 'assets/img/nametag/mpls-2026.png', lebar: 1063, tinggi: 650,
+      kolom: [
+        { id: 'nama', label: 'Nama', hint: 'Nama lengkap', x: 96, y: 286, w: 873, h: 78, ukuran: 46, warna: '#1a1a1a', rata: 'kiri', tebal: 600 },
+        { id: 'jurusan', label: 'Jurusan', hint: 'Contoh: TKJ, DKV, TSM', x: 96, y: 439, w: 873, h: 78, ukuran: 46, warna: '#1a1a1a', rata: 'kiri', tebal: 600 }
+      ] }
+  ];
+  O._asli = { twibbon: O.twibbon, nametag: O.nametag, events: O.events, berita: O.berita, riwayat: O.riwayat, galeriItems: O.galeriItems, ekskul: O.ekskul, proker: O.proker, lomba: O.lomba, pengaturan: [dasarPengaturan()], bidang: dasarBidang(), pengurus: dasarPengurus(), videos: O.videos, arsip: O.arsip };
+  O.JENIS = { agenda: 'events', berita: 'berita', riwayat: 'riwayat', galeri: 'galeriItems', ekskul: 'ekskul', proker: 'proker', lomba: 'lomba', pengaturan: 'pengaturan', bidang: 'bidang', pengurus: 'pengurus', video: 'videos', arsip: 'arsip', twibbon: 'twibbon', nametag: 'nametag' };
   function terapkan(g) {
     var p = g.pengaturan && g.pengaturan[0];
     if (p) {
@@ -598,7 +613,7 @@ window.OSIS = {
     .then(function (r) { return r.ok ? r.json() : []; })
     .then(function (rows) {
       var g = {}; rows.forEach(function (r) { (g[r.jenis] = g[r.jenis] || []).push(r.data); });
-      var arsipAwal = O.arsip; ['agenda', 'berita', 'riwayat', 'galeri', 'ekskul', 'proker', 'lomba', 'video', 'arsip'].forEach(function (j) { if (g[j]) O[O.JENIS[j]] = g[j]; });
+      var arsipAwal = O.arsip; ['agenda', 'berita', 'riwayat', 'galeri', 'ekskul', 'proker', 'lomba', 'video', 'arsip', 'twibbon', 'nametag'].forEach(function (j) { if (g[j]) O[O.JENIS[j]] = g[j]; });
       if (g.arsip) { g.arsip = g.arsip.map(function (x) { var st = arsipAwal.filter(function (a) { return a.id === x.id; })[0]; if (!st || x.struktur || x.album || x.program) return x; var m = Object.assign({}, st); Object.keys(x).forEach(function (k) { if (['unggulan', 'inti', 'galeri', 'video'].indexOf(k) < 0 && x[k] !== '' && x[k] != null) m[k] = x[k]; }); return m; }); var ids = g.arsip.map(function (x) { return x.id; }); O.arsip = g.arsip.concat(arsipAwal.filter(function (x) { return ids.indexOf(x.id) < 0; })); }
       var kos = (g.pengaturan && g.pengaturan[0] && g.pengaturan[0].kosong) || [];
       kos.forEach(function (j) { if (!g[j] && O.JENIS[j]) O[O.JENIS[j]] = []; });

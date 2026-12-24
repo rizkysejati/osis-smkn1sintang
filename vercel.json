@@ -4,6 +4,9 @@
   "functions": {
     "api/berita.js": {
       "includeFiles": "{pages/berita-detail.html,js/data.js}"
+    },
+    "api/twibbon.js": {
+      "includeFiles": "{pages/twibbon.html,js/data.js}"
     }
   },
   "rewrites": [
@@ -12,11 +15,15 @@
       "destination": "/api/berita?id=:id"
     },
     {
+      "source": "/twibbon/:id",
+      "destination": "/api/twibbon?id=:id"
+    },
+    {
       "source": "/pages/berita-detail",
       "destination": "/api/berita"
     },
     {
-      "source": "/:page(profil|pengurus|proker|agenda|riwayat|galeri|kontak|berita|ekskul|daftar|aspirasi|arsip|admin|privacy|syarat)",
+      "source": "/:page(profil|pengurus|proker|agenda|riwayat|galeri|kontak|berita|ekskul|daftar|aspirasi|arsip|admin|privacy|syarat|twibbon|nametag)",
       "destination": "/pages/:page"
     }
   ],

@@ -68,14 +68,14 @@
   /* ---------- kerangka ---------- */
   var mode = 'inbox';
   function shell(email) {
-    root.innerHTML = '<h1>Admin <span class="gold">OSIS</span></h1><div class="bar top"><div class="tabs" id="mode"><button type="button" data-m="inbox">Kotak masuk</button><button type="button" data-m="konten">Kelola konten</button><button type="button" data-m="stat">Statistik</button></div><div class="act"><span class="meta2">' + esc(email) + '</span><button type="button" id="lo">Keluar</button></div></div><div id="pane"></div>';
+    root.innerHTML = '<h1>Admin <span class="gold">OSIS</span></h1><div class="bar top"><div class="tabs" id="mode"><button type="button" data-m="inbox">Kotak masuk</button><button type="button" data-m="konten">Kelola konten</button><button type="button" data-m="galeri">Galeri twibbon</button><button type="button" data-m="stat">Statistik</button></div><div class="act"><span class="meta2">' + esc(email) + '</span><button type="button" id="lo">Keluar</button></div></div><div id="pane"></div>';
     root.querySelector('#mode').addEventListener('click', function (e) { var b = e.target.closest('[data-m]'); if (b) { mode = b.dataset.m; paint(); } });
     document.getElementById('lo').addEventListener('click', function () { UI.konfirmasi('Keluar dari admin?', 'Kamu perlu login lagi untuk masuk.', { ya: 'Keluar' }).then(function (y) { if (y) sb.auth.signOut().then(function () { login(); }); }); });
     paint();
   }
   function paint() {
     root.querySelectorAll('#mode button').forEach(function (b) { b.classList.toggle('on', b.dataset.m === mode); });
-    if (mode === 'inbox') inbox(); else if (mode === 'stat') statistik(); else konten();
+    if (mode === 'inbox') inbox(); else if (mode === 'galeri') galeriTw(); else if (mode === 'stat') statistik(); else konten();
   }
 
   /* ---------- kotak masuk ---------- */
@@ -200,6 +200,8 @@
     pengurus: { nama: 'Pengurus', judul: 'nama', f: [['bidang', 'Bidang', 'select', 1], ['nama', 'Nama lengkap', 'text', 1], ['jabatan', 'Jabatan', 'combo', 1, ['Ketua', 'Wakil Ketua', 'Sekretaris', 'Bendahara', 'Koordinator', 'Anggota']], ['kelas', 'Kelas / jurusan', 'text'], ['foto', 'Foto', 'image'], ['fotoTim', 'Foto tim bidang (opsional, cukup isi di satu anggota)', 'image']] },
     bidang: { nama: 'Bidang', judul: 'nama', noAdd: 1, noDel: 1, f: [['tab', 'Nama pendek (untuk tab)', 'text', 1], ['nama', 'Nama lengkap bidang', 'text', 1], ['deskripsi', 'Deskripsi bidang', 'area', 1], ['foto', 'Foto tim bidang', 'image']] },
     video: { nama: 'Video', judul: 'judul', atas: 1, f: [['judul', 'Judul video', 'text', 1], ['ket', 'Keterangan singkat', 'text'], ['url', 'Tautan video (YouTube atau Instagram). Kosongkan jika mengunggah file.', 'text'], ['file', 'Atau unggah file video dari perangkat (MP4, maksimal 45 MB)', 'vid'], ['thumb', 'Thumbnail / gambar sampul (dibuat otomatis dari file video; untuk Instagram sebaiknya unggah sendiri)', 'image'], ['album', 'Masuk ke album kegiatan (khusus arsip kabinet, opsional)', 'text']] },
+    twibbon: { nama: 'Twibbon', judul: 'judul', atas: 1, f: [['judul', 'Judul kampanye', 'text', 1], ['tipe', 'Jenis twibbon', 'pil', 0, [['frame', 'Frame: bingkai di atas foto (bagian tengah bingkai harus transparan, PNG)'], ['background', 'Background: foto diletakkan di atas desain']]], ['deskripsi', 'Deskripsi singkat (tampil juga di pratinjau tautan)', 'area', 1], ['bingkai', 'Bingkai atau desain (PNG). Tambah lebih dari satu untuk pilihan rasio, misalnya 4:5 dan 1:1', 'images'], ['preview', 'Gambar pratinjau tautan (opsional, 1200x630)', 'image'], ['caption', 'Caption siap pakai', 'area'], ['hashtag', 'Tagar', 'text'], ['berakhir', 'Kampanye berakhir (opsional)', 'dateopt']] },
+    nametag: { nama: 'Nametag', judul: 'judul', atas: 1, f: [['judul', 'Judul nametag', 'text', 1], ['template', 'Gambar template (PNG atau JPG, kosong di bagian isian)', 'image', 1], ['kolom', 'Kolom isian: geser kotak di atas gambar untuk menentukan posisi', 'kol']] },
     arsip: { nama: 'Arsip Kabinet', judul: 'nama', atas: 1, f: [['nama', 'Nama kabinet', 'text', 1], ['masa', 'Masa bakti (contoh: 2025/2026)', 'text', 1], ['slogan', 'Slogan / tema', 'text'], ['ketua', 'Ketua OSIS', 'text', 1], ['wakil', 'Wakil Ketua', 'text'], ['foto', 'Foto sampul / seluruh pengurus', 'image', 1], ['deskripsi', 'Cerita singkat kabinet', 'area'], ['pencapaian', 'Pencapaian (satu per baris)', 'lines'], ['tautan', 'Tautan dokumentasi (opsional)', 'text']] },
     pengaturan: { nama: 'Pengaturan situs', judul: 'namaKabinet', tunggal: 1, f: [['heroJ1', 'Beranda: judul baris 1', 'text'], ['heroJ2', 'Beranda: judul baris 2 (berwarna emas)', 'text'], ['heroJ3', 'Beranda: judul baris 3', 'text'], ['heroLead', 'Beranda: kalimat pengantar', 'area'], ['namaKabinet', 'Nama kabinet', 'text', 1], ['masaBakti', 'Masa bakti', 'text', 1], ['makna', 'Makna kabinet', 'area'], ['komitmen', 'Komitmen kabinet', 'area'], ['telepon', 'Telepon / WhatsApp', 'text'], ['jam', 'Jam layanan', 'text'], ['alamat', 'Alamat', 'area'], ['lokasiPeta', 'Nama tempat di Google Maps (untuk peta)', 'text'], ['email', 'Email OSIS', 'text'], ['instagram', 'Instagram (username)', 'text'], ['tiktok', 'TikTok (username)', 'text'], ['youtube', 'Tautan YouTube', 'text'], ['linktree', 'Tautan Linktree / kumpulan tautan', 'text']] }
   };
@@ -208,7 +210,7 @@
   function kf(q) { return kab ? q.eq('kabinet', kab) : q.is('kabinet', null); }
   function bidangDari(id) { var b = (D.bidang || []).filter(function (x) { return x.id === id; })[0]; return b ? b.tab : id || ''; }
   function sub(r) { var d = r.data; if (jenis === 'pengurus') return bidangDari(d.bidang) + ' \u00B7 ' + (d.jabatan || ''); if (jenis === 'bidang') return d.tab || ''; if (jenis === 'pengaturan') return 'Beranda, kontak, kabinet, media sosial'; var tg = parseTgl(d.tanggal) && /^\d{4}-/.test(d.tanggal) ? fmtTgl(parseTgl(d.tanggal)) : d.tanggal; return [d.kategori, tg].filter(Boolean).join(' \u00B7 ') || d.hari || d.waktu || ''; }
-  function thumb(d) { var u = d.foto || d.src || (d.fotos && d.fotos[0]) || (d.galeri && d.galeri[0]) || ''; return u ? '<span class="kth"><img src="' + esc(OSISU.abs(u)) + '" alt="" loading="lazy"></span>' : '<span class="kth no">' + (jenis === 'pengaturan' ? '\u2699' : 'Tanpa foto') + '</span>'; }
+  function thumb(d) { var u = d.foto || d.src || d.preview || (d.bingkai && d.bingkai[0]) || d.template || (d.fotos && d.fotos[0]) || (d.galeri && d.galeri[0]) || ''; return u ? '<span class="kth"><img src="' + esc(OSISU.abs(u)) + '" alt="" loading="lazy"></span>' : '<span class="kth no">' + (jenis === 'pengaturan' ? '\u2699' : 'Tanpa foto') + '</span>'; }
   function konten() {
     var pane = document.getElementById('pane');
     if (kab && KAB_JENIS.indexOf(jenis) < 0) jenis = 'agenda';
@@ -351,6 +353,10 @@
   function judulForm() { var e = document.querySelector('.kf #f_judul, .kf #f_nama'); return e ? e.value : ''; }
   function namaBagus(file) { return slugf(judulForm()) || slugf(String(file.name || '').replace(/\.[^.]+$/, '')) || 'foto'; }
   function upload(file) {
+    if (file.type === 'image/png' && (jenis === 'twibbon' || jenis === 'nametag')) {
+      var pp = jenis + '/' + namaBagus(file) + '-' + Math.random().toString(36).slice(2, 6) + '.png';
+      return sb.storage.from('osis-foto').upload(pp, file, { contentType: 'image/png', upsert: false }).then(function (r) { if (r.error) throw r.error; return sb.storage.from('osis-foto').getPublicUrl(pp).data.publicUrl; });
+    }
     return resize(file).then(function (blob) {
       var path = jenis + '/' + namaBagus(file) + '-' + Math.random().toString(36).slice(2, 6) + '.jpg';
       return sb.storage.from('osis-foto').upload(path, blob, { contentType: 'image/jpeg', upsert: false }).then(function (r) { if (r.error) throw r.error; return sb.storage.from('osis-foto').getPublicUrl(path).data.publicUrl; });
@@ -428,6 +434,8 @@
       if (t === 'images') { st[k] = (v || []).slice(); return lab + '<div class="imgn" data-k="' + k + '"><div class="pvs"></div><input type="file" accept="image/*" multiple hidden><button type="button" data-pick>+ Tambah foto</button><span class="hint"></span></div>'; }
       if (t === 'vid') { st[k] = { url: (d.tipe === 'File' && d.url) || '' }; return lab + '<div class="vid1" data-k="' + k + '"><div class="pv"></div><input type="file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" hidden><button type="button" data-pick>Pilih file video</button><button type="button" data-vidrm>Hapus file</button><span class="hint"></span></div>'; }
       if (t === 'doc') { st[k] = { url: v || '', nama: d[k + 'Nama'] || '' }; return lab + '<div class="doc1" data-k="' + k + '"><div class="pv"></div><input type="file" accept=".pdf,.doc,.docx,application/pdf" hidden><button type="button" data-pick>Pilih berkas</button><button type="button" data-docrm>Hapus berkas</button><span class="hint"></span></div>'; }
+      if (t === 'pil') return lab + '<select id="f_' + k + '" name="' + k + '">' + f[4].map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === (v || f[4][0][0]) ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select>';
+      if (t === 'kol') { st.kol = JSON.parse(JSON.stringify(Array.isArray(v) && v.length ? v : [{ id: 'nama', label: 'Nama', hint: 'Ketik namamu', x: 50, y: 50, w: 300, h: 60, ukuran: 40, warna: '#1a1a1a', rata: 'kiri', tebal: 600 }])); st.kdim = { w: d.lebar || 0, h: d.tinggi || 0 }; return lab + '<p class="hint2">Pilih gambar template dulu. Tarik kotak untuk memindah, tarik titik di pojok kanan bawah kotak untuk mengubah ukuran.</p><div class="kolx" data-kol></div>'; }
       if (t === 'qb') { st.q = JSON.parse(JSON.stringify(Array.isArray(v) && v.length ? v : BAWAAN_Q())); return lab + '<p class="hint2">Pertanyaan yang tampil di formulir pendaftaran pengunjung. Pertanyaan nama tidak bisa dihapus.</p><div class="qb" data-qb></div>'; }
       return lab + '<input id="f_' + k + '" name="' + k + '" type="text" value="' + esc(v || '') + '"' + req + ' maxlength="400">';
     }).join('');
@@ -443,6 +451,7 @@
       fm.querySelectorAll('.doc1').forEach(function (b) { var k = b.dataset.k, x = st[k]; b.querySelector('.pv').innerHTML = x.url ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">\uD83D\uDCC4 ' + esc(x.nama || 'Lihat berkas') + '</a>' : '<span>Belum ada berkas</span>'; b.querySelector('[data-pick]').textContent = x.url ? 'Ganti berkas' : 'Pilih berkas'; b.querySelector('[data-docrm]').hidden = !x.url; });
     }
     pv();
+    var tpl0 = st.template;
     /* kalender kustom */
     function dpLabel(k) { var o = st[k], b = fm.querySelector('[data-dpopen="' + k + '"]'); b.textContent = o.date ? fmtTgl(o.date) : (o.raw || 'Pilih tanggal'); b.classList.toggle('kosong', !o.date && !o.raw); }
     function dpPop(k) {
@@ -463,6 +472,37 @@
       }).join('') + '<button type="button" class="pri" data-qadd>+ Tambah pertanyaan</button>';
     }
     qbDraw();
+    function kolDraw() {
+      var box = fm.querySelector('[data-kol]'); if (!box) return; var tp = st.template, K = st.kol;
+      if (!tp) { box.innerHTML = '<p class="empty">Unggah gambar template di atas terlebih dahulu.</p>'; return; }
+      if (!st.kdim.w) { var im0 = new Image(); im0.onload = function () { st.kdim = { w: im0.naturalWidth, h: im0.naturalHeight }; kolDraw(); }; im0.src = OSISU.abs(tp); box.innerHTML = '<p class="empty">Memuat template...</p>'; return; }
+      var W0 = st.kdim.w, H0 = st.kdim.h;
+      box.innerHTML = '<div class="kolv"><img src="' + esc(OSISU.abs(tp)) + '" alt="">' + K.map(function (c, i) { return '<div class="kb" data-i="' + i + '" style="left:' + c.x / W0 * 100 + '%;top:' + c.y / H0 * 100 + '%;width:' + c.w / W0 * 100 + '%;height:' + c.h / H0 * 100 + '%"><span>' + esc(c.label || ('Kolom ' + (i + 1))) + '</span><i class="kh"></i></div>'; }).join('') + '</div>' +
+        K.map(function (c, i) { return '<div class="kc" data-i="' + i + '"><div class="kch"><b>Kolom ' + (i + 1) + '</b><button type="button" data-kdel class="mini">Hapus</button></div><div class="kg"><label>Label<input data-kf="label" value="' + esc(c.label || '') + '" maxlength="40"></label><label>Petunjuk isian<input data-kf="hint" value="' + esc(c.hint || '') + '" maxlength="80"></label><label>Ukuran huruf<input data-kf="ukuran" type="number" min="10" max="200" value="' + c.ukuran + '"></label><label>Warna<input data-kf="warna" type="color" value="' + esc(c.warna || '#1a1a1a') + '"></label><label>Rata<select data-kf="rata"><option value="kiri"' + (c.rata === 'kiri' ? ' selected' : '') + '>Kiri</option><option value="tengah"' + (c.rata === 'tengah' ? ' selected' : '') + '>Tengah</option><option value="kanan"' + (c.rata === 'kanan' ? ' selected' : '') + '>Kanan</option></select></label><label>Ketebalan<select data-kf="tebal">' + [400, 600, 700, 800].map(function (n) { return '<option value="' + n + '"' + (+c.tebal === n ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></label></div></div>'; }).join('') +
+        '<button type="button" class="pri" data-kadd>+ Tambah kolom</button>';
+    }
+    kolDraw();
+    var kdr = null;
+    fm.addEventListener('pointerdown', function (e) {
+      var b = e.target.closest('.kb'); if (!b) return; var v = b.parentNode, r = v.getBoundingClientRect(), c = st.kol[+b.dataset.i];
+      kdr = { b: b, c: c, rs: !!e.target.closest('.kh'), px: e.clientX, py: e.clientY, x: c.x, y: c.y, w: c.w, h: c.h, k: st.kdim.w / r.width }; b.setPointerCapture(e.pointerId); e.preventDefault();
+    });
+    fm.addEventListener('pointermove', function (e) {
+      if (!kdr) return; var c = kdr.c, dx = (e.clientX - kdr.px) * kdr.k, dy = (e.clientY - kdr.py) * kdr.k, W0 = st.kdim.w, H0 = st.kdim.h;
+      if (kdr.rs) { c.w = Math.max(40, Math.min(W0 - c.x, Math.round(kdr.w + dx))); c.h = Math.max(20, Math.min(H0 - c.y, Math.round(kdr.h + dy))); }
+      else { c.x = Math.max(0, Math.min(W0 - c.w, Math.round(kdr.x + dx))); c.y = Math.max(0, Math.min(H0 - c.h, Math.round(kdr.y + dy))); }
+      var b = kdr.b; b.style.left = c.x / W0 * 100 + '%'; b.style.top = c.y / H0 * 100 + '%'; b.style.width = c.w / W0 * 100 + '%'; b.style.height = c.h / H0 * 100 + '%';
+    });
+    fm.addEventListener('pointerup', function () { kdr = null; });
+    fm.addEventListener('click', function (e) {
+      if (e.target.closest('[data-kadd]')) { st.kol.push({ id: 'kolom' + (st.kol.length + 1), label: '', hint: '', x: 50, y: 50 + st.kol.length * 80, w: 300, h: 60, ukuran: 40, warna: '#1a1a1a', rata: 'kiri', tebal: 600 }); kolDraw(); }
+      var kd = e.target.closest('[data-kdel]'); if (kd) { st.kol.splice(+kd.closest('.kc').dataset.i, 1); kolDraw(); }
+    });
+    fm.addEventListener('input', function (e) {
+      var kf = e.target.dataset && e.target.dataset.kf; if (!kf) return; var c = st.kol[+e.target.closest('.kc').dataset.i];
+      c[kf] = (kf === 'ukuran' || kf === 'tebal') ? +e.target.value : e.target.value;
+      if (kf === 'label') { var sp = fm.querySelector('.kb[data-i="' + e.target.closest('.kc').dataset.i + '"] span'); if (sp) sp.textContent = c.label || 'Kolom'; }
+    });
     fm.addEventListener('click', function (e) {
       var pk = e.target.closest('[data-pick]'); if (pk) pk.parentNode.querySelector('input[type=file]').click();
       var rm = e.target.closest('[data-rm]'); if (rm) { st[rm.closest('.imgn').dataset.k].splice(+rm.dataset.rm, 1); pv(); }
@@ -500,7 +540,7 @@
       if (!files.length) return; hint.textContent = 'Mengunggah...';
       if (box.classList.contains('vid1')) { hint.textContent = 'Mengunggah video, mohon tunggu...'; uploadVideo(files[0]).then(function (r) { st[k2] = { url: r.url }; if (r.poster && 'thumb' in st && !st.thumb) st.thumb = r.poster; hint.textContent = ''; pv(); }, function (er) { hint.textContent = ''; UI.gagal('Video gagal diunggah', (er && er.message) || 'Gunakan MP4, maksimal 45 MB.'); }); return; }
       if (box.classList.contains('doc1')) { uploadDoc(files[0]).then(function (u) { st[k2] = { url: u, nama: files[0].name }; hint.textContent = ''; pv(); }, function (er) { hint.textContent = ''; UI.gagal('Berkas gagal diunggah', (er && er.message) || 'Gunakan PDF atau Word, maksimal 10 MB.'); }); return; }
-      Promise.all(files.map(upload)).then(function (urls) { if (box.classList.contains('img1')) st[k2] = urls[0]; else st[k2] = st[k2].concat(urls); hint.textContent = ''; pv(); }, function () { hint.textContent = ''; UI.gagal('Foto gagal diunggah', 'Pastikan berkas berupa gambar (JPG, PNG, atau WebP), lalu coba lagi.'); });
+      Promise.all(files.map(upload)).then(function (urls) { if (box.classList.contains('img1')) st[k2] = urls[0]; else st[k2] = st[k2].concat(urls); hint.textContent = ''; pv(); if (k2 === 'template') { st.kdim = { w: 0, h: 0 }; kolDraw(); } }, function () { hint.textContent = ''; UI.gagal('Foto gagal diunggah', 'Pastikan berkas berupa gambar (JPG, PNG, atau WebP), lalu coba lagi.'); });
     });
     fm.addEventListener('submit', function (e) {
       e.preventDefault(); if (!UI.validasi(fm)) return;
@@ -512,6 +552,8 @@
         if (t === 'combo') { var se = fm.elements[k]; if (se.value === '__lain' && !fm.querySelector('[data-lain="' + k + '"]').value.trim()) miss.push(f[1] + ' (isi sendiri)'); }
         if (f[3] && (t === 'datetime' || t === 'date') && !st[k].date && !st[k].raw) miss.push(f[1]);
       });
+      if (st.kol) { if (!st.template) miss.push('Gambar template'); st.kol.forEach(function (c, i) { if (!String(c.label || '').trim()) miss.push('Kolom ' + (i + 1) + ': label'); }); if (!st.kol.length) miss.push('Minimal satu kolom isian'); }
+      if (jenis === 'twibbon' && !(st.bingkai && st.bingkai.length)) miss.push('Bingkai atau desain (PNG)');
       if (st.q) st.q.forEach(function (x, i) { if (!String(x.label || '').trim()) miss.push('Pertanyaan ' + (i + 1) + ': teks pertanyaan'); else if (['dropdown', 'pilihan', 'centang'].indexOf(x.tipe) > -1 && !(x.opsi && x.opsi.length)) miss.push('Pertanyaan "' + x.label + '": isi pilihan jawaban'); });
       if (miss.length) return UI.gagal('Data belum lengkap', 'Mohon lengkapi:', '<ul class="ui-list">' + miss.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>');
       var out = Object.assign({}, d);
@@ -520,6 +562,7 @@
         if (t === 'image' || t === 'images') out[k] = st[k];
         else if (t === 'vid') { if (st[k].url) out.url = st[k].url; }
         else if (t === 'doc') { out[k] = st[k].url; out[k + 'Nama'] = st[k].nama; }
+        else if (t === 'kol') { var used = {}; out.kolom = st.kol.map(function (c, i) { var id = slugf(c.label, 20) || 'kolom' + (i + 1); while (used[id]) id += '2'; used[id] = 1; return { id: id, label: String(c.label).trim(), hint: String(c.hint || '').trim(), x: c.x, y: c.y, w: c.w, h: c.h, ukuran: c.ukuran, warna: c.warna || '#1a1a1a', rata: c.rata || 'kiri', tebal: c.tebal || 600 }; }); out.lebar = st.kdim.w; out.tinggi = st.kdim.h; }
         else if (t === 'qb') out.pertanyaan = st.q.map(function (x) { var r = { id: x.id, label: String(x.label).trim(), tipe: x.tipe, wajib: x.wajib ? 1 : 0 }; if (x.kunci) r.kunci = x.kunci; if (x.hint) r.hint = x.hint; if (['dropdown', 'pilihan', 'centang'].indexOf(x.tipe) > -1) r.opsi = x.opsi; return r; });
         else if (t === 'paras') out[k] = el.value.split(/\n\s*\n/).map(function (x) { return x.trim(); }).filter(Boolean);
         else if (t === 'lines') out[k] = el.value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
@@ -534,7 +577,7 @@
       if (jenis === 'galeri' && out.src) delete out.foto;
       if (jenis === 'riwayat' && (!out.fotos || !out.fotos.length)) out.fotos = [out.foto];
       if (jenis === 'berita' && (!out.galeri || !out.galeri.length)) out.galeri = [out.foto];
-      if (['agenda', 'berita', 'riwayat', 'lomba', 'arsip'].indexOf(jenis) > -1 && !out.id) out.id = slug(out[S.judul]);
+      if (['agenda', 'berita', 'riwayat', 'lomba', 'arsip', 'twibbon', 'nametag'].indexOf(jenis) > -1 && !out.id) out.id = slug(out[S.judul]);
       var btn = fm.querySelector('[type=submit]');
       var simpan = function () { btn.disabled = true; btn.textContent = 'Menyimpan...';
       var urut = has ? row.urut : (S.atas ? ((rows[0] ? rows[0].urut : 10) - 10) : ((rows.length ? rows[rows.length - 1].urut : 0) + 10));
@@ -542,6 +585,26 @@
       qy.then(function (r) { btn.disabled = false; btn.textContent = 'Simpan'; if (r.error) UI.gagal('Gagal menyimpan', r.error.message); else { tutup(); UI.sukses('Tersimpan', 'Perubahan sudah tampil di website.'); (after || konten)(); } });
       };
       if (has) UI.konfirmasi('Simpan perubahan?', 'Isi "' + (out[S.judul] || S.nama) + '" yang tampil di website akan diganti dengan isi formulir ini.', { ya: 'Ya, simpan' }).then(function (y) { if (y) simpan(); }); else simpan();
+    });
+  }
+
+  /* ---------- moderasi galeri twibbon ---------- */
+  function galeriTw() {
+    var pane = document.getElementById('pane'); pane.innerHTML = '<p class="empty">Memuat...</p>';
+    sb.from('osis_twibbon_galeri').select('id,kampanye,foto,nama,created_at').order('created_at', { ascending: false }).limit(200).then(function (r) {
+      if (r.error) { pane.innerHTML = '<p class="empty">Galeri belum bisa dimuat. Pastikan migrasi database v14 sudah dijalankan.</p>'; return; }
+      var L = r.data || [], mb = sb.storage.from('osis-twibbon');
+      pane.innerHTML = '<div class="bar"><p class="meta2">' + L.length + ' foto dari pengunjung (terbaru di atas). Foto langsung tampil di kampanye; hapus yang tidak pantas.</p></div>' +
+        (L.length ? '<div class="tgal">' + L.map(function (x) { return '<figure data-id="' + x.id + '"><img src="' + esc(mb.getPublicUrl(x.foto).data.publicUrl) + '" alt="" loading="lazy"><figcaption><b>' + esc(x.nama || 'Tanpa nama') + '</b><span>' + esc(x.kampanye) + ' \u00B7 ' + esc(new Date(x.created_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })) + '</span><button type="button" data-hapus>Hapus</button></figcaption></figure>'; }).join('') + '</div>' : '<p class="empty">Belum ada foto dari pengunjung.</p>');
+      pane.querySelectorAll('[data-hapus]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var fg = b.closest('figure'), x = L.filter(function (z) { return z.id === fg.dataset.id; })[0];
+          UI.konfirmasi('Hapus foto ini?', 'Foto dihapus permanen dari galeri kampanye.', { ya: 'Hapus', bahaya: true }).then(function (y) {
+            if (!y) return;
+            mb.remove([x.foto]).then(function () { return sb.from('osis_twibbon_galeri').delete().eq('id', x.id); }).then(function (d) { if (d.error) UI.gagal('Gagal menghapus', 'Coba lagi.'); else galeriTw(); });
+          });
+        });
+      });
     });
   }
 
