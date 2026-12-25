@@ -27,7 +27,11 @@
       "destination": "/pages/nametag"
     },
     {
-      "source": "/:page(profil|pengurus|proker|agenda|riwayat|galeri|kontak|berita|ekskul|daftar|aspirasi|arsip|admin|privacy|syarat|twibbon|nametag)",
+      "source": "/piagam/:id",
+      "destination": "/pages/piagam"
+    },
+    {
+      "source": "/:page(profil|pengurus|proker|agenda|riwayat|galeri|kontak|berita|ekskul|daftar|aspirasi|arsip|admin|privacy|syarat|twibbon|nametag|piagam)",
       "destination": "/pages/:page"
     }
   ],

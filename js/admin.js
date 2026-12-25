@@ -202,6 +202,7 @@
     video: { nama: 'Video', judul: 'judul', atas: 1, f: [['judul', 'Judul video', 'text', 1], ['ket', 'Keterangan singkat', 'text'], ['url', 'Tautan video (YouTube atau Instagram). Kosongkan jika mengunggah file.', 'text'], ['file', 'Atau unggah file video dari perangkat (MP4, maksimal 45 MB)', 'vid'], ['thumb', 'Thumbnail / gambar sampul (dibuat otomatis dari file video; untuk Instagram sebaiknya unggah sendiri)', 'image'], ['album', 'Masuk ke album kegiatan (khusus arsip kabinet, opsional)', 'text']] },
     twibbon: { nama: 'Twibbon', judul: 'judul', atas: 1, f: [['judul', 'Judul kampanye', 'text', 1], ['tipe', 'Jenis twibbon', 'pil', 0, [['frame', 'Frame: bingkai di atas foto (bagian tengah bingkai harus transparan, PNG)'], ['background', 'Background: foto diletakkan di atas desain']]], ['deskripsi', 'Deskripsi singkat (tampil juga di pratinjau tautan)', 'area', 1], ['id', 'Tautan pendek (huruf kecil, angka, strip). Kosongkan untuk otomatis. Jangan diubah setelah dibagikan', 'text'], ['bingkai', 'Bingkai atau desain (PNG). Tambah lebih dari satu untuk pilihan rasio, misalnya 4:5 dan 1:1', 'images'], ['preview', 'Gambar pratinjau tautan (opsional, 1200x630)', 'image'], ['caption', 'Caption siap pakai. Tulis [[Nama Lengkap]] atau [[apa saja]] untuk membuat kolom isian bagi pengunjung', 'area'], ['pendukungAwal', 'Pendukung awal (angka awal, ditambah unduhan baru dari website)', 'text', 0], ['hashtag', 'Tagar', 'text'], ['berakhir', 'Kampanye berakhir (opsional)', 'dateopt']] },
     nametag: { nama: 'Nametag', judul: 'judul', atas: 1, f: [['judul', 'Judul nametag', 'text', 1], ['id', 'Tautan pendek (huruf kecil, angka, strip). Kosongkan untuk otomatis', 'text'], ['template', 'Gambar template (PNG atau JPG, kosong di bagian isian)', 'image', 1], ['kolom', 'Kolom isian: geser kotak di atas gambar untuk menentukan posisi', 'kol']] },
+    piagam: { nama: 'Piagam', judul: 'judul', atas: 1, f: [['judul', 'Judul piagam', 'text', 1], ['id', 'Tautan pendek (huruf kecil, angka, strip). Kosongkan untuk otomatis', 'text'], ['template', 'Gambar template (PNG atau JPG, kosong di bagian isian)', 'image', 1], ['kolom', 'Kolom isian: geser kotak di atas gambar untuk menentukan posisi', 'kol']] },
     arsip: { nama: 'Arsip Kabinet', judul: 'nama', atas: 1, f: [['nama', 'Nama kabinet', 'text', 1], ['masa', 'Masa bakti (contoh: 2025/2026)', 'text', 1], ['slogan', 'Slogan / tema', 'text'], ['ketua', 'Ketua OSIS', 'text', 1], ['wakil', 'Wakil Ketua', 'text'], ['foto', 'Foto sampul / seluruh pengurus', 'image', 1], ['deskripsi', 'Cerita singkat kabinet', 'area'], ['pencapaian', 'Pencapaian (satu per baris)', 'lines'], ['tautan', 'Tautan dokumentasi (opsional)', 'text']] },
     pengaturan: { nama: 'Pengaturan situs', judul: 'namaKabinet', tunggal: 1, f: [['heroJ1', 'Beranda: judul baris 1', 'text'], ['heroJ2', 'Beranda: judul baris 2 (berwarna emas)', 'text'], ['heroJ3', 'Beranda: judul baris 3', 'text'], ['heroLead', 'Beranda: kalimat pengantar', 'area'], ['namaKabinet', 'Nama kabinet', 'text', 1], ['masaBakti', 'Masa bakti', 'text', 1], ['makna', 'Makna kabinet', 'area'], ['komitmen', 'Komitmen kabinet', 'area'], ['telepon', 'Telepon / WhatsApp', 'text'], ['jam', 'Jam layanan', 'text'], ['alamat', 'Alamat', 'area'], ['lokasiPeta', 'Nama tempat di Google Maps (untuk peta)', 'text'], ['email', 'Email OSIS', 'text'], ['instagram', 'Instagram (username)', 'text'], ['tiktok', 'TikTok (username)', 'text'], ['youtube', 'Tautan YouTube', 'text'], ['linktree', 'Tautan Linktree / kumpulan tautan', 'text']] }
   };
@@ -353,7 +354,7 @@
   function judulForm() { var e = document.querySelector('.kf #f_judul, .kf #f_nama'); return e ? e.value : ''; }
   function namaBagus(file) { return slugf(judulForm()) || slugf(String(file.name || '').replace(/\.[^.]+$/, '')) || 'foto'; }
   function upload(file) {
-    if (file.type === 'image/png' && (jenis === 'twibbon' || jenis === 'nametag')) {
+    if (file.type === 'image/png' && (jenis === 'twibbon' || jenis === 'nametag' || jenis === 'piagam')) {
       var pp = jenis + '/' + namaBagus(file) + '-' + Math.random().toString(36).slice(2, 6) + '.png';
       return sb.storage.from('osis-foto').upload(pp, file, { contentType: 'image/png', upsert: false }).then(function (r) { if (r.error) throw r.error; return sb.storage.from('osis-foto').getPublicUrl(pp).data.publicUrl; });
     }
@@ -593,8 +594,8 @@
       if (jenis === 'galeri' && out.src) delete out.foto;
       if (jenis === 'riwayat' && (!out.fotos || !out.fotos.length)) out.fotos = [out.foto];
       if (jenis === 'berita' && (!out.galeri || !out.galeri.length)) out.galeri = [out.foto];
-      if (out.id && (jenis === 'twibbon' || jenis === 'nametag')) out.id = slugf(out.id, 40);
-      if (['agenda', 'berita', 'riwayat', 'lomba', 'arsip', 'twibbon', 'nametag'].indexOf(jenis) > -1 && !out.id) out.id = slug(out[S.judul]);
+      if (out.id && (jenis === 'twibbon' || jenis === 'nametag' || jenis === 'piagam')) out.id = slugf(out.id, 40);
+      if (['agenda', 'berita', 'riwayat', 'lomba', 'arsip', 'twibbon', 'nametag', 'piagam'].indexOf(jenis) > -1 && !out.id) out.id = slug(out[S.judul]);
       var btn = fm.querySelector('[type=submit]');
       var simpan = function () { btn.disabled = true; btn.textContent = 'Menyimpan...';
       var urut = has ? row.urut : (S.atas ? ((rows[0] ? rows[0].urut : 10) - 10) : ((rows.length ? rows[rows.length - 1].urut : 0) + 10));

@@ -109,3 +109,9 @@ Kampanye twibbon yang aktif tampil otomatis sebagai banner di beranda.
 
 ## v14.4: Pendukung awal
 Di Admin, Kelola konten, Twibbon, isi kolom **Pendukung awal** (angka). Angka yang tampil di web = pendukung awal + jumlah unduhan baru. Reset pendukung hanya menghapus unduhan baru, angka awal tetap.
+
+## v15: Nametag dan Piagam
+- **Cetak Nametag** dan **Cetak Piagam** memakai mesin yang sama. Di Admin, Kelola konten, pilih Nametag atau Piagam, lalu Tambah.
+- Unggah gambar desain kosong (JPG/PNG), lalu atur kolom isian (posisi x, y, lebar, tinggi, ukuran huruf, warna). Kolom bisa berupa ketikan atau pilihan (dropdown).
+- Nametag boleh potret atau langgang; piagam dicetak satu lembar A4 lanskap.
+- Daftar **Jabatan** pada nametag Panitia 2025 adalah contoh. Ubah di editor kolom sesuai kepanitiaan.

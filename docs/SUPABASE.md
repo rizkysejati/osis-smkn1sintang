@@ -76,3 +76,7 @@ Keamanan memakai RLS di database, bukan hanya tampilan. Kunci di `js/data.js` (`
 - Migrasi `osis_v14_3_reset_pendukung`: admin boleh menghapus baris `osis_twibbon_unduh` (policy DELETE + GRANT).
 - Migrasi `osis_v14_3_batas_caption`: caption galeri maksimal 1500 huruf, nama maksimal 60 huruf.
 - Baris `osis_konten` ditambah: twibbon mpls-2025, mpls-2024, hut-ri-2023; kolom jurusan nametag menjadi pilihan.
+
+## v15
+- Migrasi `osis_v15_jenis_piagam`: CHECK pada `osis_konten.jenis` kini mengizinkan `piagam`.
+- Baris `osis_konten` ditambah: nametag peserta-mpls-2025 (urut 20), panitia-mpls-2025 (30), peserta-mpls-2024 (40); piagam mpls-2024 (10).

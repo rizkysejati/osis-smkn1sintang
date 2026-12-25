@@ -46,7 +46,8 @@ window.OSIS = {
       { label: 'Ekstrakurikuler', href: 'pages/ekskul.html', ready: true },
       { label: 'Pendaftaran Lomba', href: 'pages/daftar.html', ready: true },
       { label: 'Kotak Aspirasi', href: 'pages/aspirasi.html', ready: true },
-      { label: 'Cetak Nametag', href: 'pages/nametag.html', ready: true }
+      { label: 'Cetak Nametag', href: 'pages/nametag.html', ready: true },
+      { label: 'Cetak Piagam', href: 'pages/piagam.html', ready: true }
     ] },
     { label: 'Kontak', href: 'pages/kontak.html', ready: true }
   ],
@@ -586,10 +587,16 @@ window.OSIS = {
       kolom: [
         { id: 'nama', label: 'Nama', hint: 'Nama lengkap', x: 96, y: 286, w: 873, h: 78, ukuran: 46, warna: '#1a1a1a', rata: 'kiri', tebal: 600 },
         { id: 'jurusan', label: 'Jurusan', hint: 'Pilih jurusan', tipe: 'pilihan', lain: true, opsi: ["Desain Komunikasi Visual", "Teknik Komputer dan Jaringan", "Teknik Instalasi Tenaga Listrik", "Teknik Audio Video", "Desain Permodelan Informasi Bangunan", "Teknik Konstruksi Perumahan", "Geomatika", "Teknik Kendaraan Ringan Otomotif", "Teknik Bisnis dan Sepeda Motor", "Teknik Permesinan", "Produksi Siaran Program Televisi"], x: 96, y: 439, w: 873, h: 78, ukuran: 46, warna: '#1a1a1a', rata: 'kiri', tebal: 600 }
-      ] }
+      ] },
+    {"id": "peserta-mpls-2025", "judul": "Nametag Peserta MPLS 2025", "template": "assets/img/nametag/peserta-mpls-2025.jpg", "lebar": 1600, "tinggi": 978, "kolom": [{"id": "nama", "label": "Nama Lengkap", "hint": "Nama lengkap", "x": 165, "y": 433, "w": 1270, "h": 99, "ukuran": 62, "warna": "#1a1a1a", "rata": "tengah", "tebal": 700}, {"id": "jurusan", "label": "Kompetensi Keahlian/Jurusan", "hint": "Pilih jurusan", "x": 165, "y": 709, "w": 1270, "h": 104, "ukuran": 56, "warna": "#1a1a1a", "rata": "tengah", "tebal": 700, "tipe": "pilihan", "lain": true, "opsi": ["Desain Komunikasi Visual", "Teknik Komputer dan Jaringan", "Teknik Instalasi Tenaga Listrik", "Teknik Audio Video", "Desain Permodelan Informasi Bangunan", "Teknik Konstruksi Perumahan", "Geomatika", "Teknik Kendaraan Ringan Otomotif", "Teknik Bisnis dan Sepeda Motor", "Teknik Permesinan", "Produksi Siaran Program Televisi"]}]},
+    {"id": "panitia-mpls-2025", "judul": "Nametag Panitia MPLS 2025", "template": "assets/img/nametag/panitia-mpls-2025.jpg", "lebar": 1122, "tinggi": 1476, "kolom": [{"id": "nama", "label": "Nama", "hint": "Nama lengkap", "x": 130, "y": 837, "w": 856, "h": 103, "ukuran": 52, "warna": "#1a1a1a", "rata": "tengah", "tebal": 700}, {"id": "jabatan", "label": "Jabatan", "hint": "Pilih jabatan", "x": 130, "y": 1122, "w": 856, "h": 105, "ukuran": 52, "warna": "#1a1a1a", "rata": "tengah", "tebal": 700, "tipe": "pilihan", "lain": true, "opsi": ["Ketua Pelaksana", "Wakil Ketua Pelaksana", "Sekretaris", "Bendahara", "Seksi Acara", "Seksi Konsumsi", "Seksi Perlengkapan", "Seksi Dokumentasi", "Seksi Keamanan", "Anggota Panitia"]}]},
+    {"id": "peserta-mpls-2024", "judul": "Nametag Peserta MPLS 2024", "template": "assets/img/nametag/mpls-2024.jpg", "lebar": 1063, "tinggi": 650, "kolom": [{"id": "nama", "label": "Nama Lengkap", "hint": "Nama lengkap", "x": 80, "y": 214, "w": 820, "h": 70, "ukuran": 44, "warna": "#1a1a1a", "rata": "kiri", "tebal": 600}, {"id": "jurusan", "label": "Kompetensi Keahlian/Jurusan", "hint": "Pilih jurusan", "x": 80, "y": 372, "w": 575, "h": 44, "ukuran": 32, "warna": "#1a1a1a", "rata": "kiri", "tebal": 600, "tipe": "pilihan", "lain": true, "opsi": ["Desain Komunikasi Visual", "Teknik Komputer dan Jaringan", "Teknik Instalasi Tenaga Listrik", "Teknik Audio Video", "Desain Permodelan Informasi Bangunan", "Teknik Konstruksi Perumahan", "Geomatika", "Teknik Kendaraan Ringan Otomotif", "Teknik Bisnis dan Sepeda Motor", "Teknik Permesinan", "Produksi Siaran Program Televisi"]}]}
   ];
-  O._asli = { twibbon: O.twibbon, nametag: O.nametag, events: O.events, berita: O.berita, riwayat: O.riwayat, galeriItems: O.galeriItems, ekskul: O.ekskul, proker: O.proker, lomba: O.lomba, pengaturan: [dasarPengaturan()], bidang: dasarBidang(), pengurus: dasarPengurus(), videos: O.videos, arsip: O.arsip };
-  O.JENIS = { agenda: 'events', berita: 'berita', riwayat: 'riwayat', galeri: 'galeriItems', ekskul: 'ekskul', proker: 'proker', lomba: 'lomba', pengaturan: 'pengaturan', bidang: 'bidang', pengurus: 'pengurus', video: 'videos', arsip: 'arsip', twibbon: 'twibbon', nametag: 'nametag' };
+  O.piagam = [
+    {"id": "mpls-2024", "judul": "Piagam Penghargaan MPLS 2024", "template": "assets/img/piagam/mpls-2024.jpg", "lebar": 2480, "tinggi": 1753, "kolom": [{"id": "nama", "label": "Nama penerima", "hint": "Nama lengkap penerima", "x": 144, "y": 700, "w": 1363, "h": 130, "ukuran": 92, "warna": "#123b52", "rata": "tengah", "tebal": 700}]}
+  ];
+  O._asli = { twibbon: O.twibbon, nametag: O.nametag, piagam: O.piagam, events: O.events, berita: O.berita, riwayat: O.riwayat, galeriItems: O.galeriItems, ekskul: O.ekskul, proker: O.proker, lomba: O.lomba, pengaturan: [dasarPengaturan()], bidang: dasarBidang(), pengurus: dasarPengurus(), videos: O.videos, arsip: O.arsip };
+  O.JENIS = { agenda: 'events', berita: 'berita', riwayat: 'riwayat', galeri: 'galeriItems', ekskul: 'ekskul', proker: 'proker', lomba: 'lomba', pengaturan: 'pengaturan', bidang: 'bidang', pengurus: 'pengurus', video: 'videos', arsip: 'arsip', twibbon: 'twibbon', nametag: 'nametag', piagam: 'piagam' };
   function terapkan(g) {
     var p = g.pengaturan && g.pengaturan[0];
     if (p) {
@@ -616,7 +623,7 @@ window.OSIS = {
     .then(function (r) { return r.ok ? r.json() : []; })
     .then(function (rows) {
       var g = {}; rows.forEach(function (r) { (g[r.jenis] = g[r.jenis] || []).push(r.data); });
-      var arsipAwal = O.arsip; ['agenda', 'berita', 'riwayat', 'galeri', 'ekskul', 'proker', 'lomba', 'video', 'arsip', 'twibbon', 'nametag'].forEach(function (j) { if (g[j]) O[O.JENIS[j]] = g[j]; });
+      var arsipAwal = O.arsip; ['agenda', 'berita', 'riwayat', 'galeri', 'ekskul', 'proker', 'lomba', 'video', 'arsip', 'twibbon', 'nametag', 'piagam'].forEach(function (j) { if (g[j]) O[O.JENIS[j]] = g[j]; });
       if (g.arsip) { g.arsip = g.arsip.map(function (x) { var st = arsipAwal.filter(function (a) { return a.id === x.id; })[0]; if (!st || x.struktur || x.album || x.program) return x; var m = Object.assign({}, st); Object.keys(x).forEach(function (k) { if (['unggulan', 'inti', 'galeri', 'video'].indexOf(k) < 0 && x[k] !== '' && x[k] != null) m[k] = x[k]; }); return m; }); var ids = g.arsip.map(function (x) { return x.id; }); O.arsip = g.arsip.concat(arsipAwal.filter(function (x) { return ids.indexOf(x.id) < 0; })); }
       var kos = (g.pengaturan && g.pengaturan[0] && g.pengaturan[0].kosong) || [];
       kos.forEach(function (j) { if (!g[j] && O.JENIS[j]) O[O.JENIS[j]] = []; });

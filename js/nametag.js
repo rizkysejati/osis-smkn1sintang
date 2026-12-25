@@ -1,23 +1,24 @@
 /* Cetak nametag: isi kolom, pratinjau langsung, unduh PNG/PDF atau cetak. Semua diproses di browser. */
 (function () {
   var D = window.OSIS, esc = OSISU.esc, UI = window.OSISUI, root = document.getElementById('nt-root');
+  var K = window.NT || { jenis: 'nametag', kata: 'nametag', Kata: 'Nametag', semua: 'Semua nametag', verb: 'Cetak Nametag' };
   var MM = 72 / 25.4, A4 = [595.28, 841.89];
   D.siap(function () {
-    var list = (D.nametag || []).filter(function (t) { return t.template && (t.kolom || []).length; });
-    if (!list.length) { root.innerHTML = '<p class="empty">Belum ada desain nametag.</p>'; return; }
-    var local = /\.html$/.test(location.pathname), m0 = /\/nametag\/([^\/?#]+)/.exec(location.pathname), kid = m0 ? decodeURIComponent(m0[1]) : new URLSearchParams(location.search).get('k');
-    function tautan(id) { return local ? 'pages/nametag.html?k=' + encodeURIComponent(id) : 'nametag/' + encodeURIComponent(id); }
+    var list = (D[K.jenis] || []).filter(function (t) { return t.template && (t.kolom || []).length; });
+    if (!list.length) { root.innerHTML = '<p class="empty">Belum ada desain ' + K.kata + '.</p>'; return; }
+    var local = /\.html$/.test(location.pathname), m0 = new RegExp('/' + K.jenis + '/([^/?#]+)').exec(location.pathname), kid = m0 ? decodeURIComponent(m0[1]) : new URLSearchParams(location.search).get('k');
+    function tautan(id) { return local ? 'pages/' + K.jenis + '.html?k=' + encodeURIComponent(id) : K.jenis + '/' + encodeURIComponent(id); }
     var $ = function (i) { return document.getElementById(i); };
     var cur = kid ? list.filter(function (t) { return t.id === kid; })[0] : null;
     if (!cur) {
-      if (kid) UI.gagal('Nametag tidak ditemukan', 'Pilih salah satu desain di bawah.');
+      if (kid) UI.gagal(K.Kata + ' tidak ditemukan', 'Pilih salah satu desain di bawah.');
       root.innerHTML = '<div class="twl ntl">' + list.map(function (t) {
         return '<a class="twc ntc" href="' + esc(tautan(t.id)) + '"><span class="twc-i fit" style="--img:url(' + OSISU.abs(t.template) + ')"><img src="' + esc(t.template) + '" alt="" loading="lazy"></span><span class="twc-t"><b>' + esc(t.judul) + '</b><small>' + t.kolom.map(function (k) { return esc(k.label); }).join(', ') + '</small><span class="twc-go">Isi dan cetak &rarr;</span></span></a>';
       }).join('') + '</div>';
       OSISFX.scan && OSISFX.scan(); return;
     }
-    document.title = cur.judul + ' | Cetak Nametag OSIS SMK Negeri 1 Sintang';
-    var ph = document.querySelector('.ph'); if (ph && !$('nt-back')) { var bk = document.createElement('a'); bk.id = 'nt-back'; bk.className = 'tw-back'; bk.href = local ? 'pages/nametag.html' : 'nametag'; bk.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Semua nametag'; ph.insertBefore(bk, ph.firstChild); }
+    document.title = cur.judul + ' | ' + K.verb + ' OSIS SMK Negeri 1 Sintang';
+    var ph = document.querySelector('.ph'); if (ph && !$('nt-back')) { var bk = document.createElement('a'); bk.id = 'nt-back'; bk.className = 'tw-back'; bk.href = local ? 'pages/' + K.jenis + '.html' : K.jenis; bk.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>' + K.semua; ph.insertBefore(bk, ph.firstChild); }
     var KEY = 'osis-nt-' + cur.id, img = null, nilai = (function () { try { return JSON.parse(sessionStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } })();
 
     function ui() {
@@ -29,8 +30,8 @@
           var lain = !!v && op.indexOf(v) < 0;
           return '<div><label for="ks-' + id + '">' + esc(k.label) + '</label><select id="ks-' + id + '" data-ks="' + id + '"><option value="">' + esc(k.hint || 'Pilih') + '</option>' + op.map(function (x) { return '<option value="' + esc(x) + '"' + (x === v ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('') + (k.lain === false ? '' : '<option value="__lain"' + (lain ? ' selected' : '') + '>Lainnya, tulis sendiri</option>') + '</select>' + (k.lain === false ? '' : inp(!lain)) + '</div>';
         }).join('') +
-        '<div class="nt-opt"><h4>Pilihan cetak</h4><div><label for="nt-lay">Jumlah nametag per lembar</label><select id="nt-lay"><option value="1">Satu nametag (ukuran 10 cm)</option><option value="6">6 per lembar A4</option><option value="8">8 per lembar A4</option></select></div>' +
-        '<div id="nt-cp" hidden><label for="nt-n">Jumlah salinan</label><input type="text" inputmode="numeric" id="nt-n" value="6" maxlength="3"></div></div>' +
+        (K.jenis === 'piagam' ? '<div class="nt-opt" hidden><select id="nt-lay"><option value="1"></option></select><input id="nt-n" value="1"></div>' : '<div class="nt-opt"><h4>Pilihan cetak</h4><div><label for="nt-lay">Jumlah nametag per lembar</label><select id="nt-lay"><option value="1">Satu nametag (ukuran 10 cm)</option><option value="6">6 per lembar A4</option><option value="8">8 per lembar A4</option></select></div>' +
+        '<div id="nt-cp" hidden><label for="nt-n">Jumlah salinan</label><input type="text" inputmode="numeric" id="nt-n" value="6" maxlength="3"></div></div>') +
         '<div class="nt-act"><button type="button" class="btn btn-yellow" id="nt-png">Unduh PNG</button><button type="button" class="btn btn-dark" id="nt-pdf">Unduh PDF</button><button type="button" class="btn btn-dark" id="nt-prn">Cetak</button></div>' +
         '<p class="hint">Isi tidak dikirim ke mana pun. Hasil dibuat di perangkatmu.</p></form></div>';
       muat();
@@ -57,13 +58,15 @@
     }
     function gambar() { var cv = $('nt-cv'); cv.width = cur.lebar; cv.height = cur.tinggi; lukis(cv.getContext('2d'), cur.lebar, cur.tinggi); }
     function hasil() { var o = document.createElement('canvas'); o.width = cur.lebar; o.height = cur.tinggi; lukis(o.getContext('2d'), o.width, o.height); return o; }
-    function nama() { var v = (nilai[cur.kolom[0].id] || 'nametag').toString().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 30); return 'nametag-' + (v || 'osis'); }
+    function nama() { var v = (nilai[cur.kolom[0].id] || 'nametag').toString().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 30); return K.jenis + '-' + (v || 'osis'); }
     function simpan(blob, fn) { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fn; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000); }
     function kosong() { if (cur.kolom.some(function (k) { return String(nilai[k.id] || '').trim(); })) return false; UI.gagal('Isi dulu', 'Ketik minimal satu kolom sebelum mengunduh atau mencetak.'); return true; }
 
     /* tata letak: lebar nametag dalam mm */
     function tata() {
-      var per = +$('nt-lay').value, n = per === 1 ? 1 : Math.max(1, Math.min(200, parseInt($('nt-n').value, 10) || 1)), wmm = per === 1 ? 100 : 93, hmm = wmm * cur.tinggi / cur.lebar;
+      var per = +$('nt-lay').value, n = per === 1 ? 1 : Math.max(1, Math.min(200, parseInt($('nt-n').value, 10) || 1)), wmm = per === 1 ? 100 : 93, hmm;
+      if (per !== 1) { var br = per / 2, hmax = (269 - (br - 1) * 4) / br; wmm = Math.min(93, hmax * cur.lebar / cur.tinggi); }
+      if (K.jenis === 'piagam') wmm = 297; hmm = wmm * cur.tinggi / cur.lebar;
       if (per === 1) return { wmm: wmm, hmm: hmm, halaman: [[0]], pw: wmm, ph: hmm, per: 1, n: 1 };
       var gap = 4, kol = 2, baris = per / kol, hal = [], i = 0; while (i < n) { var a = []; for (var j = 0; j < per && i < n; j++, i++) a.push(i); hal.push(a); }
       return { wmm: wmm, hmm: hmm, halaman: hal, pw: 210, ph: 297, per: per, n: n, gap: gap, kol: kol, baris: baris };
