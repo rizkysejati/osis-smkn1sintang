@@ -34,6 +34,7 @@ Satu repository, banyak versi. Setiap versi = satu **commit** + satu **tag** (v1
 | v14.3 | Twibbon: panel Foto/Filter/Caption bisa dilipat (Foto terbuka), tombol Tengahkan, panah nudge, caption berisi dropdown `[[Jurusan\|DKV, TKJ]]`, form Kirim ke galeri tersambung caption + kelas, 3 bingkai baru (MPLS 2025, MPLS 2024, HUT RI 2023); Nametag: kolom Pilihan (dropdown); Admin: Reset pendukung; tombol lebih ringkas; kartu mengisi ruang; footer + pencarian memuat Twibbon dan Nametag |
 | v14.4 | Bingkai tanpa watermark Twibbonize; twibbon 2023-2025 bertanda berakhir; nama jurusan lengkap di dropdown; kartu caption baru; kolom Pendukung awal per kampanye di Admin |
 | v15 | Cetak Piagam (menu baru, satu mesin dengan Nametag); nametag MPLS 2024, Peserta 2025, Panitia 2025 (potret); piagam MPLS 2024; footer, pencarian, sitemap, Admin ikut disesuaikan |
+| v15.1 | Pendaftaran Anggota OSIS 2026/2027 (formulir online + surat rekomendasi wali kelas dan izin orang tua terisi otomatis, PDF), penanda berkas fisik diterima di Admin; program kerja asli: arsip 2025/2026 dengan status terlaksana, rancangan kabinet 2026/2027 |
 
 ## A. Persiapan sekali saja
 1. Pasang Git (git-scm.com) dan buat akun GitHub.

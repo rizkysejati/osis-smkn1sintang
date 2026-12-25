@@ -115,3 +115,9 @@ Di Admin, Kelola konten, Twibbon, isi kolom **Pendukung awal** (angka). Angka ya
 - Unggah gambar desain kosong (JPG/PNG), lalu atur kolom isian (posisi x, y, lebar, tinggi, ukuran huruf, warna). Kolom bisa berupa ketikan atau pilihan (dropdown).
 - Nametag boleh potret atau langgang; piagam dicetak satu lembar A4 lanskap.
 - Daftar **Jabatan** pada nametag Panitia 2025 adalah contoh. Ubah di editor kolom sesuai kepanitiaan.
+
+## v15.1: Pendaftaran OSIS dan program kerja
+- **Pendaftaran anggota OSIS**: ada di halaman Pendaftaran Lomba (Admin, Kelola konten, Lomba). Pertanyaan bisa diubah di editor pertanyaan. Opsi "Setelah mengirim, siswa bisa mengunduh surat" membuat tombol unduh surat (rekomendasi wali kelas dan izin orang tua) terisi otomatis.
+- **Kotak masuk, Pendaftaran**: buka detail pendaftar, centang **Berkas fisik sudah diterima** setelah surat bertanda tangan diserahkan ke ruang OSIS. Tombol "Unduh surat siswa ini" mencetak ulang surat.
+- Surat kosong (PDF dan Word asli) ada di folder `assets/berkas/`.
+- **Program kerja**: kolom baru Latar belakang, Tujuan, Tempat, Parameter, Dana, Penanggung jawab. Untuk arsip kabinet: **Terlaksana?** dan keterangannya. Kolom "Masih perlu dicek" menampilkan kata "perkiraan" di arsip. Ubah jadi "Sudah benar" setelah dicek.

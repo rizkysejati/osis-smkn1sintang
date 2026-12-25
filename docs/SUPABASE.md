@@ -80,3 +80,7 @@ Keamanan memakai RLS di database, bukan hanya tampilan. Kunci di `js/data.js` (`
 ## v15
 - Migrasi `osis_v15_jenis_piagam`: CHECK pada `osis_konten.jenis` kini mengizinkan `piagam`.
 - Baris `osis_konten` ditambah: nametag peserta-mpls-2025 (urut 20), panitia-mpls-2025 (30), peserta-mpls-2024 (40); piagam mpls-2024 (10).
+
+## v15.1
+- Migrasi `osis_v15_1_berkas_fisik`: kolom `berkas_fisik` (boolean) dan `berkas_fisik_at` pada `osis_pendaftaran`.
+- `osis_konten`: lomba "Pendaftaran Anggota OSIS 2026/2027"; proker kabinet aktif (dummy Kesekretariatan, KWU, Sosmas, Kominfo diganti 15 rancangan); proker arsip `osis-smeksa-2025-2026` (21 program, status terlaksana masih perkiraan).

@@ -35,7 +35,7 @@
       if (!a) { a = { id: 'g-' + x.length + '-' + j, judul: j, foto: [], ket: r.desc || '' }; x.push(a); }
       a.foto = (a.foto || []).concat([r.src || r.foto].filter(Boolean));
     });
-    (g.proker || []).forEach(function (r) { if (!m.program.some(function (p) { return p.nama === r.nama; })) m.program.push({ nama: r.nama, waktu: r.waktu, ket: r.desc, sasaran: r.sasaran, status: r.status, langkah: r.langkah, bidang: r.bidang ? bidangNama(r.bidang) : '', foto: r.foto, fotos: r.galeri }); });
+    (g.proker || []).forEach(function (r) { if (!m.program.some(function (p) { return p.nama === r.nama; })) m.program.push({ nama: r.nama, waktu: r.waktu, ket: r.desc, sasaran: r.sasaran, status: r.status, langkah: r.langkah, bidang: r.bidang ? bidangNama(r.bidang) : '', foto: r.foto, fotos: r.galeri, latar: r.latar, tujuan: r.tujuan, tempat: r.tempat, parameter: r.parameter, dana: r.dana, pj: r.pj, terlaksana: r.terlaksana, ketTerlaksana: r.ketTerlaksana, perluDicek: r.perluDicek }); });
     if ((g.pengurus || []).length) {
       var per = [], idx = {};
       g.pengurus.forEach(function (p) { var b = p.bidang || 'Pengurus'; if (!(b in idx)) { idx[b] = per.length; per.push({ id: 'p-' + per.length, nama: bidangNama(b), foto: '', anggota: [] }); } if (p.fotoTim && !per[idx[b]].foto) per[idx[b]].foto = p.fotoTim; per[idx[b]].anggota.push({ jabatan: p.jabatan, nama: p.nama, kelas: p.kelas, foto: p.foto }); });
@@ -78,9 +78,10 @@
   }
   function bukaProgram(k, p) {
     var al = p.album ? k.album.filter(function (a) { return a.id === p.album || a.judul === p.album; })[0] : null, foto = [].concat(p.fotos || [], p.foto ? [p.foto] : [], al ? al.foto || [] : []).filter(Boolean);
-    var info = [['Waktu', p.waktu], ['Bidang', p.bidang], ['Sasaran', p.sasaran], ['Status', p.status]].filter(function (x) { return x[1]; });
+    var info = [['Waktu', p.waktu], ['Bidang', p.bidang], ['Sasaran', p.sasaran], ['Pelaksanaan', p.terlaksana ? p.terlaksana + (p.perluDicek ? ' (perkiraan)' : '') : p.status]].filter(function (x) { return x[1]; });
+    var det = [['Latar belakang', p.latar], ['Tujuan', p.tujuan], ['Tempat', p.tempat], ['Parameter keberhasilan', p.parameter], ['Kebutuhan dana', p.dana], ['Penanggung jawab', p.pj]].filter(function (x) { return x[1]; }).map(function (x) { return '<h4 class="m-sub">' + x[0] + '</h4><p class="m-desc">' + esc(x[1]) + '</p>'; }).join('');
     var m = modal('<p class="tag">Program</p><h3>' + esc(p.nama) + '</h3>' + (info.length ? '<div class="info">' + info.map(function (x) { return '<div><b>' + x[0] + '</b>' + esc(x[1]) + '</div>'; }).join('') + '</div>' : '') +
-      (p.ket ? '<p class="m-desc">' + esc(p.ket) + '</p>' : '') + (p.langkah && p.langkah.length ? '<h4 class="m-sub">Langkah pelaksanaan</h4><ol class="steps">' + p.langkah.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>' : '') +
+      (p.ket ? '<p class="m-desc">' + esc(p.ket) + '</p>' : '') + det + (p.ketTerlaksana ? '<p class="note">' + esc(p.ketTerlaksana) + '</p>' : '') + (p.langkah && p.langkah.length ? '<h4 class="m-sub">Langkah pelaksanaan</h4><ol class="steps">' + p.langkah.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>' : '') +
       (foto.length ? '<h4 class="m-sub">Foto kegiatan</h4>' + fotoGrid('arsip-p-' + k.id + '-' + p.nama, foto.slice(0, 8), k, p.nama) + (al && foto.length > 8 ? '<button type="button" class="btn btn-dark" data-album>Lihat semua ' + foto.length + ' foto</button>' : '') : '<p class="note">Belum ada foto untuk program ini.</p>'), true);
     var b = m.querySelector('[data-album]'); if (b) b.addEventListener('click', function () { m.close(); bukaAlbum(k, al); });
     OSISFX.scan();

@@ -58,7 +58,7 @@
       f.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; cur = b.dataset.f; f.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); draw(); });
       g.addEventListener('click', function (e) {
         var b = e.target.closest('[data-p]'); if (!b) return; var p = D.proker[+b.dataset.p];
-        modal('<p class="tag">' + esc(bidangName(p.bidang)) + '</p><h3>' + esc(p.nama) + '</h3><div class="info"><div><b>Waktu</b>' + esc(p.waktu) + '</div><div><b>Sasaran</b>' + esc(p.sasaran || '-') + '</div><div><b>Status</b>' + esc(p.status || 'Rencana') + '</div></div><p class="m-desc">' + esc(p.desc) + '</p>' + (p.langkah && p.langkah.length ? '<h4 class="m-sub">Rencana pelaksanaan</h4><ol class="steps">' + p.langkah.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>' : '') + '<p class="note">Rincian program kerja ini contoh dan akan disesuaikan oleh pengurus.</p>');
+        modal('<p class="tag">' + esc(bidangName(p.bidang)) + '</p><h3>' + esc(p.nama) + '</h3><div class="info"><div><b>Waktu</b>' + esc(p.waktu) + '</div><div><b>Sasaran</b>' + esc(p.sasaran || '-') + '</div><div><b>Status</b>' + esc(p.status || 'Rencana') + '</div></div><p class="m-desc">' + esc(p.desc) + '</p>' + [['Latar belakang', p.latar], ['Tujuan', p.tujuan], ['Tempat', p.tempat], ['Parameter keberhasilan', p.parameter], ['Kebutuhan dana', p.dana], ['Penanggung jawab', p.pj]].filter(function (x) { return x[1]; }).map(function (x) { return '<h4 class="m-sub">' + x[0] + '</h4><p class="m-desc">' + esc(x[1]) + '</p>'; }).join('') + (p.langkah && p.langkah.length ? '<h4 class="m-sub">Rencana pelaksanaan</h4><ol class="steps">' + p.langkah.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>' : '') + (p.latar ? '<p class="note">Rancangan program kerja, dapat disesuaikan oleh pengurus.</p>' : '<p class="note">Rincian program kerja ini contoh dan akan disesuaikan oleh pengurus.</p>'));
       });
       draw();
     },
@@ -103,6 +103,16 @@
       var h = location.hash.slice(1); if (h) open(h);
     },
     daftar: function () {
+      function suratSelesai(l, jaw) {
+        OSISUI.sukses('Pendaftaran terkirim', 'Langkah berikutnya: unduh surat di bawah, cetak, minta tanda tangan wali kelas dan orang tua, lalu serahkan ke ruang OSIS. Data dirimu sudah terisi otomatis.');
+        var box = document.querySelector('.ui-ov .ui-box .ui-p'); if (!box) return;
+        var w = document.createElement('div'); w.className = 'tiket'; w.innerHTML = '<button type="button" class="ui-b utama">Unduh surat (PDF)</button>';
+        box.appendChild(w); var bt = w.querySelector('button');
+        bt.addEventListener('click', function () {
+          var t0 = bt.textContent; bt.disabled = true; bt.textContent = 'Menyiapkan...';
+          OSISSurat.buat(OSISSurat.dariJawaban(jaw)).then(function (b) { OSISSurat.simpan(b, 'Surat Pendaftaran OSIS - ' + String((jaw.filter(function (x) { return x.kunci === 'nama'; })[0] || {}).a || 'siswa').replace(/[^\w ]+/g, '').trim() + '.pdf'); }, function () { OSISUI.gagal('Surat belum bisa dibuat', 'Coba lagi, atau unduh surat kosong di kartu pendaftaran lalu isi dengan tulisan tangan.'); }).then(function () { bt.disabled = false; bt.textContent = t0; });
+        });
+      }
       var BAWAAN = [{ id: 'nama', kunci: 'nama', label: 'Nama lengkap / nama tim', tipe: 'teks', wajib: 1 }, { id: 'kelas', kunci: 'kelas', label: 'Kelas', tipe: 'teks', wajib: 1 }, { id: 'kontak', kunci: 'kontak', label: 'No. WhatsApp', tipe: 'telepon', wajib: 1 }];
       var MB5 = 5 * 1024 * 1024, MBV = 20 * 1024 * 1024, VID = /\.(mp4|mov|webm)$/i, OK = /\.(pdf|jpe?g|png|webp|docx?|mp4|mov|webm)$/i;
       function status(l) { return new Date(l.tutup) > Date.now(); }
@@ -173,8 +183,8 @@
           Promise.all(jaw.map(function (j) { return (j.a && j.a.__file) ? unggah(j.a.__file, l.id, ((jaw.filter(function (x) { return x.kunci === 'nama'; })[0] || jaw[0]).a), j.q).then(function (r) { j.a = r; }) : Promise.resolve(); })).then(function () {
             jaw.forEach(function (j) { if (j.kunci) base[j.kunci] = j.a; });
             btn.disabled = false; btn.textContent = t0;
-            var row = { lomba_id: l.id, lomba_nama: l.nama, nama: String(base.nama || jaw[0].a || '-'), kelas: base.kelas ? String(base.kelas) : null, kontak: base.kontak ? String(base.kontak) : null, jawaban: jaw.map(function (j) { return { q: j.q, a: j.a, tipe: j.tipe }; }) };
-            kirimForm(f, 'osis_pendaftaran', row, function () { mailto('Pendaftaran ' + l.nama, 'Lomba: ' + l.nama + '\n' + jaw.map(function (j) { return j.q + ': ' + (j.a && j.a.nama ? j.a.nama + ' (berkas, kirim terpisah)' : Array.isArray(j.a) ? j.a.join(', ') : j.a); }).join('\n')); }, 'Pendaftaran terkirim. Panitia akan menghubungimu.');
+            var row = { lomba_id: l.id, lomba_nama: l.nama, nama: String(base.nama || jaw[0].a || '-'), kelas: base.kelas ? String(base.kelas) : null, kontak: base.kontak ? String(base.kontak) : null, jawaban: jaw.map(function (j) { var o = { q: j.q, a: j.a, tipe: j.tipe }; if (j.kunci) o.k = j.kunci; return o; }) };
+            kirimForm(f, 'osis_pendaftaran', row, function () { mailto('Pendaftaran ' + l.nama, 'Lomba: ' + l.nama + '\n' + jaw.map(function (j) { return j.q + ': ' + (j.a && j.a.nama ? j.a.nama + ' (berkas, kirim terpisah)' : Array.isArray(j.a) ? j.a.join(', ') : j.a); }).join('\n')); }, l.surat ? function () { suratSelesai(l, jaw); } : 'Pendaftaran terkirim. Panitia akan menghubungimu.');
           }, function () { btn.disabled = false; btn.textContent = t0; OSISUI.gagal('Berkas gagal diunggah', 'Periksa koneksi internet lalu coba lagi, atau tempel tautan Google Drive sebagai gantinya.'); });
         });
       });
